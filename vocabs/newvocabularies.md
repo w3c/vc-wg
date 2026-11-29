@@ -14,12 +14,12 @@ This is a draft list of where the new terms could end up in the vocabularies and
 	- Vocabulary: add it to SL: https://www.w3.org/ns/credentials/status#
 	- Context: create a new context file https://www.w3.org/ns/credentials/status/v1.1 but also add the terms to https://w3id.org/security/data-integrity/v2.1
 - **Forgery defense:**
-	- Vocabulary: create a new vocabulary, e.g., https://www.w3.org/ns/credentials/forgeryDefense#
-	- Context: create a new context file, e.g., https://www.w3.org/ns/credentials/forgeryDefense/v1 but also add the terms to https://w3id.org/security/data-integrity/v2.1
+	- Vocabulary: create a new vocabulary, e.g., https://www.w3.org/ns/credentials/forgery-defense#
+	- Context: create a new context file, e.g., https://www.w3.org/ns/credentials/forgery-defense/v1 but also add the terms to https://w3id.org/security/data-integrity/v2.1
 	- Note: my argument is based on a matter of consistency with the status list.
 - **Recognized entities:**
-	- Vocabulary: create a new vocabulary, e.g., https://www.w3.org/ns/credentials/recognizedEntities#
-	- Context: create a new context file, e.g., https://www.w3.org/ns/credentials/recognizedEntities/v1
+	- Vocabulary: create a new vocabulary, e.g., https://www.w3.org/ns/credentials/recognized-entities#
+	- Context: create a new context file, e.g., https://www.w3.org/ns/credentials/recognized-entities/v1
 	- Note: see https://github.com/w3c/vc-recognized-entities/issues/73#issuecomment-4661577618 for my arguments.
 - **Barcodes:**
 	- Vocabulary: create a new vocabulary, e.g., https://www.w3.org/ns/credentials/barcodes#
