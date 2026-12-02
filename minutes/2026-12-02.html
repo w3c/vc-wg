@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<title>Verifiable Credentials Working Group Telco &ndash; 02 December 2026</title>
+<meta name=viewport content="width=device-width">
+<link rel="stylesheet" type="text/css" title="2018" href="https://www.w3.org/StyleSheets/scribe2/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/base.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/2004/02/minutes-style.css">
+<link rel="alternate stylesheet" type="text/css" title="Fancy" href="https://www.w3.org/StyleSheets/scribe2/fancy.css">
+<link rel="alternate stylesheet" type="text/css" title="Typewriter" href="https://www.w3.org/StyleSheets/scribe2/tt-member.css">
+</head>
+
+<body>
+<header>
+<p><a href="https://www.w3.org/"><img src="https://www.w3.org/StyleSheets/TR/2016/logos/W3C" alt=W3C border=0 height=48 width=72></a></p>
+
+<h1>Verifiable Credentials Working Group Telco</h1>
+<h2>02 December 2026</h2>
+
+<nav id=links>
+<a href="https://www.w3.org/events/meetings/84c997c3-bd27-4e7e-8eac-54cd977a4b03/20261202T110000/"><img alt="Agenda." title="Agenda" src="https://www.w3.org/StyleSheets/scribe2/chronometer.png"></a>
+<a href="https://www.w3.org/2026/12/02-vcwg-irc"><img alt="IRC log." title="IRC log" src="https://www.w3.org/StyleSheets/scribe2/text-plain.png"></a>
+</nav>
+</header>
+
+<div id=prelims>
+<div id=attendees>
+<h2>Attendees</h2>
+<dl class=intro>
+<dt>Present</dt><dd>Antony, brent, dlongley, dmitriz, hsano, ivan, KevinDean, kezike, manu, michaelshea, patrick, patryk, pdl-asu, seufer, TallTed, wes-smith, xiaobing</dd>
+<dt>Regrets</dt><dd>-</dd>
+<dt>Chair</dt><dd>brent</dd>
+<dt>Scribe</dt><dd>wes-smith, manu</dd>
+</dl>
+</div>
+
+<nav id=toc>
+<h2>Contents</h2>
+<ol>
+<li><a href="#57bb">Task Force check-in</a></li>
+<li><a href="#bc2b">Contexts and Vocabularies</a>
+<ol>
+<li><a href="#5192">w3c/<wbr>vc-data-model#1669</a></li>
+</ol>
+</li>
+<li><a href="#184e">Recognized Entities CR?</a></li>
+<li><a href="#da70">AOB</a></li>
+<li class=app><a href="#ResolutionSummary">Summary of resolutions</a></li>
+</ol>
+</nav>
+</div>
+
+<main id=meeting class=meeting>
+<h2>Meeting minutes</h2>
+<section><p id=f67d class="phone s01"><cite>brent:</cite> Welcome to the VCWG, we are meeting under the IPR and code of conduct of W3C.</p>
+<p id=7096 class="phone s01"><cite>brent:</cite> We will start with a round of check-ins from the task forces, then we will talk about contexts and vocabularies.<br>
+<span id=4864>… We will finish today's meeting with a conversation about Recognized Entities.</span><br>
+<span id=2693>… Is there anyone who would like to recommend changes or additions to the agenda?</span><br>
+<span id=8136>… If you haven't yet, please join us in IRC.</span><br>
+<span id=e461>… If you raise your hand in Zoom I will not see it.</span><br>
+<span id=086d>… If there is anyone who would like to introduce themselves please unmute and say hello.</span></p>
+<p id=f6ea class="phone s02"><cite>XiaobingNiu:</cite> Hi, it's my first time here, we are interested in VCs and I have joined the group to collaborate and learn more. Thanks!</p>
+<p id=444b class="phone s01"><cite>brent:</cite> Most of the work in this group happens in various task forces, each specification is associated with a task force and those focused meetings are separate from this main meeting, the VCWG page on the W3C site contains links to the various task forces.<br>
+<span id=a984>… That is where you join task forces as well.</span></p>
+<p id=4e1a class=irc><cite>&lt;brent&gt;</cite> <a href="https://www.w3.org/groups/wg/vc/">https://<wbr>www.w3.org/<wbr>groups/<wbr>wg/<wbr>vc/</a></p>
+</section>
+
+<section>
+<h3 id=57bb>Task Force check-in</h3>
+<p id=734b class="phone s01"><cite>brent:</cite> Now we will go to task force check-ins.</p>
+<p id=53cd class="phone s03"><cite>manu:</cite> We are hoping to go to CR with Recognized Entities before the end of the year. We have had horizontal review from nearly all of the review groups. We also have addressed all before-CR issues and have made progress with testing and implementations.</p>
+<p id=e413 class="phone s04"><cite>dmitriz:</cite> the Render Method spec is aiming for an early-to-mid January CR. We have made progress on i18n questions. The major heavy lift remaining is finalizing the fields in the summary suite and finalizing our payload JSON-LD strategy.<br>
+<span id=5d89>… If you have questions please reach out and join the group.</span></p>
+<p id=255c class="phone s05"><cite>kezike:</cite> Things have been good in the VCALM group, we have been processing issues and PRs at a good clip. For the end of the year, our goal is to address as many issues as possible - none of the current issues are blockers. We also need to finish addressing horizontal reviews.</p>
+<p id=25ae class="phone s06"><cite>wes-smith:</cite> I'll go spec by spec</p>
+<p id=9f05 class="phone s06"><cite>wes-smith:</cite> VC Barcodes - end of year goal is to finish addressing all horizontal review feedback, everything except TAG</p>
+<p id=ffff class="phone s06"><cite>wes-smith:</cite> Data Integrity - extensive work refactoring, goal end of year is to kick off horizontal review.</p>
+<p id=4198 class="phone s06"><cite>wes-smith:</cite> Bitstring Status List - needs to get horizontal review by end of year... same for Forgery Defense, with goal of VCB to go to CR in next month or two.</p>
+<p id=7ef8 class=irc><cite>&lt;manu&gt;</cite> Here's the tracking document: <a href="https://docs.google.com/spreadsheets/d/1OM-UsLnOZKywcy1eSGZsi_laCHBIy5wmQFOer0a7kYI/edit?gid=67467047#gid=67467047">https://<wbr>docs.google.com/<wbr>spreadsheets/<wbr>d/<wbr>1OM-UsLnOZKywcy1eSGZsi_laCHBIy5wmQFOer0a7kYI/<wbr>edit?gid=67467047#gid=67467047</a></p>
+<p id=549b class="phone s03"><cite>manu:</cite> here is the tracking document, although it is not up to date - confidence method will probably not get to horizontal review by Jan/Feb. There is a decent bit of content in the spec, but it needs more work to move forward.<br>
+<span id=f829>… The VCDM 2.1 - worth mentioning that that spec needs horizontal review, although the changes are minimal so hopefully that review will be smooth.</span></p>
+<p id=4d5b class="phone s06"><cite>wes-smith:</cite> Last week, folks from VC Barcodes gave presentation to ISO working group, which focused on the presentation we discussed at TPAC. Focused presentation around quantum-resistant data integrity cryptosuites and forgery defense work. Presentation went well, good engagement from ISO, seemed interested and excited by the technology, hope we collaborate more in that channel.</p>
+<p id=7fb8 class="phone s01"><cite>brent:</cite> Which group at ISO was that?</p>
+<p id=56be class="phone s06"><cite>wes-smith:</cite> The structure of the groups is a bit of mystery to me... I think this was WG 10 under some other group -- it's the group of people that are interested in post-quantum security for mdocs.</p>
+<p id=bbf6 class="phone s06"><cite>wes-smith:</cite> Elaine might know more about where that group sits.</p>
+<p id=1579 class="phone s01"><cite>brent:</cite> I was assuming WG10, thanks for confirming.</p>
+<p id=8638 class=irc><cite>&lt;ivan&gt;</cite> <a href="https://github.com/w3c/vc-wg/blob/main/admin/2024-01-CR-vcdm/Approval_request.md">https://<wbr>github.com/<wbr>w3c/<wbr>vc-wg/<wbr>blob/<wbr>main/<wbr>admin/<wbr>2024-01-CR-vcdm/<wbr>Approval_request.md</a></p>
+<p id=9a29 class="phone s07"><cite>ivan:</cite> There is an administrative request here - for CR transition, we have to issue a request for transition. That usually means I have to raise an issue on a specific repository at W3C. These issues require a bunch of information about the WG, test suites, results, review, etc. Here is an example approval request for CR for VCDM. The structure may ... have changed, but it should be largely the same. I would appreciate if every group that wants to go to CR look at this and try and compile the materials before requesting CR transition.</p>
+<p id=c70a class=irc><cite>&lt;manu&gt;</cite> I can help w/ Recognized Entities spec, as it might be the first to go through this process in this iteration of the WG.</p>
+</section>
+
+<section>
+<h3 id=bc2b>Contexts and Vocabularies</h3>
+<h4 id=5192><a href="https://github.com/w3c/vc-data-model/pull/1669">w3c/<wbr>vc-data-model#1669</a></h4>
+<p id=1217 class=irc><cite>&lt;Zakim&gt;</cite> manu, you wanted to highlight discussion we had in Recognized Entities yesterday, w/ a concrete path forward for the group to consider.</p>
+<p id=a5fb class="phone s03"><cite>manu:</cite> As everyone knows, the VCDM comes with a base JSON-LD context, including terms like &quot;issuer&quot; and &quot;validFrom&quot;. It also includes other terms and classes from other specifications such as Bitstring Status List.<br>
+<span id=c0a9>… Recently there was disagreement around what the core context should have in it. The question is whether to separate out JSON-LD contexts per specification or roll them into the core context.</span><br>
+<span id=1dd8>… We discussed this in the Recognized Entities task force and we came to consensus within that task force. The proposal is aligned with what ivan and dlongley were expecting - the VCDM base context will remain pretty limited. We will have discussions about what to include, but by default we do not put new spec classes and terms in the base ... context. Including Bitstring Status List is an example of inclusion in the base context, but for Recognized Entities for example it's less clear, and yesterday we decided it would be best to have a separate Recognized Entities context.</span><br>
+<span id=0022>… So the proposal is that the default behavior is to not include a new spec's terms and classes in the base context, and we can discuss whether to include something on a case by case basis.</span></p>
+<p id=cfb8 class=irc><cite>&lt;dlongley&gt;</cite> generally, in the ecosystem, the way people extend is by using: VCs are base context + credential-type-specific context they create; therefore, generally, whenever we create credential types ourselves, we should follow that model (exceptions might exist)</p>
+<p id=1595 class="phone s07"><cite>ivan:</cite> Two of the five or six task forces work on terms that were coined as &quot;reserved&quot; - render method and confidence method. That is a decision that was made years ago, so those terms should be added to the core data model. The other one to handle is &quot;credential validation&quot; - this is more general than just Recognized Entities.<br>
+<span id=d66e>… We should identify the term as externally defined and the single entry can go into the VCDM vocabulary and context file.</span></p>
+<p id=02f7 class=irc><cite>&lt;Zakim&gt;</cite> manu, you wanted to note &quot;how to justify&quot; wrt. special cases and how we converge.</p>
+<p id=b1c3 class="phone s07"><cite>ivan:</cite> We also need to resolve for Barcodes and Forgery Defense whether there should be inclusions.</p>
+<p id=2c69 class=irc><cite>&lt;dlongley&gt;</cite> +1 to ivan, those &quot;utilities&quot; (like render method, confidence method) should go into the base context to &quot;complete it&quot;</p>
+<p id=c8d0 class=irc><cite>&lt;dlongley&gt;</cite> as they aren't &quot;credential types&quot;, but utilities used across multiple credential types (like the other utilities that are in the base context today).</p>
+<p id=c9bd class="phone s03"><cite>manu:</cite> +1 to ivan. We have taken an approach with the JSON-LD context files and vocabularies that lets us remain flexible during the CR phase. In a perfect world we would make all of those decisions today with finality, but in reality each spec is moving on a different timeline, so we have created a way that allows implementations to test CR but ... allow us flexibility to move things around over the next couple of months.<br>
+<span id=b2e4>… We could move some of these terms from their current vocabulary, such as this credentialValidator (?). We should have these discussions ASAP.</span><br>
+<span id=4988>… All this to say that we have time to make these decisions, but ideally we make them quickly and with finality so we do not thrash implementations during CR.</span></p>
+<p id=4141 class="phone s07"><cite>ivan:</cite> I agree with manu. The CR phase essentially means that we have finished the technical work, and people in the outside world can look at it (as well as testing). It doesn't mean that the tests need to be done at the beginning of the CR period.<br>
+<span id=8713>… In the meantime, changing technical things is perfectly fine.</span></p>
+<p id=bf58 class=irc><cite>&lt;Zakim&gt;</cite> brent, you wanted to ask if it would be useful to make a resolution</p>
+<p id=aa8a class="phone s01"><cite>brent:</cite> Would it be useful to propose and pass a resolution here?</p>
+<p id=220d class="phone s08"><cite>TallTed:</cite> A small thing, I want to be clear that finality until we publish the rec doesn't really mean finality, these things are still mutable.</p>
+<p id=e62c class=irc><cite>&lt;ivan&gt;</cite> +1 to TallTed</p>
+<p id=9dfc class="phone s07"><cite>ivan:</cite> In my view I don't think we need it.</p>
+<p id=09f8 class="phone s01"><cite>brent:</cite> Anything else on this topic?</p>
+</section>
+
+<section>
+<h3 id=184e>Recognized Entities CR?</h3>
+<p id=0913 class="phone s01"><cite>brent:</cite> Let's move on to our final topic, Recognized Entities CR.</p>
+<p id=2c77 class=irc><cite>&lt;brent&gt;</cite> <a href="https://w3c.github.io/vc-recognized-entities/transitions/2026/CR/index.html">https://<wbr>w3c.github.io/<wbr>vc-recognized-entities/<wbr>transitions/<wbr>2026/<wbr>CR/<wbr>index.html</a></p>
+<p id=484c class="phone s01"><cite>brent:</cite> here is a link to a CR snapshot version that looks ready to go.<br>
+<span id=5eb2>… We have heard from the task force that they have gone through horizontal review and responded to feedback, except for accessibility where they do not expect concerns.</span></p>
+<p id=439b class="phone s03"><cite>manu:</cite> +1 to that, the task force feels ready to take this into the CR phase. We believe that we have addressed all of the community needs, for example GS1 and federated identifiers, UNTP, cross border trade, product conformity in the EU, and education. These are all concrete use cases people wanted to use the data model to solve. As a result of ... working on the spec we have created a generalized credential validation mechanism.<br>
+<span id=ced7>… We can treat moving normative text that has been accepted as an editorial change.</span><br>
+<span id=3fb1>… There are algorithms, threat model, security/privacy/market competition considerations. There are lots of examples, a test suite we are working on, and have responded to HR... we think we have ticked the boxes. The proposed CR date is 17 December, which hopefully leaves enough time for the administrative work.</span></p>
+<p id=a114 class="phone s07"><cite>ivan:</cite> I cannot do anything with the transition request this week. The 17th is still possible, but frankly it is tight.</p>
+<p id=3f88 class="phone s01"><cite>brent:</cite> Do folks need more time to review, or can we propose a resolution today?</p>
+<p id=10b5 class="phone s01"><cite>brent:</cite> not hearing anyone saying they need more time, please look at the text of the proposal.</p>
+<p id=cf62 class=irc><cite>&lt;brent&gt;</cite> PROPOSAL: Publish the Recognized Entities v1.0 specification ( <a href="https://w3c.github.io/vc-recognized-entities/transitions/2026/CR/index.html">https://<wbr>w3c.github.io/<wbr>vc-recognized-entities/<wbr>transitions/<wbr>2026/<wbr>CR/<wbr>index.html</a> ) as a Candidate Recommendation with a target publication date of December 17th 2026.</p>
+<p id=0146 class="phone s03"><cite>manu:</cite> the snapshot says the minimum time in CR is 31 days. I don't know if we said we expect the exit criteria to be two independent implementations, but that is in our charter.</p>
+<p id=c36a class="phone s01"><cite>brent:</cite> Do we need to set up Echidna?</p>
+<p id=f5a9 class=irc><cite>&lt;brent&gt;</cite> +1</p>
+<p id=fb77 class="phone s07"><cite>ivan:</cite> not in the resolution.</p>
+<p id=f5aa class=irc><cite>&lt;manu&gt;</cite> +1</p>
+<p id=f5ab class=irc><cite>&lt;dlongley&gt;</cite> +1</p>
+<p id=35a9 class=irc><cite>&lt;wes-smith&gt;</cite> +1</p>
+<p id=75a9 class=irc><cite>&lt;pdl-asu&gt;</cite> +1</p>
+<p id=75aa class=irc><cite>&lt;ivan&gt;</cite> +1</p>
+<p id=75ab class=irc><cite>&lt;JimR&gt;</cite> +1</p>
+<p id=75ac class=irc><cite>&lt;kezike&gt;</cite> +1</p>
+<p id=75ad class=irc><cite>&lt;TallTed&gt;</cite> +1</p>
+<p id=b5aa class=irc><cite>&lt;hsano&gt;</cite> +1</p>
+<p id=35ab class=irc><cite>&lt;michaelshea&gt;</cite> +1</p>
+<p id=b62b class=irc><cite>&lt;KevinDean&gt;</cite> +2</p>
+<p id=b5ab class=irc><cite>&lt;KevinDean&gt;</cite> -1</p>
+<p id=75ae class=irc><cite>&lt;ted&gt;</cite> +1</p>
+<p id=35ad class=irc><cite>&lt;dmitriz&gt;</cite> +1</p>
+<p id=f5ae class=irc><cite>&lt;Antony&gt;</cite> +1</p>
+<p id=f0d3 class=irc><cite>&lt;KevinDean&gt;</cite> It's +1.</p>
+<p id=a925 class=irc><cite>&lt;JimR&gt;</cite> JimR is invited expert also</p>
+<p id=f432 class=resolution><strong>RESOLUTION:</strong> Publish the Recognized Entities v1.0 specification ( <a href="https://w3c.github.io/vc-recognized-entities/transitions/2026/CR/index.html">https://<wbr>w3c.github.io/<wbr>vc-recognized-entities/<wbr>transitions/<wbr>2026/<wbr>CR/<wbr>index.html</a> ) as a Candidate Recommendation with a target publication date of December 17th 2026.</p>
+<p id=0e39 class="phone s01"><cite>brent:</cite> The only -1 is a joke (counteracted by +2) so we are resolved! Thanks everyone.</p>
+</section>
+
+<section>
+<h3 id=da70>AOB</h3>
+<p id=e027 class="phone s06"><cite>wes-smith:</cite> How do I respond to the horizontal review feedback? What are the next steps?</p>
+<p id=dd24 class="phone s06"><cite>wes-smith:</cite> If I've raised a PR, what do I do next?</p>
+<p id=e0f8 class=irc><cite>&lt;Zakim&gt;</cite> manu, you wanted to say something on a completely separate topic -- new production deployment of VCs.</p>
+<p id=10000 class="phone s03"><cite>manu:</cite> Totally separate topic, if you live in California and you have the CADMV app installed, which 1 million + people do, you can now pick up W3C VCs not only for Vehicle Title (42 million vehicles) but also your Vehicle Registration and proof of insurance.<br>
+<span id=f9cd>… If you live in California you should try it out.</span><br>
+<span id=a453>… There is a free public verifier as well.</span><br>
+<span id=72fb>… You can prove that you own your vehicle and that it is registered/insured.</span><br>
+<span id=8b09>… Pretty big new deployment of W3C VCs in CA.</span></p>
+</section>
+</main>
+
+<div id=ResolutionSummary>
+<h2>Summary of resolutions</h2>
+<ol>
+<li><a href="#f432">Publish the Recognized Entities v1.0 specification ( https://<wbr>w3c.github.io/<wbr>vc-recognized-entities/<wbr>transitions/<wbr>2026/<wbr>CR/<wbr>index.html ) as a Candidate Recommendation with a target publication date of December 17th 2026.</a></li>
+</ol>
+</div>
+
+
+<address>Minutes manually created (not a transcript), formatted by <a
+href="https://w3c.github.io/scribe2/scribedoc.html"
+>scribe.perl</a> version 244 (Thu Feb 27 01:23:09 2025 UTC).</address>
+
+</body>
+</html>
