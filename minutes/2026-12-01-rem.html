@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<title>VCWG Render Method &ndash; 1 December 2026</title>
+<meta name=viewport content="width=device-width">
+<link rel="stylesheet" type="text/css" title="2018" href="https://www.w3.org/StyleSheets/scribe2/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/base.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/2004/02/minutes-style.css">
+<link rel="alternate stylesheet" type="text/css" title="Fancy" href="https://www.w3.org/StyleSheets/scribe2/fancy.css">
+<link rel="alternate stylesheet" type="text/css" title="Typewriter" href="https://www.w3.org/StyleSheets/scribe2/tt-member.css">
+</head>
+
+<body>
+<header>
+<p><a href="https://www.w3.org/"><img src="https://www.w3.org/assets/logos/w3c-2025/svg/w3c-white.svg" alt=W3C border=0 height=60 width=60></a></p>
+
+<h1>VCWG Render Method</h1>
+<h2>1 December 2026</h2>
+
+<nav id=links>
+</nav>
+</header>
+
+<div id=prelims>
+<div id=attendees>
+<h2>Attendees</h2>
+<dl class=intro>
+<dt>Present</dt><dd>Benjamin_Young, Dave_Longley, Dmitri_Zagidulin, Ivan_Herman, Kayode_Ezike, Manu_Sporny, Parth_Bhatt, Patrick_St-Louis, Phillip_Long, Sebastian_Schmittner, Ted_Thibodeau_Jr</dd>
+<dt>Regrets</dt><dd>-</dd>
+<dt>Chair</dt><dd>-</dd>
+<dt>Scribe</dt><dd>transcriber</dd>
+</dl>
+</div>
+
+<nav id=toc>
+<h2>Contents</h2>
+<ol>
+<li><a href="#14bd">Timeline For Candidate Rec</a></li>
+<li><a href="#a9ee">Precr And Postcr Issues</a></li>
+<li><a href="#c712">Language Object Pull Request</a></li>
+<li><a href="#f2bc">Linking Versus Embedding</a></li>
+<li><a href="#86e4">Summary Internationalization</a></li>
+<li><a href="#358b">Summary Dsl Review</a></li>
+</ol>
+</nav>
+</div>
+
+<main id=meeting class=meeting>
+<h2>Meeting minutes</h2>
+<section><p id=357f class="phone s01"><cite>Ivan_Herman:</cite> Okay.</p>
+<p id=7984 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Hi Dave. Hi Van.</p>
+<p id=c877 class="phone s03"><cite>Dave_Longley:</cite> Hey everybody.</p>
+<p id=8100 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Hey Patrick, good</p>
+<p id=7dfb class="phone s04"><cite>Patrick_St-Louis:</cite> Good morning.</p>
+<p id=265f class="phone s02"><cite>Dmitri_Zagidulin:</cite> All right. So,</p>
+<p id=ebd8 class="phone s02"><cite>Dmitri_Zagidulin:</cite> All right, it's 3 past the hour. Let's get started. So, welcome everyone to the uh weekly VC render methods task force of the verifable credentials working group. Uh we've uh been on bit of sobatical for a couple weeks due to holidays and I suspect in a few more weeks uh we'll do it again. But meanwhile uh we got lots of stuff to do. Uh so let's see. how much we can get done during this call. Uh, as always, we're under W3C uh, code of conduct and IP restriction agreements and these meetings are recorded. Uh, before we start, any uh any announcements uh, or general questions from the group? Manu, please go ahead.</p>
+</section>
+
+<section>
+<h3 id=14bd>Timeline For Candidate Rec</h3>
+<p id=140b class="phone s05"><cite>Manu_Sporny:</cite> Uh, thanks Demetri. I I think the general question is what is our timeline for um candidate wreck? Uh, and how quickly can we get there? Um, I know that we have internationalization feedback and we're kind of working on that. I don't know, Dimmitri, if you've been able to go through and kind of triage precr issues. Um, I think the major thing that we needed to close out was this, um, you know, decisions around the the summary, uh, rendering thing or whatever we're calling it. Um, is there anything else that we we think we need to I guess the question is…</p>
+<p id=c7f8 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Yeah.</p>
+<p id=fafc class="phone s05"><cite>Manu_Sporny:</cite> what is our target for CR? Um and and my hope is that this is not something that is going to drag out for longer than it has. That our target is going to be January. Uh I feel like that's doable, but you know, we we need to pick up the pace on the PRs. I have finished off um uh the um I have finished off a lot of what's needed for recognized entities. So, I have some, you know, ability to do um PRs on a spec and I'm trying to figure out which one is the is the is the closest one ready to go. Um uh so that that's kind of like a you know,…</p>
+<p id=4e65 class="phone s05"><cite>Manu_Sporny:</cite> in order to answer that though, I think we need someone to go through and triage uh what's prec and postCR and then we need to start aggressively getting pull requests in to uh address those items. Um,</p>
+<p id=f305 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Uh yeah,…</p>
+</section>
+
+<section>
+<h3 id=a9ee>Precr And Postcr Issues</h3>
+<p id=7927 class="phone s02"><cite>Dmitri_Zagidulin:</cite> great point. So fortunately I think most of the most of the issues that we have are are all related. Uh basically the heavy lifts that we have is uh to finalize the summary fields and to get consensus on the language of um how we're doing internationalization on all of the on all of the nodes.</p>
+<p id=ffff class="phone s02"><cite>Dmitri_Zagidulin:</cite> like those are two main uh heavy lifts and I think everything else falls out uh of those but I will go through and label precr. Um I I can I can get to that today. Yeah. So it's those two things. Uh we have this discussion about dynam dynamic updatability but we can push that to uh next method or uh to postcr and the rest are just internationalization. Yep. Okay. phone operators that's part of the template work and threat model the phone home mitigations as uh as our familiar uh question. Okay.</p>
+</section>
+
+<section>
+<h3 id=c712>Language Object Pull Request</h3>
+<p id=c182 class="phone s02"><cite>Dmitri_Zagidulin:</cite> So uh yes. So I think uh my my personal goal um as as one of the spec editors is uh January at least probably middle of January given uh given the holidays but uh let's uh see how much we can come to consensus here. All right. So, uh, diving in, taking a look at the pull requests. Uh, we have request minor link fix uh that just updates uh instead of a section in the main VC spec. It now points to the separate uh VC threat model uh document.</p>
+<p id=8642 class="phone s02"><cite>Dmitri_Zagidulin:</cite> So we're just going to merge that so that the automated issue 105 by the linkbot uh can be can be addressed. More interestingly, uh we have um the language object uh which we've had a discussion uh during the last call and uh Manu uh posted a comment saying uh would rather avoid the JSON mechanisms but won't die on the hill And if I remember correctly the discussion from uh last call, it was</p>
+<p id=6e97 class="phone s02"><cite>Dmitri_Zagidulin:</cite> we may not have a uh better alternative does um than than just pointing at the uh overall VC data model internationalization uh property. So what what's that issue here? We have this specifically for the summary um VC render method suite.</p>
+<p id=5046 class="phone s02"><cite>Dmitri_Zagidulin:</cite> we had this notion that we we were we were trying to treat it as a uh sort of raw JSON non-JSON object which then brings up the question of okay if it's a nonJSON the object how are we doing internationalization well our original approach was to say okay this is not JSON but we're going to use the same mechanisms as JSONLD but that ran into uh some objections from the group. Uh so to start with uh just curious where we're focused in on this issue currently. So we've got Dave and then Mon. Go ahead Dave.</p>
+<p id=ef7e class="phone s03"><cite>Dave_Longley:</cite> Yeah, I just wanted to point out uh this PR actually um this discussion is one we need, you know, we can continue uh somewhere else, but it doesn't make sense for this PR. These properties both appear uh on the render suite which is in JSONLDD. They do not appear inside of the payload. So, it's not really doesn't make any sense to have that discussion for these two properties. I'm also not entirely sure that we need to be even expressing these two properties here uh since you can already use name and description uh anywhere in the VC. So, but it's also I don't think a problem. Um but the the discussion you're talking about, Demetri, I think applies to something that happens inside of a payload.</p>
+<p id=1d54 class="phone s03"><cite>Dave_Longley:</cite> Uh and we were looking at using this for the summary method as you were saying. Uh when that is expressed inside of a payload.</p>
+<p id=7b14 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Yes, thank you for the clarification.</p>
+<p id=10000 class="phone s02"><cite>Dmitri_Zagidulin:</cite> So, uh this is specifically was a PR to address uh a Phillips's um initialization review comment that name and description should include optional language direction metadata. So because those fields were already uh in the spec and they were just referencing the overall VC data model spec that's what this PR does. Uh so with that in mind does that change uh your comment? Go ahead. You're up next on the game.</p>
+<p id=d00e class="phone s05"><cite>Manu_Sporny:</cite> Uh, so, uh, I think we're rehashing decisions we made. I was fine with us going ahead with the JSONLDD stuff. That's where we, I think, got to last time. I agree with Dave and I was confused. This thing yeah this thing has nothing to do with um uh this thing has nothing to do with the the summary DSL and… Manu Sporny:</p>
+<p id=107b class="phone s02"><cite>Dmitri_Zagidulin:</cite> Fantastic. Okay.</p>
+<p id=c6eb class="phone s05"><cite>Manu_Sporny:</cite> and we should probably not restate things that are already in the spec there. Uh we there is language that we use in recognized entities that basically says the usage of this field is defined in VCTM blah blah blah. So that's that's…</p>
+<p id=1966 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Great. Which is…</p>
+<p id=b44d class="phone s05"><cite>Manu_Sporny:</cite> what we should be.</p>
+<p id=6501 class="phone s02"><cite>Dmitri_Zagidulin:</cite> which is exactly what this PR says. Okay. Great. It's as described in DCDM.</p>
+<p id=c590 class="phone s05"><cite>Manu_Sporny:</cite> Uh no uh this one. No, I'm saying that we define name.</p>
+<p id=d7df class="phone s06"><cite>Benjamin_Young:</cite> Yeah. Video name and description.</p>
+<p id=d8d4 class="phone s05"><cite>Manu_Sporny:</cite> I think don't don't we? We we define name in VC. I might be wrong here. I thought we define name in the VC data model. Um uh names and descriptions. Yeah. So we should we should say that this property like uh um is is described in here here's the link right and that's where it talks about language value objects and…</p>
+<p id=b7c3 class="phone s01"><cite>Ivan_Herman:</cite> It doesn't reference. Okay.</p>
+<p id=c10a class="phone s05"><cite>Manu_Sporny:</cite> language and base direction and all that kind of stuff. Let me find the BC recognized recognized entities. What we do in BC recognized here's the here's the exact text,…</p>
+<p id=fdd7 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Okay. Uh in that case I will update the uh the PR to point to that. So general properties uh perfect perfect.</p>
+<p id=6be7 class="phone s05"><cite>Manu_Sporny:</cite> right? We should be saying, you know,</p>
+<p id=d3bc class="phone s02"><cite>Dmitri_Zagidulin:</cite> So I will Uh,…</p>
+<p id=6ff5 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Ivon, no problem.</p>
+<p id=2578 class="phone s01"><cite>Ivan_Herman:</cite> I may talk about things that you guys discuss when I Google around.</p>
+<p id=10001 class="phone s01"><cite>Ivan_Herman:</cite> Sorry about that if this is the case. But this is a little bit confusing to me because what what money refers to uh from within the recognized entity as well as the target is all within the how should I say the realm of JSON LD which is fine. But if my understanding is correct, you are talking about and I use the term key and not property for very good purpose that you are talking about JSON which is not JSON RD. Uh so you cannot you know you you can of course refer to the JSON RD description of something which is called JSON…</p>
+<p id=b36a class="phone s01"><cite>Ivan_Herman:</cite> but it is terribly confusing. Am I completely wrong?</p>
+<p id=9b67 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Uh so this is uh uh this is not yet that discussion.</p>
+<p id=c807 class="phone s02"><cite>Dmitri_Zagidulin:</cite> uh the name and description fields are outside the payload, outside the thing that we're terming just JSON. Yeah, no worries. Uh Kate, uh we'll we'll come back to to that thought uh in just a second. But as far as this thing, uh sounds like uh we can merge the PR as is and then I'll come back and just repoint the name and description to the uh VC data model. So no, no problem here.</p>
+<p id=a9b5 class="phone s01"><cite>Ivan_Herman:</cite> Okay, then I shut up.</p>
+</section>
+
+<section>
+<h3 id=f2bc>Linking Versus Embedding</h3>
+<p id=de02 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Uh okay. Uh so I will I will come back and redo it according to this uh this comment. All right. And that that also uh takes care of PR 102 which is allowing language value objects for name and description fields will just point to uh the overall DC data model. Okay. Uh next we have PR 103. uh which is um Patrick St. Louis's one. So couple of things there, some minor uh uh minor corrections to the link. Uh if you could accept the the suggestions, but more importantly uh we have uh some comments from Manu and Dave.</p>
+<p id=ebf3 class="phone s02"><cite>Dmitri_Zagidulin:</cite> So from Manu that we should move uh the section of linking versus versus embedding to overall VC spec and uh move the threat model discussion to the threat model specifically to the render method threat model document. be careful to have as the the fewest number of uh normative language statements so that we can make sure that it's testable and then some questions from Dave that yeah go ahead Dave</p>
+<p id=10002 class="phone s03"><cite>Dave_Longley:</cite> Yeah. So, just to speak to my comments, um I felt like the PR was uh more or less at a high level suggesting that this kind of the the following kind of advice. Uh always embed things uh unless you can't do it. And I think that was not quite the right advice. I think the right advice is always uh model things to support group privacy uh unless you can't do it. And if you can't do it, then you have to embed. And I think that's uh better advice. It keeps uh it keeps the focus on privacy and it and it also enables credentials to be small because you're e externally linking to things that support group privacy. And so that seems to be uh much better advice than uh just telling people to embed as much as they possibly can.</p>
+<p id=3ce2 class="phone s03"><cite>Dave_Longley:</cite> uh which is will will hit limits and then will create more privacy problems. So the the privacy first advice is do group privacy and…</p>
+<p id=e4db class="phone s02"><cite>Dmitri_Zagidulin:</cite> Makes sense. Gotcha.</p>
+<p id=5c1c class="phone s03"><cite>Dave_Longley:</cite> when you can't embed</p>
+<p id=7396 class="phone s04"><cite>Patrick_St-Louis:</cite> Uh yeah, if all these so what you just explained Dave if if that's already captured in the comment I can look at um you know including this here and and moving it to the VC data model. Uh when I took this issue so obviously the issue was dating back from October 2025. Um and yeah I just took it. It was ready for PR and it it was seemed pretty straightforward. Uh it seems like now we're just kind of redising uh the issue itself and where it should live. Uh so what I can do is maybe capture some of these new feedbacks on the issue so that we know uh when it's closed that it's moved to the VC data model and open um an issue on the data model as well.</p>
+<p id=e9ec class="phone s04"><cite>Patrick_St-Louis:</cite> Um yeah. Is is that what I'm hearing we want to do?</p>
+<p id=5bbf class="phone s02"><cite>Dmitri_Zagidulin:</cite> Uh, yes,…</p>
+<p id=0364 class="phone s02"><cite>Dmitri_Zagidulin:</cite> I think so. Mon, go ahead.</p>
+<p id=b30c class="phone s05"><cite>Manu_Sporny:</cite> Um I think we should just transfer the issue Patrick.</p>
+<p id=29ad class="phone s05"><cite>Manu_Sporny:</cite> So plus one to noting what we've discussed but we have a capability of just transferring the issue. So uh I can do that. Uh or I think Dmitri you might be able to do that as well. There you go. Transfer issue.</p>
+<p id=0115 class="phone s04"><cite>Patrick_St-Louis:</cite> Yeah, that seems a bit more straightforward.</p>
+<p id=c916 class="phone s02"><cite>Dmitri_Zagidulin:</cite> All right, fantastic. And that means we can close this PR and…</p>
+<p id=fe3d class="phone s02"><cite>Dmitri_Zagidulin:</cite> open corresponding ones on the DC data model. Is that what Mhm.</p>
+<p id=917b class="phone s04"><cite>Patrick_St-Louis:</cite> Um, leave it open for now.</p>
+<p id=c362 class="phone s04"><cite>Patrick_St-Louis:</cite> I will uh look at it. I will close it myself.</p>
+<p id=e524 class="phone s04"><cite>Patrick_St-Louis:</cite> I will make sure everything is transferred over and close it with a comment. Uh, if we agree that I can do this, I'm fine.</p>
+<p id=e4b2 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Fantastic. Okay,…</p>
+<p id=43c9 class="phone s02"><cite>Dmitri_Zagidulin:</cite> wonderful. Thank you. All right. Uh that takes care of 102 and 103. Uh come uh coming back to the uh in language pull request. So we we had uh several discussions about it. uh we talked about Mono's objection and uh a Phillips's comments that uh we should not rely on the uh step language mechanism we shouldn't rely on the protocol that we should handle it in the data model and uh I believe Manu and and I think Dave uh pointed out that we still want</p>
+<p id=6a30 class="phone s02"><cite>Dmitri_Zagidulin:</cite> a uh languages available field uh but not not use uh the in language term. Uh so and that's that's the difference between specifying which language this particular template is in versus saying okay we have this option of uh this menu of languages and you can select um select templates based on on those. So I will make a uh new PR with uh with a different field. Go ahead Dave.</p>
+<p id=c5a4 class="phone s03"><cite>Dave_Longley:</cite> Yeah, and…</p>
+<p id=be08 class="phone s03"><cite>Dave_Longley:</cite> I also had a slightly more nuanced uh note there about privacy, which is that the best thing to actually do is to have a single template that supports all of the languages uh for from a privacy perspective.</p>
+<p id=0af2 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Let's see.</p>
+<p id=cd70 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Yes, that's not always possible though.</p>
+<p id=c59f class="phone s03"><cite>Dave_Longley:</cite> Um there there might be other cons. Yeah, there might be other considerations that make that challenging, but we need we will have to talk about that in the threat model. uh if you can't that that should be the the top choice to protect privacy. If you can't do that, we need to talk about then the threat model because it will cause uh clients to leak that information when they request different templates.</p>
+<p id=63b6 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Right. So one thing that that we did come to consensus on is that for the static suite we don't we don't differentiate um we don't do link to uh that static is always embedded.</p>
+<p id=152f class="phone s02"><cite>Dmitri_Zagidulin:</cite> We don't do outside links because static uh render suites by by definition by their nature contain PII uh and so disqualify. So the main discussion is essentially the summary and the template like uh suite and specifically the summary the uh HTML HTML app suite has the ability to potentially handle multiple languages in the app itself. So that's not a problem. So really what we're talking about is selecting uh le let's say summary payloads based on um uh selecting embedded static suites or uh embedded or linked uh summary payloads.</p>
+<p id=8187 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Alternative.</p>
+<p id=ea05 class="phone s03"><cite>Dave_Longley:</cite> Yeah, we should talk and…</p>
+<p id=15ec class="phone s03"><cite>Dave_Longley:</cite> we should talk about why um summaries can't why you can't have one summary with a variety of different language options within it. I think I think the model we've been talking about supports that. Um, and if it if it does and there is not a good reason why you couldn't bundle these things, then uh well that that's the wrong uh framing. We we should talk about when you would need to split these up and if and and I don't know that we necessarily have a good reason why you would have to split them up.</p>
+<p id=7a55 class="phone s03"><cite>Dave_Longley:</cite> And if you and if that's not true, then we should uh tell people not to split them up.</p>
+<p id=6dd4 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Right. And for summary specifically,…</p>
+<p id=145c class="phone s02"><cite>Dmitri_Zagidulin:</cite> because the labels themselves can be internationalized, they don't need to necessarily be split up. Mona, go ahead.</p>
+</section>
+
+<section>
+<h3 id=86e4>Summary Internationalization</h3>
+<p id=38fb class="phone s05"><cite>Manu_Sporny:</cite> Yes, that's right, Dimmitri. I I think um that's what I was getting ready to say. Uh I think we have presuming we're going to reuse the you know the JSONLDD uh language direction uh uh stuff for the summary uh mechanism. Um we can have uh multiple different languages in the summary domain specific language and we can do the same thing for HTML and the only thing that you need to pass into the renderer is the uh the list of preferred languages um from the application. Um, so I think we have a unified solution that meets the internationalization requirements and meets the privacy requirements by basically telling people you should bundle all of your languages together into one template.</p>
+<p id=b90e class="phone s05"><cite>Manu_Sporny:</cite> Um,</p>
+<p id=88d5 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Uh let's see and just make sure that I captured everything that you said. Uh so clients pass pass in the sweet renderer uh the uh HTML uh sweet and just support multiple languages. So the only thing that uh remains is static embedded. Do we need a way to say that this NFC or this image static payload is in English or Spanish? And for for the for the consuming client to be able to</p>
+<p id=10003 class="phone s02"><cite>Dmitri_Zagidulin:</cite> select the static payload based on user preferences. So we said we don't need it for the summary, we don't need it for HTML. Uh only thing that remains is uh static embedded. That's from the group panel.</p>
+<p id=9c36 class="phone s05"><cite>Manu_Sporny:</cite> I'm wondering if we can avoid talking about this by saying if you need to do multi- language support, you need to use summary and or uh uh and or the HTML render method because otherwise we're put in a position where we're having to just reinvent you know language stuff. we can basically say static does not support internationalization use HTML or summary and until somebody comes along and says I absolutely cannot solve my use case in that way um and it's a you know a decent sized use case I think we should just not buy this trouble for our</p>
+<p id=0c8b class="phone s02"><cite>Dmitri_Zagidulin:</cite> got it,…</p>
+<p id=03fa class="phone s02"><cite>Dmitri_Zagidulin:</cite> Dave. Wait though,…</p>
+<p id=def0 class="phone s03"><cite>Dave_Longley:</cite> Yeah, I agree with that.</p>
+<p id=80f6 class="phone s03"><cite>Dave_Longley:</cite> And I also wanted to note that some image formats support their own metadata. And so another thing if we want to</p>
+<p id=db48 class="phone s02"><cite>Dmitri_Zagidulin:</cite> wait though. Uh this this I can only speak to because uh the uh what are they called? Open badges version two that were baked as images uh the deployment experience over the last however many years they were out in the field is that the uh essentially the image exif gets stripped out by way too many clients and that information gets lost.</p>
+<p id=92d5 class="phone s02"><cite>Dmitri_Zagidulin:</cite> So like when you when you post it on on a chat message or a message board which is how uh these images are often consumed uh the language metadata gets stripped out…</p>
+<p id=4b57 class="phone s02"><cite>Dmitri_Zagidulin:</cite> but that that's minor. Go ahead Dave.</p>
+<p id=6386 class="phone s03"><cite>Dave_Longley:</cite> Yeah, that's a different consideration…</p>
+<p id=08de class="phone s03"><cite>Dave_Longley:</cite> because we were talking about putting the metadata in the VC and if you were to strip it out of the VC, you your VC would no longer verify it and so on. That's a that's a totally different problem from pulling the image out,…</p>
+<p id=8d30 class="phone s02"><cite>Dmitri_Zagidulin:</cite> That's a totally different Yeah. Yeah. Yeah. Dave Longley:</p>
+<p id=21a4 class="phone s03"><cite>Dave_Longley:</cite> copy and pasting it somewhere. So, uh,… Dave Longley:</p>
+<p id=8fc1 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Right. Got it.</p>
+<p id=10004 class="phone s03"><cite>Dave_Longley:</cite> anyway, but my point was just going to be some image formats support that metadata, and so if you wanted to include it, you could, and it would be part of what gets signed in the VC. So, you couldn't just strip that out uh without losing it in the VC. Uh, and it whatever you do with an image after it's in the VC, uh, you would lose anything we would have to say anyway. Um, so I don't I don't think that's a a a problem.</p>
+<p id=df5b class="phone s02"><cite>Dmitri_Zagidulin:</cite> Okay, great.</p>
+<p id=3531 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Uh in that case I'm going to close this PR uh and we will uh salvage whatever necessary pieces especially of this comment uh in in other PRs. Okay. So that that then leaves us with uh the discussion for all right we sorted out languages for HTML sorted out language for static which is see elsewhere uh which means I just want to confirm if I remember correctly during the previous call for summary payload</p>
+<p id=7beb class="phone s02"><cite>Dmitri_Zagidulin:</cite> load specifically uh Manu what what do you uh remember the consensus being as far as using JSON internationalization versus not okay okay all right so for some yeah let me just capture that here Okay,…</p>
+<p id=eba4 class="phone s05"><cite>Manu_Sporny:</cite> We're going to use JSON LD internationalization.</p>
+<p id=82c7 class="phone s02"><cite>Dmitri_Zagidulin:</cite> wonderful. Uh, in that case, what are our Okay, so this by the way, uh, thank you so much to everyone. This is this is big uh big progress.</p>
+<p id=34a6 class="phone s02"><cite>Dmitri_Zagidulin:</cite> We're going to be able to close a bunch of these issues just with uh this discussion here and…</p>
+</section>
+
+<section>
+<h3 id=358b>Summary Dsl Review</h3>
+<p id=ecf2 class="phone s02"><cite>Dmitri_Zagidulin:</cite> and with this comment. What remains uh mono?</p>
+<p id=1824 class="phone s05"><cite>Manu_Sporny:</cite> Can we take a look at the uh summary DSL and…</p>
+<p id=3d20 class="phone s05"><cite>Manu_Sporny:</cite> make sure that we have answers to all of the questions?</p>
+<p id=e068 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Yes, let's do that. All right. So, uh summary object uh name and description which we uh agreed during our first discussion during this call is we're going to point to uh just the top level VCDM name and description.</p>
+<p id=47a9 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Uh we have icon and theme for primary gradive.</p>
+<p id=8353 class="phone s03"><cite>Dave_Longley:</cite> I was I didn't mean to interrupt you. I was just going to note I think we have a couple of other issues from other implementations that we're doing something similar to summary that we still have not incorporated into this DSL.</p>
+<p id=62a8 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Yes. Yeah.</p>
+<p id=701e class="phone s03"><cite>Dave_Longley:</cite> And so I just was going to highlight that after you had talked about the field sir.</p>
+<p id=633d class="phone s02"><cite>Dmitri_Zagidulin:</cite> So, uh, what Dave is referring to is, uh, issues 82 and, um, 83 that that we had B.</p>
+<p id=977c class="phone s02"><cite>Dmitri_Zagidulin:</cite> that basically said, let's compare it to the diff credential manifest and to the uh sort of existing bedrock uh wallet card prior art. Uh and we I think we discussed them during uh previous call, but yeah, we we can definitely take a look at them to see if any of these are missing. We also have uh this</p>
+<p id=285e class="phone s02"><cite>Dmitri_Zagidulin:</cite> uh um issue from Benjamin the number 81 that says we essentially have the uh uh two properties that do something very similar. We have this fields set and we have this render property set and it would it might make sense to combine them uh into the same thing. Okay, but so back back to my question, let's let's take a look at the DSL.</p>
+<p id=e128 class="phone s02"><cite>Dmitri_Zagidulin:</cite> What do we have? Uh we have name description inherited. We have icon and theme. And we have we have valid from and valid until which uh I think we discussed previously that we don't need a separate uh valid from valid until that's separate from the VC data model. We're going to link the so we're going to remove these and link them to the life cycle of the parent VC. Go ahead. Gone.</p>
+<p id=43a7 class="phone s01"><cite>Ivan_Herman:</cite> Well, that's exactly the kind of problem I had. I I I know I am just stirring up mud, but uh we are talking about JSON keys and the JSON uh definition. Referring back to the JSON LD valid from and valid until directly is sort of misleading and confusing for me. the fact that as it is now if you can move back to the to the text as valid from…</p>
+<p id=1f7b class="phone s01"><cite>Ivan_Herman:</cite> which conforms to the property etc etc I can leave with because what we really do here we say the kind of values that we accept for valid from valid until are the same as as in BCDM but well…</p>
+<p id=f0dc class="phone s02"><cite>Dmitri_Zagidulin:</cite> Wait, wait.</p>
+<p id=9275 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Just to clarify, just clarify. We're going to delete these two fields. So, they're not going to say anything.</p>
+<p id=e330 class="phone s01"><cite>Ivan_Herman:</cite> but that's my problem but no no wait a minute that's my problem uh you cannot just take uh two properties that are defined under a totally different environment which is JSON LD and dump it into into here.</p>
+<p id=004d class="phone s02"><cite>Dmitri_Zagidulin:</cite> But we're not we're going to get rid of those properties completely. Like we're going to say we're we're not going to allow separate expiration for the render method suite. There's the top level VC expiration and…</p>
+<p id=ca46 class="phone s01"><cite>Ivan_Herman:</cite> Ah ah uh okay.</p>
+<p id=bab9 class="phone s02"><cite>Dmitri_Zagidulin:</cite> that's it. Yeah. Yeah. Yeah. So, we're going to get rid of uh</p>
+<p id=a6b7 class="phone s02"><cite>Dmitri_Zagidulin:</cite> this problem.</p>
+<p id=ee36 class="phone s01"><cite>Ivan_Herman:</cite> Sorry. Sorry…</p>
+<p id=6e17 class="phone s01"><cite>Ivan_Herman:</cite> then I misunderstood.</p>
+<p id=d541 class="phone s02"><cite>Dmitri_Zagidulin:</cite> No, no problem. No problem. It's It's confusing, but like the good news is we can delete stuff.</p>
+<p id=61a7 class="phone s01"><cite>Ivan_Herman:</cite> Right. Okay. Okay.</p>
+<p id=3b22 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Yeah. Okay. So then then we have uh just just these things from uh from the payload. So let's let's take the fields property first, right? We So what is it? It's</p>
+<p id=c677 class="phone s02"><cite>Dmitri_Zagidulin:</cite> essentially a listing of the fields in of the of the fields in the verifiable credential that's relevant to the render display. Uh and that way we can internationalize not just their values but their labels as well. And that brings up the uh Benjamin's issue 81 which I agree with that we have this uh not only do we have the fields from summary, but we also have a top level render method property uh which is uh called render property. And so we're essentially duplicating logic there that we should probably uh combine. Go ahead, Dave. Aha,…</p>
+<p id=0a71 class="phone s03"><cite>Dave_Longley:</cite> uh sorry but I disagree. I I think those two properties are doing doing very different things and…</p>
+<p id=6159 class="phone s02"><cite>Dmitri_Zagidulin:</cite> it's all smart. Dave Longley:</p>
+<p id=c633 class="phone s03"><cite>Dave_Longley:</cite> they appear in different places. So render property appears in the JSON LD in the render suite and…</p>
+<p id=e8b7 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Tell us more.</p>
+<p id=c972 class="phone s03"><cite>Dave_Longley:</cite> all it does is identify pointers to the data that will be used with that particular render method and its main properts main purpose is anyone who's reading the render suite can see what properties will be used in the display and that's useful for a number of different reasons uh and allows you to do effectively selective disclosure into a rendering pipeline and you and know that uh those are the only things that uh a particular render suite has announced that it needs to use and that's very different from a set of fields and they're and how you would display them and…</p>
+<p id=1c88 class="phone s03"><cite>Dave_Longley:</cite> all that other information and so I do think they have very different purposes they appear in different places um uh so to quickly answer I mean it's different based on…</p>
+<p id=9352 class="phone s02"><cite>Dmitri_Zagidulin:</cite> So, so can I ask…</p>
+<p id=483c class="phone s02"><cite>Dmitri_Zagidulin:</cite> why why is that different though? Because both are list of fields. Uh, and we got Benjamin Dave Longley:</p>
+<p id=dffb class="phone s03"><cite>Dave_Longley:</cite> what I said the render property is only pointers to fields and only highlights what a what a render method will use and so the there is that is a very significant difference between the two things fields goes in and talks about uh provides internationalized labels and other metadata and information about that about each individual field and does it in order uh purpose uh than just identifying the pieces of information that will be used in a rendering.</p>
+<p id=2ba9 class="phone s02"><cite>Dmitri_Zagidulin:</cite> I'm sorry. Are you okaying? add fields list twice in in these two fields.</p>
+<p id=93fb class="phone s03"><cite>Dave_Longley:</cite> they appear in totally different places. One of them appears in the VC when you're when you're reading the VC and making a decision about what uh render method to choose and the other you go fetch a payload from the internet that then has all the information about how to use that payload to render the VC…</p>
+<p id=def4 class="phone s03"><cite>Dave_Longley:</cite> which you selectively disclose and pass into it. So that they are at different parts of the processing pipeline and they have they have different purposes.</p>
+<p id=0eb9 class="phone s02"><cite>Dmitri_Zagidulin:</cite> to Benjamin.</p>
+<p id=d209 class="phone s06"><cite>Benjamin_Young:</cite> Yeah, I think it's the separability of the two objects that causes the need for these to be two objects. um because other otherwise you can't really prep for what you're going to pass into the renderer. Um this is the 2,000% likely to get out of sync uh situation.</p>
+<p id=2004 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Right. That's the concern.</p>
+<p id=c27d class="phone s06"><cite>Benjamin_Young:</cite> And that that was the big thing that I was trying to raise here is that I don't currently conceive of a time when these two should be out of sync. Um, but it it seems inevitable that they will be out of sync, especially if essentially two different groups are managing the two different lists. So, I understand you don't want to go get the render method before you decide what you're going to selectively disclose to it. But, I'm also not sure why that's the case in some senses other than like there's a hit you have to take to do it.</p>
+<p id=bc72 class="phone s02"><cite>Dmitri_Zagidulin:</cite> That's That's my concern, too.</p>
+<p id=dc56 class="phone s06"><cite>Benjamin_Young:</cite> But if there's two lists, they will get out of sync. So, I don't I don't know…</p>
+<p id=ecc2 class="phone s06"><cite>Benjamin_Young:</cite> how to address that. And that seems worse in my opinion.</p>
+<p id=debb class="phone s03"><cite>Dave_Longley:</cite> Um so…</p>
+<p id=10005 class="phone s03"><cite>Dave_Longley:</cite> if if your worst fears are realized then uh what happens uh because there will always be there must always be some kind of uh error handling code in place here. If your worst feel fears are realized, then either the uh some fields that could be expressed will not be expressed uh because they would be out of sync in that uh the the list in the VC would be too small relative to what's in the rendering for what you could show.</p>
+<p id=b0cc class="phone s03"><cite>Dave_Longley:</cite> or the inverse of that happens and you end up providing more data to the renderer than is strictly necessary and there is no change in the display. And so really only like one of those is an overshare with the renderer, but it was an overshare based on something that the the user or whoever would have consented to anyway because they saw a a list of fields that they were okay with sending to the renderer. The renderer just didn't use them all. So I I think that's that is a non-issue. So the only issue we have is if the the two lists are out of sync uh and they're out of sync such that there's not enough data passed into the renderer to render everything that's there.</p>
+<p id=ccd0 class="phone s03"><cite>Dave_Longley:</cite> Those fields will just be absent. Um, I think that's an acceptable thing to do given the benefits of keeping these things separate.</p>
+<p id=0698 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Benjamin. Yeah,…</p>
+<p id=367a class="phone s06"><cite>Benjamin_Young:</cite> Can Can you make the case for the benefits…</p>
+<p id=9038 class="phone s06"><cite>Benjamin_Young:</cite> because I don't I</p>
+<p id=9f3a class="phone s02"><cite>Dmitri_Zagidulin:</cite> that's what I'm wondering too. Like I I don't see the problem with combining the labels with the fields that need to be selected disclosed. Like why maintain the list twice.</p>
+<p id=0624 class="phone s03"><cite>Dave_Longley:</cite> So when when uh go I I can respond to that. Go ahead.</p>
+<p id=a497 class="phone s05"><cite>Manu_Sporny:</cite> Yeah, I don't know if this is the response, but it how how does the HTML one do it then, right? Then all of a sudden, we need a different way of extracting the fields that are going to be selectively disclosed into the HTML um uh thing,…</p>
+<p id=6934 class="phone s02"><cite>Dmitri_Zagidulin:</cite> The HTML one uses the same same list. Sorry.</p>
+<p id=1b4b class="phone s05"><cite>Manu_Sporny:</cite> the attacks that hold on, let me finish, Demetri, you're interrupting. Um the the uh this could presume that the entity that's uh publishing uh the HTML uh mechanism uh is the same one that's doing issuance and that's not always the case right like you might have um uh a case where an HTML uh template is published by a different entity than the issuer of the credential. Um, and that would allow the person that's publishing the HTML uh template or the other templates uh to um create an attack to overshare um what's uh rendered in the display. Um and so there's a security kind of concern around the separation here.</p>
+<p id=69f7 class="phone s05"><cite>Manu_Sporny:</cite> Um so so I think that my my biggest concern is like if we are going to move this uh into the the template um I think you can maybe mitigate the attack on you know attacker supplied template by hash linking to it or you know using a digest multibase um but then your you know value extra action mechanism ends up having to uh read uh the the template languages to understand, you know, what to pass in. And my expectation is most people are just going to pass the entire VC in uh anyway and and see what what matches up. Um, but I don't…</p>
+<p id=2911 class="phone s02"><cite>Dmitri_Zagidulin:</cite> And just to be clear,…</p>
+<p id=f2fd class="phone s05"><cite>Manu_Sporny:</cite> if that covers any of Dave's Dave's</p>
+<p id=3494 class="phone s02"><cite>Dmitri_Zagidulin:</cite> we're Done. Grand</p>
+<p id=d7a1 class="phone s03"><cite>Dave_Longley:</cite> Yeah. Yeah,…</p>
+<p id=1529 class="phone s03"><cite>Dave_Longley:</cite> I'm on the queue. Um, so, uh, that is very similar to what I was going to say, which is we're mixing responsibilities. So, we have some piece of software that can understand how to read VCs and how to read, uh, sweet render methods. That piece of software knows how to read that kind of information. It does not necessarily know how to read payloads at all. That's a totally different piece of information. And because we're we're focused in this discussion on a payload that happens to be JSON and we're thinking oh well maybe we can read JSON too. Uh we're we're conflating uh the architecture. And so you need to imagine which was a good thing that Monu brought up the HTML one.</p>
+<p id=c620 class="phone s03"><cite>Dave_Longley:</cite> Now imagine it's it's in HTML or imagine it's in some other new payload that somebody else invents using the extension mechanism. Your piece of software does not know how to read what's inside of that payload. And we need to keep that boundary there and understand it that way. And the piece of software that knows how to read the VC and make decisions about where to go next about whether to even load a payload is a totally separable piece of architecture. And there's a strong boundary there. And so that's why it makes sense to have this feature that works regardless of whatever the payload is. Um so that you can express and and make decisions about that information and make decisions about whether or not you're going to fetch a payload um on that. And then then you're able to know that the information you're passing into a renderer, which is a totally separable different piece of software, um is not going to do more than what you give it.</p>
+<p id=930d class="phone s03"><cite>Dave_Longley:</cite> And so again, this is why the these two properties, they serve two very different purposes. Even though they might look similar, uh they run in different places that different pieces of software understand how to read them. And we we need to remember that architecturally, it's not the same thing just… because fields happens to be JSON. Um, two totally different pieces of software, different libraries are reading and understanding these payloads. Dave Longley:</p>
+<p id=e710 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Got it.</p>
+<p id=11e9 class="phone s02"><cite>Dmitri_Zagidulin:</cite> And and just to clarify, we're not proposing that the dispatcher reads these from the payload.</p>
+<p id=fd3b class="phone s02"><cite>Dmitri_Zagidulin:</cite> We're proposing moving the field labels from the payload to the top level render render properties.</p>
+<p id=94ee class="phone s03"><cite>Dave_Longley:</cite> Yeah. What ends up happening…</p>
+<p id=10006 class="phone s03"><cite>Dave_Longley:</cite> if you do that, if you put fields everywhere is now all of the information that's in summary ends up being surfaced into the JSON LD and now you've created a different problem because we decided to use it JSON as the DSL so that we could have priority ordering on the fields and you've changed the meaning of that in one place versus the other. So you have different processing rules. On top of that, you've added all these optional fields that you can have. So people might end up putting all these labels and other things in into the fields thing which does not belong in the render suite uh portion of it. And so again,…</p>
+<p id=6d99 class="phone s03"><cite>Dave_Longley:</cite> it's mixing all these things together,…</p>
+<p id=2b72 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Benjamin.</p>
+<p id=3984 class="phone s03"><cite>Dave_Longley:</cite> which is another signal that they clearly are not the same. They just look similar in in exactly one dimension, but for all other dimensions, they're very different things.</p>
+<p id=2714 class="phone s06"><cite>Benjamin_Young:</cite> Yeah, that was all super helpful.</p>
+<p id=04e8 class="phone s06"><cite>Benjamin_Young:</cite> Um, I think a lot of the history of this goes back to uh when we were discussing the first versions of what is I guess now summary. Um, and trying to make the case for where that lived and what that was and whatever. Um, the boundary line makes sense. Um the the other piece of the puzzle was I was building HTML render methods and…</p>
+<p id=22a7 class="phone s02"><cite>Dmitri_Zagidulin:</cite> That's an important piece of feedback.</p>
+<p id=10007 class="phone s06"><cite>Benjamin_Young:</cite> this render property thing was super painful uh just that it exists because it was constantly out of sync. Um and I don't know how we mitigate that. Um but it's it's it's always going to be in because it is separable. You're going to have designers who think they can, you know, they're given a payload or they're given some JSON and some documentation. They're going to design around it and then somebody else at a totally different layer is like, &quot;Oh, we can't share that.&quot; Shuts it off. And I I hear you, Dave, that data won't just won't show up. But depending on that data, that's like driving a car into a wall. So, um, yeah, it it quote unquote won't happen and that's okay.</p>
+<p id=0a75 class="phone s06"><cite>Benjamin_Young:</cite> it isn't if you must show that data to get on an airplane. So, um this getting out of sync is like a a big deal and…</p>
+<p id=2bd2 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Mario</p>
+<p id=25df class="phone s06"><cite>Benjamin_Young:</cite> I there's nothing in the architecture that's going to solve that currently. So, um yeah.</p>
+<p id=62ab class="phone s05"><cite>Manu_Sporny:</cite> Yeah, I mean to speak to the, you know, the the case where uh if it doesn't show up, you can't get on an airplane. I mean, people are just going to stop using your credential. Like there there are my my point being that there are market forces that will force people to get this right. Right. So the the first layer of this is how do you keep them from getting out of sync? Well, do you use software that doesn't allow them to get out of sync? Yes, that is, you know, uh uh uh work that people will have to do. Uh but again I mean asking an LLM to ensure that the things are aligned or write software that ensures that the things are aligned through the design tool I don't think is a I mean it's a fairly easy easy prompt to give um you know these days.</p>
+<p id=58d1 class="phone s05"><cite>Manu_Sporny:</cite> Um I think that the the concern you know is is is on the other side which is if we do surface these things you know up to the top there are many more discussions we might have to have Um, And I'm concerned about the amount of time like that's going to eat up, right? I I mean I I'd much rather say like let's just go with what we have for now, market as a feature at risk, warn people that it might change based on implement feedback um instead of, you know, rat holeing on on this being our next,…</p>
+<p id=87f7 class="phone s05"><cite>Manu_Sporny:</cite> you know, internationalization um issue. Um, go ahead Benjamin.</p>
+<p id=f4e0 class="phone s06"><cite>Benjamin_Young:</cite> Yeah. Do we have a justification for render property to exist?</p>
+<p id=e406 class="phone s06"><cite>Benjamin_Young:</cite> Especially given Dave's like just share everything with the renderer because that's exactly what stressed teams are going to do the first time they all lose their jobs for canceled flights. um they're just going to give up on filtering and the presumption is going to be that the the teams are all high high trust anyway. They're showing in our storyline anyway flight tickets. So um I think we started with render property because we had a very low trust expectation for renderers but go ahead.</p>
+<p id=10008 class="phone s03"><cite>Dave_Longley:</cite> I I think it depends on the render suite that you're using and your level of trust. And so I think uh the justification for having the property there is to know is so that if you're going to use a render suite, you know what's going to go into it. It's particularly useful for things like NFC. So you know what you're about to tap and send somewhere. Um and that is a different trust scenario from I'm going to display a summary of my information. And so it might be that the the pattern for summary ends up being render property generally just carries slash uh which means send me everything and it that's okay.</p>
+<p id=ed1a class="phone s03"><cite>Dave_Longley:</cite> There might be different levels of trust for different render suites and we need to have render property around so that you can uh be explicit about what's being sent to support those different trust scenarios.</p>
+<p id=8b6e class="phone s06"><cite>Benjamin_Young:</cite> Yeah, NFC was the other one that this surfaced in.</p>
+<p id=cd9d class="phone s06"><cite>Benjamin_Young:</cite> And you said something about so you can know what you're about to send. And without humanfacing data, we only have these flash statements um…</p>
+<p id=8000 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Yes. Yes.</p>
+<p id=ea3f class="phone s06"><cite>Benjamin_Young:</cite> which are insufficient. Presumes English, presumes parsibility. Um and so that was another thing that was pushing this to start to coalesce. Um because this is true in selective disclosure too with mandatory pointers being just a list of JSON paths or pointers or whatever it is. I always get it wrong. Um, there's not human-facing data. And so when you then try to say, &quot;Hey, this is what I'm going to share.&quot; It's super clumsy as a UX developer to try and figure out how to say, you know, this this is, you know, five layers down the tree of this open badge and it has this How?</p>
+<p id=cab0 class="phone s06"><cite>Benjamin_Young:</cite> And you know because nobody said like here's the render summary or here's the whatever then you're back around to like why am I doing this twice because I can't for NFC if if you're going to tell the customer this is all you're sending in the NFC you don't have a way to do that in Arabic if you're using your English credential.</p>
+<p id=8985 class="phone s02"><cite>Dmitri_Zagidulin:</cite> That's a really good point.</p>
+<p id=8cd3 class="phone s03"><cite>Dave_Longley:</cite> Yeah. And and…</p>
+<p id=2925 class="phone s02"><cite>Dmitri_Zagidulin:</cite> I'm glad you brought that up.</p>
+<p id=b12e class="phone s03"><cite>Dave_Longley:</cite> so I'm on the queue,…</p>
+<p id=049b class="phone s02"><cite>Dmitri_Zagidulin:</cite> Hold on. One second.</p>
+<p id=68ad class="phone s03"><cite>Dave_Longley:</cite> right? And</p>
+<p id=83f1 class="phone s02"><cite>Dmitri_Zagidulin:</cite> One second. Uh I I want to jump Q uh to say Benjamin.</p>
+<p id=c8d9 class="phone s02"><cite>Dmitri_Zagidulin:</cite> I'm glad you brought that up. The render render property field as it is is not sufficient to build the selective disclosure dialogue. Go ahead, David.</p>
+<p id=d3d4 class="phone s03"><cite>Dave_Longley:</cite> Yes. So I'm on the queue to talk about that…</p>
+<p id=e90f class="phone s03"><cite>Dave_Longley:</cite> because the thing that we had discussed previously about this was it was it we thought it would be good advice to tell uh if you're going to put render methods on VCs that you should always have a summary one and we should reuse the summary one for exactly this. You should if you want to do NFC, you should have NFC and you should have summary. And when you go to do N uh NFC, you should look at the pointer that's there and go find and go uh find that information in the summary and then display the summary information. So you would be using both of those in concert to accomplish this goal.</p>
+<p id=44f1 class="phone s03"><cite>Dave_Longley:</cite> Um, and that way we would we would get reuse, but we would not be uh m duplicating this data out of the summary up at the render suite level.</p>
+<p id=4342 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Wait. Benjamin.</p>
+<p id=431e class="phone s03"><cite>Dave_Longley:</cite> If you did it any other way, you would have to dis you put all of those, you know, labels in Arabic and all the other languages on the render suite for the NFC and…</p>
+<p id=d0a1 class="phone s03"><cite>Dave_Longley:</cite> then you'd also have that over in the summary and those would certainly get out of sync. Um and so it would be better to use the summary method in in concert with this uh with this mechanism.</p>
+<p id=31ba class="phone s06"><cite>Benjamin_Young:</cite> Yeah, I think we had an issue to do just that.</p>
+<p id=9d49 class="phone s06"><cite>Benjamin_Young:</cite> Or it came up at least that, you know, if you're doing this summary thing, it likely applies to just about everything else. Like if if you have this list of fields that there is a possible desire to reference that for selected disclosure for uh this render property thing for for whatever um to reuse the tar out of it. But we do not have a way to reference it currently um or to make it that animal. And this was more or less an attempt to do that. I don't I don't really care where it lives, but I think we're all, you know, dancing on the fact that there's a lot of repetition and a lot of out of syncness and a lot of concerns that we haven't solved.</p>
+<p id=5141 class="phone s06"><cite>Benjamin_Young:</cite> So if if saying there is there is such an object, it is a it is a vendor method. We expect people to provide this as a like this is a should trending towards a must and we're going to use it in these 15 different scenarios. Then that thing is either going to need its own special name or we have some method to name it or multiples of it or or whatever from these other things. And I don't know but that that starts to get right back around to what was being attempted here. So I'm okay to explore that. That's it.</p>
+<p id=bddc class="phone s03"><cite>Dave_Longley:</cite> And I just wanted to briefly say this was another reason why uh we thought summary was not quite the right name for this thing we still haven't named because you probably do need to express more information in there than just…</p>
+<p id=8701 class="phone s03"><cite>Dave_Longley:</cite> what might show up in a summary.</p>
+<p id=4524 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Right. Okay.</p>
+<p id=1d91 class="phone s02"><cite>Dmitri_Zagidulin:</cite> So the bit that I don't understand is so so I I get I think I understand your argument for separating the concerns of render property and the fields. But then you're also saying but also we're going to combine them anyways. We're always going to have a uh summary with with fields so that we can drive let's say the selective disclosure UI out from them. So we're not really uh giving up any uh data. We're going to have both regardless. We're going to have these these two lists.</p>
+<p id=f31d class="phone s02"><cite>Dmitri_Zagidulin:</cite> But the bit bit I don't understand is is the only reason that we're doing a JSON only payload thing for the order because otherwise otherwise we're introducing this awkward yes this is JSON but we're going to use JSON the internationalization anyways. I'm not even sure how to write that text. uh is the only reason we're doing it for the order or…</p>
+<p id=25e0 class="phone s02"><cite>Dmitri_Zagidulin:</cite> are there uh any other reasons that the payload is JSON only venture summary that payload Y</p>
+<p id=b2ea class="phone s06"><cite>Benjamin_Young:</cite> Which payload are you talking about? Summary. I I think we had concluded and Monstated that summary is Jason Ali…</p>
+<p id=16d3 class="phone s05"><cite>Manu_Sporny:</cite> No, that's not I said.</p>
+<p id=dd71 class="phone s02"><cite>Dmitri_Zagidulin:</cite> All right.</p>
+<p id=3199 class="phone s05"><cite>Manu_Sporny:</cite> No, that's not I don't think that's what we concluded, Benjamin. We we said it's JSON uh and…</p>
+<p id=0bae class="phone s02"><cite>Dmitri_Zagidulin:</cite> That's how we do this.</p>
+<p id=2cf7 class="phone s05"><cite>Manu_Sporny:</cite> we're using JSON LD bits and pieces in there.</p>
+<p id=bbca class="phone s06"><cite>Benjamin_Young:</cite> then it's JSON with a context file that's presumed or injected like I don't do that.</p>
+<p id=82ee class="phone s05"><cite>Manu_Sporny:</cite> Yep, that's right. This is this is…</p>
+<p id=4198 class="phone s06"><cite>Benjamin_Young:</cite> That's what these are.</p>
+<p id=2676 class="phone s05"><cite>Manu_Sporny:</cite> why I felt like Yeah, this is this is…</p>
+<p id=141b class="phone s06"><cite>Benjamin_Young:</cite> that that's…</p>
+<p id=b157 class="phone s05"><cite>Manu_Sporny:</cite> why I felt like we were making a weird decision, but uh I lost it.</p>
+<p id=c48b class="phone s02"><cite>Dmitri_Zagidulin:</cite> It is a weird decision.</p>
+<p id=c277 class="phone s06"><cite>Benjamin_Young:</cite> what it's it's what VCs are. So like how is that different than…</p>
+<p id=dee5 class="phone s06"><cite>Benjamin_Young:</cite> what we've already done? It's JSON LD full stop. It just may not have an act context in it, but probably is going to end up with its own media type that says when pared inject this context file. So I think we're saying the same thing…</p>
+<p id=5e8f class="phone s02"><cite>Dmitri_Zagidulin:</cite> Yes, that's my question.</p>
+<p id=cbeb class="phone s02"><cite>Dmitri_Zagidulin:</cite> So, why are we doing this again?</p>
+<p id=eef6 class="phone s06"><cite>Benjamin_Young:</cite> because JSON doesn't do multi- language. JSON LD does.</p>
+<p id=4065 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Right. So, so why are we doing the JSON thing again?</p>
+<p id=b81c class="phone s06"><cite>Benjamin_Young:</cite> That was my question.</p>
+<p id=3560 class="phone s03"><cite>Dave_Longley:</cite> Yeah, o ordering is definitely one of the big problems.</p>
+<p id=f9a7 class="phone s06"><cite>Benjamin_Young:</cite> Just say it's JSONLD. It's past time so we should come back to this or…</p>
+<p id=3893 class="phone s02"><cite>Dmitri_Zagidulin:</cite> But Jason knows he does have an ordering thing.</p>
+<p id=0e48 class="phone s02"><cite>Dmitri_Zagidulin:</cite> And I also don't understand what the use case for ordering is.</p>
+<p id=33de class="phone s06"><cite>Benjamin_Young:</cite> ordering was mentioned previously um so we can dig into that…</p>
+<p id=ff14 class="phone s06"><cite>Benjamin_Young:</cite> but I think there those two questions are the right ones to come back to.</p>
+<p id=d103 class="phone s02"><cite>Dmitri_Zagidulin:</cite> Okay, got it.</p>
+<p id=ac40 class="phone s02"><cite>Dmitri_Zagidulin:</cite> So, at least my questions uh about this issue is we're going to close it as uh no, we're not going to combine them. Uh Benjamin, I uh recommend that you close it since you opened it. But yeah, sounds like we need to come back to the why are we doing the JSON only thing again. All right, thanks everyone. Meeting ended after 01:02:08 👋 This editable transcript was computer generated and might contain errors. People can also change the text after it was created.</p>
+</section>
+</main>
+
+
+<address>This transcription was generated by a large language model (LLM) and might contain errors. When in doubt, check the audio recording. This page was  formatted by <a
+href="https://w3c.github.io/scribe2/scribedoc.html"
+>scribe.perl</a> version 248 (Mon Oct 27 20:04:16 2025 UTC).</address>
+
+</body>
+</html>

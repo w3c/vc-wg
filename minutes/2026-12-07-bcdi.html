@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<title>VCWG Barcodes and Data Integrity &ndash; 7 December 2026</title>
+<meta name=viewport content="width=device-width">
+<link rel="stylesheet" type="text/css" title="2018" href="https://www.w3.org/StyleSheets/scribe2/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/base.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/2004/02/minutes-style.css">
+<link rel="alternate stylesheet" type="text/css" title="Fancy" href="https://www.w3.org/StyleSheets/scribe2/fancy.css">
+<link rel="alternate stylesheet" type="text/css" title="Typewriter" href="https://www.w3.org/StyleSheets/scribe2/tt-member.css">
+</head>
+
+<body>
+<header>
+<p><a href="https://www.w3.org/"><img src="https://www.w3.org/assets/logos/w3c-2025/svg/w3c-white.svg" alt=W3C border=0 height=60 width=60></a></p>
+
+<h1>VCWG Barcodes and Data Integrity</h1>
+<h2>7 December 2026</h2>
+
+<nav id=links>
+</nav>
+</header>
+
+<div id=prelims>
+<div id=attendees>
+<h2>Attendees</h2>
+<dl class=intro>
+<dt>Present</dt><dd>Antony_Mott, Dave_Longley, Greg_Bernstein, Kevin_Dean, Manu_Sporny, Ted_Thibodeau_Jr, Wesley_Smith</dd>
+<dt>Regrets</dt><dd>-</dd>
+<dt>Chair</dt><dd>-</dd>
+<dt>Scribe</dt><dd>transcriber</dd>
+</dl>
+</div>
+
+<nav id=toc>
+<h2>Contents</h2>
+<ol>
+<li><a href="#cfc6">Meeting Announcements</a></li>
+<li><a href="#00f0">Horizontal Review Status</a></li>
+<li><a href="#2ab6">Cryptographic Breaks Discussion</a></li>
+<li><a href="#91a4">Post-Quantum Cryptography</a></li>
+<li><a href="#fefe">VC Barcodes And Forgery Defense</a></li>
+<li><a href="#9321">Meeting Wrap-up And Next Steps</a></li>
+</ol>
+</nav>
+</div>
+
+<main id=meeting class=meeting>
+<h2>Meeting minutes</h2>
+<section></section>
+
+<section>
+<h3 id=cfc6>Meeting Announcements</h3>
+</section>
+
+<section>
+<h3 id=00f0>Horizontal Review Status</h3>
+<p id=4e7b class="phone s01"><cite>Wesley_Smith:</cite> Hi folks. Uh I will give it a couple minutes for people to join and we'll get started.</p>
+<p id=2d4f class="phone s01"><cite>Wesley_Smith:</cite> All right, I think we can go ahead and get started. Hi everyone. Uh, welcome to the December 7th, 2026 meeting of the barcode data integrity bitching status list and forgery defense task force. Uh, the agenda for today is much the same as normal. Um we will do announcement, introduction, policy items and then spec by spec go through uh issue processing poll request review uh and other discussion as needed. I'm hoping to get uh brief updates from a couple of folks on the call today on how the horizontal review processes are going because I know that's in process for a couple of our specifications.</p>
+<p id=84c1 class="phone s01"><cite>Wesley_Smith:</cite> Um, and then we can talk about uh potentially some direction shifts the group may need to make in the near future as a result of the uh rumors circulating about um sooner than expected breaks of some digital signature schemes uh as a result of AI powered breakthroughs rather than the quantum powered breakthroughs that we were expecting a few years down the line. Does anybody have any additions to the agenda for today or any announcement, introduction or process items?</p>
+<p id=3851 class="phone s01"><cite>Wesley_Smith:</cite> All right. Uh, hearing none. Um, so I see Kevin, Anthony, and Greg on the call. Uh, can any of you give a brief update on where you are with the horizontal review materials for data integrity uh,…</p>
+<p id=70f3 class="phone s01"><cite>Wesley_Smith:</cite> andor the string status list? All right.</p>
+<p id=6e19 class="phone s02"><cite>Kevin_Dean:</cite> Certainly. Um I've created the uh uh I've I've filled in the questionnaires uh for the visiting status list.</p>
+<p id=0eba class="phone s02"><cite>Kevin_Dean:</cite> Uh I have not yet uh raised the um uh the issues. Uh but I will I will get to those this week.</p>
+<p id=a033 class="phone s01"><cite>Wesley_Smith:</cite> Do you need any support from the group as always?</p>
+<p id=30e3 class="phone s02"><cite>Kevin_Dean:</cite> No, it's just uh finding uh finding a couple hours where I can do f do the focused work. The usual the usual challenge.</p>
+<p id=0f38 class="phone s01"><cite>Wesley_Smith:</cite> Uh well, feel free to reach out on the mailing list, Kevin. Uh if you want,…</p>
+<p id=3ca7 class="phone s02"><cite>Kevin_Dean:</cite> We'll do appreciate that.</p>
+<p id=4ee7 class="phone s01"><cite>Wesley_Smith:</cite> you know, smaller scoped help, you can email me personally as well and I'd be happy to help you.</p>
+<p id=fd4c class="phone s01"><cite>Wesley_Smith:</cite> Of course.</p>
+<p id=2c81 class="phone s02"><cite>Kevin_Dean:</cite> Thanks, Wesley.</p>
+<p id=4e0a class="phone s01"><cite>Wesley_Smith:</cite> Thank you for the work. Uh Anthony and Greg, any update on data integrity? Yep.</p>
+<p id=4044 class="phone s03"><cite>Antony_Mott:</cite> Um, hi. And then if Greg want uh Yeah, because I'm doing the HR, I just want Are you guys hearing the microphone?</p>
+<p id=e531 class="phone s04"><cite>Greg_Bernstein:</cite> Yep.</p>
+<p id=b3b5 class="phone s03"><cite>Antony_Mott:</cite> Okay. Yep. Um, firstly, thank you for support. Um, I did the two of the three self questionnaires, but because it's new, I think they're good. And I did get a thumbs up, I think, from Ivonne and maybe Wes. Uh, sorry if I got that wrong on one of them. I plan to put the privacy up, the third of the three later today or tomorrow. Uh, but because it's my first, if anyone wouldn't mind just quickly looking at the two others and…</p>
+<p id=6976 class="phone s03"><cite>Antony_Mott:</cite> either thumbs uping or telling me if I've done something wrong before I then do the uh, like Kevin said, before I then submit to the five groups, if if that would be okay.</p>
+<p id=7427 class="phone s01"><cite>Wesley_Smith:</cite> Yeah, I'll get you some reviews on It sounds like I I remember already reviewing one.</p>
+<p id=1f41 class="phone s01"><cite>Wesley_Smith:</cite> I'll look at the others uh by the end of the day today, Anthony. No problem. Uh so once you have those approvals in, what is your timeline for the other steps?</p>
+<p id=1f3e class="phone s03"><cite>Antony_Mott:</cite> Thank you so much.</p>
+<p id=e858 class="phone s03"><cite>Antony_Mott:</cite> Uh yeah, then I again I know it sounds a bit silly, but I really appreciate the support of the group. So I'll probably quickly check with Greg um because he's done this stuff before as well as your uh um because what I thought I'd do, sorry. Yes, as well as a thumbs up for the three reviews, I plan to go over sentence by sentence the spec and then just chat with Greg briefly. Um, Greg, you've probably got a comment on here, but we had I'd got we'd got the issues down from 9 to three and then over the weekend we've had four more come in. Maybe Greg could we'll talk about that later on on the call, but that sort of flared up some ones.</p>
+<p id=7127 class="phone s03"><cite>Antony_Mott:</cite> I think a couple of make sense, but if maybe Greg's already looked at it or…</p>
+<p id=ebb3 class="phone s03"><cite>Antony_Mott:</cite> we could quickly go over that on the call, Greg, if you think so, because I figured we need to get the spec ship shape before and issues as few as possible before we submit to the working groups for review. Does that sound right?</p>
+<p id=3b06 class="phone s04"><cite>Greg_Bernstein:</cite> Yeah, I didn't look at the issues over the weekend.</p>
+<p id=d3f9 class="phone s04"><cite>Greg_Bernstein:</cite> Over the weekend, I spent time with cryptography and…</p>
+<p id=f74c class="phone s04"><cite>Greg_Bernstein:</cite> doing getting ready to upgrade uh to some new uh signature schemes for the specs. So, I didn't actually look at um review any new issues unless they're associated with cryptography.</p>
+<p id=d0d1 class="phone s03"><cite>Antony_Mott:</cite> Yeah. Did you want did the group want me just to give like a oneline summary of…</p>
+<p id=dcd3 class="phone s03"><cite>Antony_Mott:</cite> what it looks like to me?</p>
+<p id=9a0a class="phone s04"><cite>Greg_Bernstein:</cite> Is this data integrity or…</p>
+<p id=4b5b class="phone s03"><cite>Antony_Mott:</cite> No, it's it's quantum.</p>
+<p id=9f6b class="phone s04"><cite>Greg_Bernstein:</cite> quantum? Okay.</p>
+<p id=6ea1 class="phone s03"><cite>Antony_Mott:</cite> Yeah, it's quantum resistance. So, it's sort of more HR for me, but yes. So, did you want to go ahead first, Greg, or did you want me just to see what what it looked like two of the four issues were about?</p>
+<p id=1821 class="phone s04"><cite>Greg_Bernstein:</cite> Um, go ahead. The only one I know was that or I was involved with was turning on MLDDSA 65.</p>
+<p id=ffff class="phone s03"><cite>Antony_Mott:</cite> Yeah. Yeah. And the other one was interesting. It was um I don't know if anyone else has looked at it, but it's two issues that are about the did key not resolving. And I'm not sure to be fair if the working group wants it fixed the way the poster has required. Greg and I would have to redo some work again. Don't mind if that's what the working group wants. It is actually an interesting point of view,…</p>
+<p id=9bb9 class="phone s03"><cite>Antony_Mott:</cite> but it does need, as Minor would say, right? It's one of those issues we definitely have to deal with.</p>
+<p id=5381 class="phone s01"><cite>Wesley_Smith:</cite> Um, so could you give a little more information about the issue?</p>
+<p id=07be class="phone s01"><cite>Wesley_Smith:</cite> A did key is not resolving in a test vector or</p>
+<p id=d922 class="phone s03"><cite>Antony_Mott:</cite> Yeah. Well, there for example, I will choose the two that I just uh referenced. Then it's it's um uh Just give me one second to pull it up again. Um, yeah, I one one of them, for example, is some final new lines. I think that can be taken care of pretty quickly, right, Greg? That's just some syntax. But the ones that I'm thinking of that the group might want to decide on is 56 and 53. They apply to both the vectors I'm doing as well as Gregs.</p>
+<p id=5c38 class="phone s04"><cite>Greg_Bernstein:</cite> Sorry.</p>
+<p id=f7b3 class="phone s03"><cite>Antony_Mott:</cite> So, we do need to have a decision on or…</p>
+<p id=dcb2 class="phone s01"><cite>Wesley_Smith:</cite> Yeah, Antony Mott:</p>
+<p id=1b87 class="phone s03"><cite>Antony_Mott:</cite> a response. Um, it's basically, yeah, if you open those up, you'll see that, um, I can open one up and tell the group what it looked like. Um, it's two people, uh, that are keen and helpful. So, they have a suggested fix. If you look there, they're saying that, um, uh, a verifier that follows VC data integrity will reject them is the whole point. And then they have a suggested fix. It was actually beyond me as to which way the group would want to go, but I figured we just people.</p>
+<p id=a852 class="phone s01"><cite>Wesley_Smith:</cite> Right. So, a couple things briefly just from looking at these two issues. Number one, 56 is a test vector bug. Uh or…</p>
+<p id=2d9f class="phone s04"><cite>Greg_Bernstein:</cite> You're</p>
+<p id=74f9 class="phone s01"><cite>Wesley_Smith:</cite> it's a it's a piece of polish for a test vector. So, that that's something that we don't need to consider as a blocker for HR. Um definitely definitely it's something that we want to address.</p>
+<p id=1eb6 class="phone s03"><cite>Antony_Mott:</cite> Okay, great.</p>
+<p id=8ae8 class="phone s01"><cite>Wesley_Smith:</cite> Uh but it's a piece of kind of minor editorial polish that that we can add kind of whenever. Uh it doesn't really impact the core material of the specification. And that's sort of what these external review groups are going to be looking at, not the test vectors. Uh the other one, number 53, is split. So there are two points in number 53.</p>
+<p id=55c4 class="phone s01"><cite>Wesley_Smith:</cite> uh one of which is again a test vector bug. So that's number two. Um I is it might be it's basically a question about the test vectors. The other point in number 53 we should address there is a mismatch between the encoding specified I from what I can see and maybe there maybe the person who raised the issue is incorrect here but it sounds like they're pointing out a mismatch between uh two places referring to the same encoding in two different ways.</p>
+<p id=0195 class="phone s01"><cite>Wesley_Smith:</cite> one as B 64 and one as B 64 URL notepad.</p>
+<p id=91e7 class="phone s03"><cite>Antony_Mott:</cite> Right. Oh,…</p>
+<p id=3e23 class="phone s01"><cite>Wesley_Smith:</cite> So that's something again it's not I wouldn't refer to it as a strict blocker for HR but it is something that I would expect a a comprehensive horizontal review uh to notice. So that's something that we should probably fix.</p>
+<p id=67f8 class="phone s01"><cite>Wesley_Smith:</cite> Uh and it again it sounds like a very trivial fix. Um before we go to HR uh stuff like test vector polish I wouldn't I wouldn't worry about all that sounds great.</p>
+<p id=ecb3 class="phone s03"><cite>Antony_Mott:</cite> great. That's super helpful. So, I'll just carry on. Then once the third self questionnaire is done, it's basically like just carry on. And then I'll start once maybe I get a thumbs up from one of the working group on each of the three. Uh I'll then just carry on and post the start posting the issues.</p>
+<p id=7d8e class="phone s01"><cite>Wesley_Smith:</cite> Um, go ahead.</p>
+<p id=6213 class="phone s05"><cite>Manu_Sporny:</cite> I I expect us to get to this later in the call, but um because of the recent, you know, rumors around uh various cryptography schemes, P256 being one of them, um Anthony, Greg, Wes, we may want to out of band make sure that these horizontal review groups know that this is not a typical review that we want out of them. We want a very rapidly accelerated review. So, um, just keep that in mind. Uh, Greg and Anthony, when you put the request in, I think, uh, we're going to want to coordinate,…</p>
+<p id=2d71 class="phone s05"><cite>Manu_Sporny:</cite> um, with the security folks in the tag, uh, to help them understand why they need to move this review to the top of their queue. Um um I think this let's talk about this later in the call…</p>
+<p id=5af9 class="phone s01"><cite>Wesley_Smith:</cite> I I would expect that would be something that would be Avon's responsibility uh as the representative of the working group.</p>
+<p id=c961 class="phone s01"><cite>Wesley_Smith:</cite> Do you agree?</p>
+<p id=50ec class="phone s05"><cite>Manu_Sporny:</cite> but I think this is an all hands on deck thing.</p>
+<p id=ba68 class="phone s01"><cite>Wesley_Smith:</cite> Okay, sounds good. Anthony, go ahead.</p>
+<p id=22ed class="phone s03"><cite>Antony_Mott:</cite> Yes. Uh I was going to you probably all I thought I was going to cover on the call.</p>
+<p id=8817 class="phone s03"><cite>Antony_Mott:</cite> Um probably Greg and I I can't speak for Greg, but I've spent the weekend looking at the review of those how it affects it. For those who are wanting to know specifically, there are suggested vector attacks on the lattice based versions,…</p>
+<p id=dc63 class="phone s05"><cite>Manu_Sporny:</cite> Yeah, my concern is not about the lattice schemes.</p>
+<p id=a913 class="phone s03"><cite>Antony_Mott:</cite> but if you have a look at it, it's still 2 to the 1,000 more atoms in the universe. I'm not saying it doesn't matter, but that's one of the two you're talking about, I believe. Um, right. Exactly. Yeah. episodes the AI ahead of what I wondered whether you guys would suggest this is a good idea is in the request when I post the issue if we reference somehow that we've talked about it like whether it's offline the next day or so or something I do think it's actually all hands- on deck as well and that we'll it could slow down if we don't get ahead of it. Is that also what you're thinking Mono?</p>
+<p id=3899 class="phone s05"><cite>Manu_Sporny:</cite> Yeah, I'm trying not to say too much until we get to the topic. side and… Manu Sporny:</p>
+<p id=08a9 class="phone s03"><cite>Antony_Mott:</cite> right. Okay. Yeah.</p>
+<p id=9fbf class="phone s05"><cite>Manu_Sporny:</cite> less what you've got on the</p>
+<p id=05c1 class="phone s01"><cite>Wesley_Smith:</cite> Yeah. So,…</p>
+<p id=6c65 class="phone s01"><cite>Wesley_Smith:</cite> let's wrap the horizontal review uh topic briefly and then we can talk about the rapidly evolving cryptographic landscape. So, Anthony, Greg, Kevin, my hope is that by this call next Monday, uh, which I believe will be the last call of the year for this group, uh, the horizontal review requests will be totally complete for Bitstring status list and the data integrity family. Um, of course, if that doesn't happen, I expect we can spend call time next Monday uh,…</p>
+<p id=10000 class="phone s01"><cite>Wesley_Smith:</cite> working through whatever challenges you run into uh, to make that happen. So, that's the plan. Hopefully done by Monday.</p>
+<p id=45de class="phone s01"><cite>Wesley_Smith:</cite> If not done by Monday, we'll spend as much of the call as we need trying to get it totally out the door before we big for the holidays.</p>
+<p id=0d13 class="phone s03"><cite>Antony_Mott:</cite> Me too. Yeah.</p>
+<p id=8b97 class="phone s01"><cite>Wesley_Smith:</cite> Sound good?</p>
+<p id=429e class="phone s02"><cite>Kevin_Dean:</cite> That's fine.</p>
+<p id=40f1 class="phone s02"><cite>Kevin_Dean:</cite> One, I want to get it off my plane as well.</p>
+<p id=db99 class="phone s01"><cite>Wesley_Smith:</cite> All right. All right, that sounds great. And again, uh, please reach out over email if anybody else can help. All right, let's move on to the next topic, which is the rumored breaks in some core cryptographic primitives. Uh, Manu, over to you.</p>
+</section>
+
+<section>
+<h3 id=2ab6>Cryptographic Breaks Discussion</h3>
+<p id=be69 class="phone s05"><cite>Manu_Sporny:</cite> Uh thanks. Um all right. So I'm sure uh most of us have been following the recent uh rumors around uh cryptographic breaks.</p>
+<p id=c919 class="phone s04"><cite>Greg_Bernstein:</cite> Pretty great.</p>
+<p id=a2f0 class="phone s05"><cite>Manu_Sporny:</cite> Uh there are two um uh concerns as um Anthony uh mentioned. One of them are, you know, potential theoretical breaks on MLDDSA and potential weakening thereof. Uh I don't think that's what we're concerned about, right? So the stuff's out there. Cryptographers have weighed in and said that's interesting. Uh but it's still, you know, you still need to move to um uh quantum resistance schemes. Um so that's not the the concern.</p>
+<p id=da32 class="phone s05"><cite>Manu_Sporny:</cite> Um the concern is around uh specifically P256. Um uh currently uh just to summarize and can folks please find a couple of links that we can dump into the minutes. Um there's Bruce Schneer's post. There's um let me find there's a good summary. One second here. Uh there's a good Yeah, thank you Wes. Um there's a good summary there as well. Um uh basically where we are today is um a number of the AI research labs that are working on cryptography uh have shared some findings with um uh government agencies.</p>
+<p id=10001 class="phone s05"><cite>Manu_Sporny:</cite> ies and big tech uh companies about potential weakening for u what seems to be elliptic curves. Um many large technology companies cloudfare Google uh open AAI uh you know uh Microsoft have all made announcements saying you should really move to postquantum cryptography as quickly as you can. Uh Google has specifically said by March they will be autodenying all P 256 certificate authority um uh certificates in chains. Uh so that seems to indicate that uh the the break could be in P256.</p>
+<p id=10002 class="phone s05"><cite>Manu_Sporny:</cite> Um, I'll also note that, you know, the cryptographers that should be talking about this stuff and know about it are staying very silent. Um, uh, most everybody else that is talking about it, uh, does not seem to know what's going on other than their rumors. Uh, there's no understanding about the the type of, uh, weakening or attack here or the severity of it. Um, and so I think, you know, we we don't really know is is where things are right now, but we're getting some signals that uh that P256 could be um uh problematic. Uh this does impact the work that we're doing here, specifically all the elliptic curve suites potentially as well as the postquantum or quantum resistant uh suites.</p>
+<p id=d9f5 class="phone s05"><cite>Manu_Sporny:</cite> So, um, I'll stop there to see if anybody else wants to add anything and then I want to kind of go into a spec bypec what should we think about doing or…</p>
+<p id=8b8e class="phone s05"><cite>Manu_Sporny:</cite> start moving on um, as a result of where we are today. Uh, go ahead, Wes.</p>
+<p id=f000 class="phone s01"><cite>Wesley_Smith:</cite> Yeah, you largely said…</p>
+<p id=10003 class="phone s01"><cite>Wesley_Smith:</cite> what I wanted to say. I just wanted to note for the group's benefit that I think uh largely we are not in the business of um speculation and caring a tremendous amount of about rumors and the like and that sort of thing. But we also aren't in the business of overly caring about what explicitly has come out of the cryptographic community because the signals that we need to follow and the things that we need to keep pace with are things like Google not accepting P256erts. Uh we need to keep pace with these kind of foundational web companies uh and make sure that we're following their most up-to-date security guidance.</p>
+<p id=7cd6 class="phone s01"><cite>Wesley_Smith:</cite> So we shouldn't take the uncertainty in the cryptographic world uh to mean that we should be uncertain about whether like we need to keep pace with Google basically is is what I'm saying. So that uncertainty aside uh we need to you know make the changes that man is about to describe. That's it. Mono over to you…</p>
+<p id=1cee class="phone s05"><cite>Manu_Sporny:</cite> Sure thing.</p>
+<p id=fe8e class="phone s01"><cite>Wesley_Smith:</cite> if you want to go spec by spec.</p>
+<p id=03c4 class="phone s05"><cite>Manu_Sporny:</cite> Um, okay. So, let's just um kind of go from the Google announcement um that you know by March 2027 they will start rejecting certificate authority uh certificates that are uh signed with P256. Um uh that means that uh we should consider what happens with the ECDSA crypto suite. uh likely um we should probably uh with the ECDSA crypto suite do two things. Um one of them is uh uh uh in the one one suite ECDSA 2023 suite uh deprecate uh or…</p>
+<p id=ca95 class="phone s05"><cite>Manu_Sporny:</cite> uh forbid the usage of D26. I don't think we're going to know sure.</p>
+<p id=d4a6 class="phone s01"><cite>Wesley_Smith:</cite> M I'm going to I'm going to interrupt you really quick.</p>
+<p id=ab73 class="phone s01"><cite>Wesley_Smith:</cite> Should I be making issues in real time on these specifications?</p>
+<p id=f5bf class="phone s05"><cite>Manu_Sporny:</cite> Uh, I I'm gonna I'm Let's I'm just proposing this. This is just me proposing something and then we need to see if the group feels differently about it.</p>
+<p id=9fd9 class="phone s01"><cite>Wesley_Smith:</cite> Okay, let's try to on this call. Let's try to get to something tangible either written up or issues filed on specs as a result of this conversation.</p>
+<p id=fde7 class="phone s05"><cite>Manu_Sporny:</cite> Agreed. Agreed. I think that's that's Yes, I think that's exactly right. Uh we need to get to something concrete. Okay. So, um I think the suggestion is uh either warn or deprecate that P 256 shouldn't be used uh anymore in the 2023 suite. The 2023 suite supports both 384 and 256. So, the s suggestion is if you're using the 2023 suite, only use P384. Uh you can still verify with 256 and and 384, but be very suspect of 256 signed things. Uh and then we may need to change that advice based on anything that comes out over the next uh couple of uh um weeks to months. Um we should also probably mint 2026 suites that support 384 and 521 and do not support 256 uh at all. So that's the second thing for ECDSA. And I think we just and and that's it for for ECDSA.</p>
+<p id=4926 class="phone s05"><cite>Manu_Sporny:</cite> Um, I don't think we know what to do yet for EDDDSA. We may need to upgrade it to 448 or we may not need to do anything. Uh one of the the theories around the rumors is that this potential weakening uh uh uh goes across all elliptic curve cryptography 256-bit elliptic curve cryptography which means uh EDSA or you know ED25519's affected uh BBS is affected uh ECDSA is affected uh and so on so forth all all elliptic curve uh is is affected</p>
+<p id=3a45 class="phone s05"><cite>Manu_Sporny:</cite> But we don't, you know, that but but nobody's outright said that. Google didn't come out and say that they're going to stop accepting Edward's curve things um or…</p>
+<p id=319e class="phone s05"><cite>Manu_Sporny:</cite> or anything of that nature. Um go ahead, Wes. Uh,…</p>
+<p id=0899 class="phone s01"><cite>Wesley_Smith:</cite> I have a question,…</p>
+<p id=a1b1 class="phone s01"><cite>Wesley_Smith:</cite> but I don't want to kill your momentum. If you want to keep going spec by spec, should I wait with the rapidly changing crypto stuff generally?</p>
+<p id=99b1 class="phone s05"><cite>Manu_Sporny:</cite> no. I Let's Let's go ahead and chat as people have thoughts.</p>
+<p id=9bd4 class="phone s01"><cite>Wesley_Smith:</cite> I do wonder whether or not we could do something like um support, you know, support whatever support everything in terms of curve strengths and the like in the base documents and have a live dynamic document that tracks the status of these broke of the brokenness of these various things.</p>
+<p id=18e9 class="phone s01"><cite>Wesley_Smith:</cite> So in this in the base specifications we say you know here are the curves but you absolutely have to go look at this other document uh to know what the up-to-date safety is and the up-to-date guidance is around using any of them uh given how rapidly these things are changing and then we have a a note or I don't know some other some other way to publish uh basically a status tracker for these things. My concern is that we're going to do this and we're going to publish these things and then the 2026 crypto suites are going to be set in stone and then in two months P 384 is going to be broken.</p>
+<p id=d93c class="phone s01"><cite>Wesley_Smith:</cite> Right? And now it's like what do we do? Do we keep doing revs on these base documents over and over again every time there's a change? That's that's the that's the thought. Driver us in.</p>
+<p id=2ba7 class="phone s04"><cite>Greg_Bernstein:</cite> Uh I'll let MO go.</p>
+<p id=8c5e class="phone s04"><cite>Greg_Bernstein:</cite> Well, let me just say right now we because of our refactoring basically we add a table entry to like ECDSA or EDDDSA and we add test vectors because we're using a general purpose approach that comes from data integrity that doesn't depend on the crypto suite. So that's how we've got rapid turnaround.</p>
+<p id=99fb class="phone s04"><cite>Greg_Bernstein:</cite> If we should just add a lot more to those tables and then say these are recommended I either way I Yep.</p>
+<p id=62af class="phone s01"><cite>Wesley_Smith:</cite> Yeah, that that's great.</p>
+<p id=5e8f class="phone s01"><cite>Wesley_Smith:</cite> My concern is that that's still in strictly version specifications that um are where turnaround exists on a year or…</p>
+<p id=b337 class="phone s04"><cite>Greg_Bernstein:</cite> Yep. Yep. Yep.</p>
+<p id=9b7a class="phone s01"><cite>Wesley_Smith:</cite> multi-year period uh and not the weekto-month period that we're seeing change in the space in. Manu go ahead.</p>
+<p id=36ba class="phone s05"><cite>Manu_Sporny:</cite> Yeah, there multiple ways we could address this.</p>
+<p id=3837 class="phone s05"><cite>Manu_Sporny:</cite> Um, uh, we have per the W3C process, we can edit a recommendation in place. So, we can go in and change text in a recommendation. uh it is uh I don't want to say hard to do this but but it's like this is an excellent example of when you need to do something like that right so if we if we wanted to we could initiate a process uh today that modified the ECDSA 10 thing and…</p>
+<p id=bc77 class="phone s05"><cite>Manu_Sporny:</cite> basically told people do not use P256 if if we wanted I'm not suggesting we do that but but we could get that done in a week or two I I don't remember if it needs to go to W3C C vote to republish it. Um, and if so, that might take a month to get an update in there.</p>
+<p id=177f class="phone s01"><cite>Wesley_Smith:</cite> So why would we not want to do that?</p>
+<p id=5700 class="phone s05"><cite>Manu_Sporny:</cite> Um, because we don't actually know what this thing is about. That that's the only thing in in my head that's telling me like maybe we don't want to do that, right? Because because these are still rumors. Like nobody's actually published any scientific anything yet. Uh but you know we we well we don't we well we we don't Google has said they're going to do this.</p>
+<p id=eb80 class="phone s01"><cite>Wesley_Smith:</cite> Yes, but high assurance use cases are going to stop accepting P256 cryptography. And so having a recommendation built on it, you know, I'm sort of playing devil's advocate, but it's it's not a good look. Um but perhaps updating, publishing the new</p>
+<p id=10004 class="phone s05"><cite>Manu_Sporny:</cite> Firefox has said we know we haven't said anything yet. Right. And NIST hasn't weighed in at all. you know like there's it it is a judgment call. I don't know when the right time is to do that but when when we decide the time to do that is now it could take us a month to modify the wreck in place.</p>
+<p id=6a6b class="phone s01"><cite>Wesley_Smith:</cite> Right. And I think it All right. Red.</p>
+<p id=7a78 class="phone s05"><cite>Manu_Sporny:</cite> Um if the other option is what you said which is we publish a these are the you know uh known good cryptography suites uh these days um I think there's a site like that that already exists um…</p>
+<p id=4488 class="phone s04"><cite>Greg_Bernstein:</cite> Okay.</p>
+<p id=d2ce class="phone s05"><cite>Manu_Sporny:</cite> but but it's not you know our our thing we could publish that um there's a question on you know how rapidly I this is not something that has been on in the cryptographic community for 30,…</p>
+<p id=dcdd class="phone s05"><cite>Manu_Sporny:</cite> 40, 50 years. And so that's a that's a data point, right?</p>
+<p id=2f39 class="phone s01"><cite>Wesley_Smith:</cite> So what it seems like a reasonable course of action.</p>
+<p id=18dd class="phone s01"><cite>Wesley_Smith:</cite> The the question about updating the wreck in place uh I think is a little bit moot since we are updating the wreck the version of the wreck. I mean the the new version of the wreck is the update right and we're getting close to that being ready. So I don't know that we need to update the old version of for example the ECDSA material uh since we have the new version in flight. Um I will note that that is just pushing the problem down the road one iteration and that we probably should expect that any wreck that we publish in the near future regarding that that explicitly allows or disallows some cryptographic primitives and or curve strengths or other uh parameters might need to be updated in place in the way that we are describing.</p>
+<p id=59ef class="phone s01"><cite>Wesley_Smith:</cite> Um, I would be very surprised if something to that effect wasn't required over the next year. Go ahead, Monu. plus one.</p>
+<p id=1d32 class="phone s05"><cite>Manu_Sporny:</cite> Yeah, I mean I think my preference between the two Wes is to uh use that at the recommendation in place mechanism.</p>
+<p id=3a56 class="phone s05"><cite>Manu_Sporny:</cite> Um, I am concerned about the cryptography community uh uh there back being a backlash from the cryptography community for having an editable document that can just change its mind from day one to day two. Right? I get the I get the benefits but uh we are we are not cryp you know a number of us here are not cryptographers. The CFRG and NIST are viewed as the authorities on that. uh if they have such a document, we should point to it. But us doing that is probably not uh going to be viewed favorably by the other communities.</p>
+<p id=fb05 class="phone s01"><cite>Wesley_Smith:</cite> I'm going to jump queue really quick to say agreed. I think that editing the recommendation in place is probably what we want to do going forward and I don't think we need to do that at the moment given that we have a new version of flight. I will note that I think that the the generalized abstracted concern here is a concern about agility in for our documents and our recommendations in the face of the extremely accelerated pace that we're seeing for changes to things that you know previously took decades to change or…</p>
+<p id=9781 class="phone s01"><cite>Wesley_Smith:</cite> or so on. Um so something for all of us to think about uh and maybe speak to W3C process folks about saying hey we're you know we're building standards around cryptography which is changing extremely rapidly and we need the ability to um you know keep pace with it basically. Craig Bernson go ahead.</p>
+<p id=975e class="phone s04"><cite>Greg_Bernstein:</cite> Um, all this sounds good.</p>
+<p id=0d7e class="phone s04"><cite>Greg_Bernstein:</cite> We don't have too many additional things to add to the specs. Like I said, ED448, we could potentially add it's just a table entry and separate we could say let's put in the test factors or not. So there's one thing to change in the EDDDSA spec for the VC uh the ECDSA adding 512 P uh sorry P521 and then yeah I can add test vectors or not.</p>
+<p id=10005 class="phone s04"><cite>Greg_Bernstein:</cite> I mean these are table entries where we say use this curve use this hash things that we get from the NIST documents but we're only talking about for those two things two table entries for the postquantum we just added the next level of MLDDSA we added 65 if you want to go more extreme we can add MLDDSA 87 and the higher of the SLH we had those and we commented out the tables. We took out the test vectors, but we can just generate them and have them ready to go either way you guys want to do it. We've got the test vectors. We just have to maybe in the case of ED the ED 448 curve, I think we should have an explicit name for that crypto suite rather Then</p>
+<p id=eb65 class="phone s04"><cite>Greg_Bernstein:</cite> looking at it like we've done with the ECDSA where we said ah look at the key length but that's already been put in right we already support P256 and…</p>
+<p id=d69a class="phone s01"><cite>Wesley_Smith:</cite> I'm going to go ahead</p>
+<p id=0bc3 class="phone s04"><cite>Greg_Bernstein:</cite> 384 so we can turn this on right now if you guys want me to I can just add those table entries and make sure everything references the right ashes and such like</p>
+<p id=03ce class="phone s05"><cite>Manu_Sporny:</cite> Yeah, I'd say add the table entries for now. Um I I have some opinions about, you know, how to determine what what was used and that sort of thing we should talk about. Um but those are details that we could maybe work out in the PRs. Um okay. So um so for the Edwards, let's I that kind of naturally, you know, goes towards the Edwards uh suite or the EDSA suite. Um, yeah, let's put in 448 for now. Uh, and then we'll hold to find get some actual information uh to to make a decision on…</p>
+<p id=f050 class="phone s05"><cite>Manu_Sporny:</cite> what happens uh in CR or we can mark that as at risk for CR uh for the Edwards uh suite. Uh so that's the EDSA one. Um well keep keep well so keep keep in mind that uh…</p>
+<p id=b2e3 class="phone s04"><cite>Greg_Bernstein:</cite> I was going to suggest EDDDSA 448- RDFC-2022.</p>
+<p id=6067 class="phone s04"><cite>Greg_Bernstein:</cite> That kind of naming convention. Just throw the 448 on it to differentiate it or</p>
+<p id=d4f2 class="phone s05"><cite>Manu_Sporny:</cite> if we publish a new suite 2026 it is only going to have one thing supported which is 448. if elliptic curve cryptography over the 256-bit uh fields are are are compromised. Manu Sporny:</p>
+<p id=dcde class="phone s04"><cite>Greg_Bernstein:</cite> removed. Okay.</p>
+<p id=9a44 class="phone s05"><cite>Manu_Sporny:</cite> Right? So we don't need to specify there's only one choice for 2026 is was my yeah it would be a 2026 one and…</p>
+<p id=6254 class="phone s04"><cite>Greg_Bernstein:</cite> Oh, well, if we call it 2026. Yeah. As long as I have a unique identifier that people can Okay.</p>
+<p id=6e07 class="phone s05"><cite>Manu_Sporny:</cite> we'd tell people to stop using the 2023 one.</p>
+<p id=9279 class="phone s04"><cite>Greg_Bernstein:</cite> Okay. Then that's not a problem. Okay.</p>
+<p id=9001 class="phone s05"><cite>Manu_Sporny:</cite> Um okay so that's uh EDSA. Um and then for uh BBS um you know the rumors are suggesting maybe all elliptic curve cryptography um over 256 uh bit fields is affected and…</p>
+<p id=a6ab class="phone s05"><cite>Manu_Sporny:</cite> that is um BBS as well. So 12-381s probably maybe is compromised and…</p>
+<p id=3f5c class="phone s04"><cite>Greg_Bernstein:</cite> 12381 48-581 Yep.</p>
+<p id=b71c class="phone s05"><cite>Manu_Sporny:</cite> if P384 is not uh then uh perhaps we should move to um uh BLS uh what is that 48 581. Yeah. Yeah. Which I know Greg you have already worked up. Thank you so much. um uh and you've already got a working uh example of that and then we'd need to figure out uh how easy can we plug that into the BBS work at ITF Fin. How does that affect last call and review and that kind of stuff? So, um,…</p>
+<p id=3824 class="phone s04"><cite>Greg_Bernstein:</cite> Working on it.</p>
+<p id=6e66 class="phone s05"><cite>Manu_Sporny:</cite> okay, awesome. Thank you very much, Greg. So, so that's, you know, in flight. We, you know, MBBS is not the biggest of our concerns right now. And then finally, that gets us to the quantum resistant crypto suites. Um, those need to go into horizontal review as quick as possible. We need to talk to Simone in Singh and make sure that he is pushing really hard on tag and singing to get that review done as soon as humanly possible. That thing should go up to the top of their review queue along with any other postquantum cryptography stuff. Um that and that and the ECDSA uh stuff we should tell them like this is this is an all hands on deck. You need to you need to get these through. It cannot take 3 to 6 months uh like it normally does. We need priority.</p>
+<p id=6132 class="phone s05"><cite>Manu_Sporny:</cite> Um, so I can talk with Simony. You're right, Wes. We should talk with Avon tomorrow on the main call is with the chairs and let them know like we intend um, you know, to to do that. Um, as for you know what cryptography, I think we need to get a 10 wreck out uh,…</p>
+<p id=bd47 class="phone s04"><cite>Greg_Bernstein:</cite> Yep.</p>
+</section>
+
+<section>
+<h3 id=91a4>Post-Quantum Cryptography</h3>
+<p id=e88b class="phone s05"><cite>Manu_Sporny:</cite> for the the quantum resistance schemes as soon as possible. So that means uh a 10 is only going to include MLDDSA and SLH and then we will rapidly move to a 1 that adds the other items Falcon and ski sign back in and that will become kind of our working version. But, you know, we were going to kind of hold up cuz, you know, it was it was 2035 and then it was 2032 and then it was 2029 and now it's 2027 where we have to go to postquantum um uh says Cloudflare. And so, um we uh we should get something out and stable uh and implemented as soon as as soon as we can.</p>
+<p id=610f class="phone s05"><cite>Manu_Sporny:</cite> Um and then we can work on one one and continue after the the current fire drill uh is over. Um okay. So I think those are all of the concrete things that we could do. Uh I guess the question is would anyone in the group object to us uh doing that or taking that path? Um go ahead Craig.</p>
+<p id=ba78 class="phone s04"><cite>Greg_Bernstein:</cite> Uh I just wanted to clarify P521 for ECDSA added table entry and…</p>
+<p id=24e8 class="phone s01"><cite>Wesley_Smith:</cite> Go ahead.</p>
+<p id=9c33 class="phone s04"><cite>Greg_Bernstein:</cite> death vectors. Okay.</p>
+<p id=d7c1 class="phone s05"><cite>Manu_Sporny:</cite> I think so. Yes.</p>
+<p id=27fb class="phone s03"><cite>Antony_Mott:</cite> That sounds great. Um, it sound when Greg suggested that on the PQC side we could upgrade the strength of the algorithms, right? Greg similarly he mentioned the SLHDSA and MLDDSA and I could take care of Falcon and ski sign and as you said Manu we may even Nerves. Falcon. Uh, so I would suggest with the HR to get things going. I had actually also closed the PR that we talked about last week. So that's done too, which so it's there's fewer now um moved two new issues. I thought I'd throw that in there just to make the HR faster. But I'd recommend unless someone else thinks differently because it has a FIPS 206. I'm not sure you'd want to remove Falcon because all the other uh just to think about it anyway,…</p>
+<p id=2993 class="phone s01"><cite>Wesley_Smith:</cite> Definitely.</p>
+<p id=c798 class="phone s03"><cite>Antony_Mott:</cite> in other words, have three rather than two. What What do you think about that? because Mozilla all the browsers are assuming that's okay. It doesn't need NIST itself and it's due to come out in December or January. Just not sure what you think about that.</p>
+<p id=4bb1 class="phone s06"><cite>Dave_Longley:</cite> Yeah, my comment was quickly on uh P521. So, we didn't previously support that because there was not support for it in browsers and I don't know if they're going to add it. So, you know, it's probably easy to generate those vectors, but we should keep that in mind and see where that goes. It might just be the end of the line as P384.</p>
+<p id=aff6 class="phone s01"><cite>Wesley_Smith:</cite> Man, go ahead. You muted, man.</p>
+<p id=a395 class="phone s04"><cite>Greg_Bernstein:</cite> Yeah, no problem.</p>
+<p id=eee9 class="phone s04"><cite>Greg_Bernstein:</cite> Muted. 206 hasn't come out yet.</p>
+<p id=5959 class="phone s05"><cite>Manu_Sporny:</cite> Yeah, I'm trying to I'm rapidly trying to read to respond to Anthony and…</p>
+<p id=d46e class="phone s05"><cite>Manu_Sporny:</cite> and what Dave just said. Um, so I think the Falcon That's right. Yeah, it's not published, Anthony. And if it's not published, then we're going to get potentially in a fight with uh someone that is going to slow the other postquantum things that are approved down.</p>
+<p id=c25b class="phone s03"><cite>Antony_Mott:</cite> Okay. Okay.</p>
+<p id=1780 class="phone s05"><cite>Manu_Sporny:</cite> So we could end up in a situation where someone objects to us publishing uh MLDDSA and SLH because Falcon is doesn't actually have a finalized FIPS uh uh publication by NIST. Um and they it has been going to be published in the next three months for two years, right? So like you know and and MLDDSA took four years from the initial date they said they were going to publish it.</p>
+<p id=e613 class="phone s05"><cite>Manu_Sporny:</cite> We I we have to I think publish something with what exists right now and um and then we can very rapidly bring Falcon on board if they do publish it in in you know uh uh January or…</p>
+<p id=421e class="phone s01"><cite>Wesley_Smith:</cite> All right.</p>
+<p id=bd26 class="phone s05"><cite>Manu_Sporny:</cite> February. But my expectation is NIST is going to have their hands full with this thing for the next several months and they're probably not going to be able to do much with with Falcon maybe. Um Dave with the 521 thing. Uh yeah, it's more of kind of a it may be 384 is the end of the line, but you know if in another 4 months they're like by the way 384 is you know compromised now to I can't…</p>
+<p id=d772 class="phone s05"><cite>Manu_Sporny:</cite> who knows right like we have something else. Um versus not having anything. Um I I don't I don't Yeah.</p>
+<p id=9481 class="phone s06"><cite>Dave_Longley:</cite> Yeah, that that's fine. Um, Agreed.</p>
+<p id=725d class="phone s05"><cite>Manu_Sporny:</cite> I mean it's this is like you know trying to read tea leaves. Um</p>
+<p id=ca3e class="phone s06"><cite>Dave_Longley:</cite> Um, just real quick on the falcon and ski sign thing. I would think so something we had talked about before was putting an at risk marker on those saying they will depend on uh approval by NIST otherwise they will move to their own document and…</p>
+<p id=87bf class="phone s06"><cite>Dave_Longley:</cite> not be published yet. Uh, is that does that solve all of those problems without dropping all those things?</p>
+<p id=10006 class="phone s05"><cite>Manu_Sporny:</cite> No, because we need to publish a wreck and…</p>
+<p id=b93b class="phone s05"><cite>Manu_Sporny:</cite> so they will instantly be dropped. Do you see what I'm saying? So yeah, we should put them at as at risk. I'm not saying remove them now. I'm saying keep them in there, put them at at risk and and get the thing in CR and get multiple implementations for MLDDSA and SLH uh DSA and…</p>
+<p id=b470 class="phone s05"><cite>Manu_Sporny:</cite> the second we have two independent uh implementations, we publish the wreck and and we we we cut Falcon, we cut ski sign and we publish the wreck like and my hope is like that happens by March 2027.</p>
+<p id=f491 class="phone s06"><cite>Dave_Longley:</cite> Yeah. Can we just make Sorry to jump here.</p>
+<p id=a9d7 class="phone s06"><cite>Dave_Longley:</cite> Can we just make sure that we put them in another document that continues on?</p>
+<p id=07c6 class="phone s05"><cite>Manu_Sporny:</cite> Yeah, that'll be the that'll be the um you know the the one one ed editor's draft.</p>
+<p id=8692 class="phone s06"><cite>Dave_Longley:</cite> That's all I'm looking for.</p>
+<p id=5316 class="phone s01"><cite>Wesley_Smith:</cite> someone. Yeah.</p>
+<p id=80b6 class="phone s04"><cite>Greg_Bernstein:</cite> One more.</p>
+<p id=8b7d class="phone s01"><cite>Wesley_Smith:</cite> And and to be clear, Anthony, back to your original point about keeping Falcon there, I I see little to no difference between publishing a 10 that does not include Falcon and then immediately supporting it in a onewood editor's draft and uh having Falcon be included in something more formal. I don't know of anybody any production implementers at the moment that are like, oh, we we would be interfacing with the VC working group stuff except there's not a 10 version that contains Falcon. I I don't think that's that's a real concern, right?</p>
+<p id=dfa5 class="phone s01"><cite>Wesley_Smith:</cite> So, plus one to drop Falcon and ski sign, get a one out as quickly as we can, uh, and then go from there. All right, I think that's a plan. Um, with SLH, by the way, and well, and all other foundational web technologies and cryptographic technologies.</p>
+<p id=5579 class="phone s04"><cite>Greg_Bernstein:</cite> Okay.</p>
+<p id=25e7 class="phone s01"><cite>Wesley_Smith:</cite> Don't know if you guys saw that we also jumped forward about 10 rounds in Shaw 256 collision creation which is a exciting time to be alive. So you know uh not dead yet but uh once it happens that's going to be an interesting call. Um okay cool.</p>
+</section>
+
+<section>
+<h3 id=fefe>VC Barcodes And Forgery Defense</h3>
+<p id=28d1 class="phone s01"><cite>Wesley_Smith:</cite> Uh, one thing I'd like to note on the ECDSA, uh, the ECDSA work, Greg Bernstein, we need to get the XI crypto suite moved from VC barcodes into data integrity. Uh, and we need to make sure that what we do there uh, structurally plays nice with um, the changes that we're making to, you know, what what curves are supported and and that sort of thing. Uh I might chat with you offline about how to do that but it should be quite simple but it's something that we need to do now uh given the timelines that we're talking about for for these documents.</p>
+<p id=bd5d class="phone s01"><cite>Wesley_Smith:</cite> Okay. Um I know where you where you're reachable.</p>
+<p id=2626 class="phone s04"><cite>Greg_Bernstein:</cite> anytime just Yes.</p>
+<p id=3095 class="phone s04"><cite>Greg_Bernstein:</cite> You know where I'm sitting in the my house in Fremont. It's winter.</p>
+<p id=a076 class="phone s01"><cite>Wesley_Smith:</cite> Um all right.</p>
+<p id=d847 class="phone s01"><cite>Wesley_Smith:</cite> Do any other documents need discussion regarding the quantum I'm sorry regarding the crypto changes mind go ahead?</p>
+<p id=1b34 class="phone s05"><cite>Manu_Sporny:</cite> wondering about the XI suite OS. Um, that's that's one…</p>
+<p id=e280 class="phone s01"><cite>Wesley_Smith:</cite> Yeah. Yeah.</p>
+<p id=35d6 class="phone s05"><cite>Manu_Sporny:</cite> where I'm kind of like and then of course forgery defense is very much wrapped up in this this stuff, right? Plus one of that I'm talking about accelerated horizontal review.</p>
+<p id=59b5 class="phone s01"><cite>Wesley_Smith:</cite> So, so forgery defense I don't think has any uh no no changes need to be made to forgery defense as far as I'm so my timeline for horizontal review is by the end of the year uh for defense that's what I'm aiming for. Um there are a couple things that still need to be resolved there but not many. Uh and we should be I should be able to get that wrapped up by myself basically.</p>
+<p id=32e1 class="phone s01"><cite>Wesley_Smith:</cite> Bernstein, go ahead.</p>
+<p id=92e4 class="phone s04"><cite>Greg_Bernstein:</cite> Um, this is a curiosity question for barcodes.</p>
+<p id=ab8d class="phone s04"><cite>Greg_Bernstein:</cite> Are we right at the limit or can we take something like ED 448 or P384? Um I'm I'm personally looking at uh the you know so…</p>
+<p id=ac3c class="phone s01"><cite>Wesley_Smith:</cite> So you mean for a size of signature?</p>
+<p id=3dc3 class="phone s04"><cite>Greg_Bernstein:</cite> where are we if need Yeah.</p>
+<p id=4f9e class="phone s01"><cite>Wesley_Smith:</cite> Yeah. So,…</p>
+<p id=ee4c class="phone s04"><cite>Greg_Bernstein:</cite> I Those are 64 bytes or…</p>
+<p id=6d09 class="phone s01"><cite>Wesley_Smith:</cite> so, so there's no we are there's no like we are right at the limit. We need to support things that are at least as small as what we currently support, right? Because we know of use cases that don't have any budget bigger than what we, you know, currently have designed. Um, but that said, we can certainly support other things and we can I mean, we had talked about the XI feature.</p>
+<p id=8ca6 class="phone s04"><cite>Greg_Bernstein:</cite> how how big are the signature?</p>
+<p id=a960 class="phone s01"><cite>Wesley_Smith:</cite> Yeah. Yeah. Yes. 64 bytes.</p>
+<p id=9b07 class="phone s04"><cite>Greg_Bernstein:</cite> 64 by You're okay.</p>
+<p id=8a16 class="phone s01"><cite>Wesley_Smith:</cite> So, we've talked about um and maybe this is what you and I need to discuss.</p>
+<p id=8f22 class="phone s01"><cite>Wesley_Smith:</cite> We talked about generalizing the XI feature to not be um to basically not care about any of this, right? It's like you do a a data integrity RDFC basedization and then you have an additional hash as part of the uh final hash signature computation and that is what the XI suite is and then that can be plugged into any number of kind of lower level cryptoes primitives whatever. Um, so but back to your question, I think that I think are we at the limit isn't really the right question. Uh, it's more that we need to make sure that we support things that are the size that we that they currently are. Uh, as expressed in the in the barcode specification.</p>
+<p id=3810 class="phone s01"><cite>Wesley_Smith:</cite> Uh, but we could certainly generalize the XI feature such that it would work with any number of other um, you know, cryptoes and the like. We just need to make sure that we have the the machinery and the the plumbing and data integrity to do that and do it cleanly and…</p>
+<p id=acb7 class="phone s04"><cite>Greg_Bernstein:</cite> Okay. because I I was Yeah,…</p>
+<p id=56e8 class="phone s01"><cite>Wesley_Smith:</cite> all that sort of thing. Does that make sense?</p>
+<p id=11ea class="phone s04"><cite>Greg_Bernstein:</cite> because I was looking at the advanced BBS and they were coming in at uh like 140 and we got ski sign which is small a little smaller and…</p>
+<p id=afde class="phone s04"><cite>Greg_Bernstein:</cite> P 384 and so I mean there is some wiggle room in both postquantum and just bigger elliptic curves. So, okay.</p>
+<p id=ee96 class="phone s01"><cite>Wesley_Smith:</cite> And I'll I'll remind folks that the calculus for VC barcodes signatures is a little bit different…</p>
+<p id=b27f class="phone s01"><cite>Wesley_Smith:</cite> because uh notably VC barcodes are longived and difficult to reissue uh in comparison to digital credentials that live in a digital wallet. Uh when these things get go out into the wild, they're often on an identity document or other uh you know piece of plastic that can live for 5 to 10 years. Um and they are very expensive to recall and reissue. Um so that is part of the motivation for for defense. Um it's it will probably be quite difficult for um if not difficult for the VC barcode specification and the associated underlying cryptography to keep pace.</p>
+<p id=0a33 class="phone s01"><cite>Wesley_Smith:</cite> it'll be very difficult for uh real world deployments to keep pace with the cryptographic change which is why forgery defense as a uh retroactive additional security layer uh that can keep pace with cryptographic developments. Uh it's why that that technology is important. All right. Um I think that's it for VC barcodes and for defense as noted the timeline there is I'm hoping to get horizontal review out by the end of the year. uh and I expect that will fall under the same umbrella as quantum resistant as things that need to get reviewed now um or you know as as soon as the groups are available uh to to get to it. Any other specifications that need discussion? If not, I'd like to make sure that we have uh formalized and tracked the decisions that we've made today for the last few minutes. All right.</p>
+<p id=8be6 class="phone s01"><cite>Wesley_Smith:</cite> Uh so then let's go back and make sure everything is appropriately tracked. Uh specification editors, please uh you know be ready to write up issues for what we're describing so I don't have to do it all in real time.</p>
+</section>
+
+<section>
+<h3 id=9321>Meeting Wrap-up And Next Steps</h3>
+<p id=0904 class="phone s01"><cite>Wesley_Smith:</cite> So for ECDSA the ECDSA crypto suites uh we are going to um note that P256 oh thank you Yeah.</p>
+<p id=b391 class="phone s05"><cite>Manu_Sporny:</cite> Hold on one second. Let's just make sure who is writing this down. I I can do it or Greg you can do it. But okay,…</p>
+<p id=e734 class="phone s04"><cite>Greg_Bernstein:</cite> I can't write as fast as you,…</p>
+<p id=b5eb class="phone s04"><cite>Greg_Bernstein:</cite> but I'm writing it down for myself because I've got to go do this,…</p>
+<p id=add5 class="phone s05"><cite>Manu_Sporny:</cite> I'm going to raise an issue,…</p>
+<p id=ecb6 class="phone s04"><cite>Greg_Bernstein:</cite> right? Okay.</p>
+<p id=bda3 class="phone s05"><cite>Manu_Sporny:</cite> Greg. Um while is talking. So this is um uh add uh modify uh vcdsa Okay.</p>
+<p id=ce7f class="phone s01"><cite>Wesley_Smith:</cite> So, my understanding is we're going to do a few things in ECDSA. that ECDSA 202</p>
+<p id=a116 class="phone s01"><cite>Wesley_Smith:</cite> three crypto suite we're going to add a note that prohibits the usage of P256 uh for you know new signatures um verification we will still of course accept these P256 signatures…</p>
+<p id=04bf class="phone s01"><cite>Wesley_Smith:</cite> then we will also add a 2026 version of the ECDSA cryptoes that does not include support for P256 at right?</p>
+<p id=f793 class="phone s05"><cite>Manu_Sporny:</cite> Add CSA sweets that Uh uh we all P384 and…</p>
+<p id=0104 class="phone s04"><cite>Greg_Bernstein:</cite> You probably'll call it 2026, right?</p>
+<p id=7a88 class="phone s05"><cite>Manu_Sporny:</cite> P 521.</p>
+<p id=26c3 class="phone s01"><cite>Wesley_Smith:</cite> That that that's bullet three is add P521 support for both to both the 2023 and…</p>
+<p id=fa11 class="phone s05"><cite>Manu_Sporny:</cite> Okay. Hold on.</p>
+<p id=68a5 class="phone s01"><cite>Wesley_Smith:</cite> 2026 version.</p>
+<p id=f6af class="phone s05"><cite>Manu_Sporny:</cite> No, we can't do that for 2023 because people have already ship software that does specific things there.</p>
+<p id=6c81 class="phone s01"><cite>Wesley_Smith:</cite> Okay, understood.</p>
+<p id=692a class="phone s05"><cite>Manu_Sporny:</cite> That's right.</p>
+<p id=993a class="phone s01"><cite>Wesley_Smith:</cite> 2026 only.</p>
+<p id=1ee6 class="phone s05"><cite>Manu_Sporny:</cite> Yeah. Mhm. Okay. Oh,…</p>
+<p id=7e0e class="phone s01"><cite>Wesley_Smith:</cite> Okay. Um,…</p>
+<p id=ab82 class="phone s05"><cite>Manu_Sporny:</cite> and then this is request accelerated horizontal review for this crypto suite.</p>
+<p id=6a14 class="phone s01"><cite>Wesley_Smith:</cite> okay. Uh, anything else for ECDSA?</p>
+<p id=8793 class="phone s04"><cite>Greg_Bernstein:</cite> The only thing I since you're raising the issue could you just put in cryptosweet names if do you want to do anything with that or how do you want to handle that because we handled it one way with the and then we got explicit in the quantum resistant, right? We put into the security level pieces in Okay,… Greg Bernstein:</p>
+<p id=7912 class="phone s01"><cite>Wesley_Smith:</cite> Let's leave that as pending and…</p>
+<p id=6901 class="phone s01"><cite>Wesley_Smith:</cite> we can have discussion.</p>
+<p id=743a class="phone s04"><cite>Greg_Bernstein:</cite> great. Okay. Otherwise, we'll blur up our time.</p>
+<p id=3fa3 class="phone s01"><cite>Wesley_Smith:</cite> Okay. Yep.</p>
+<p id=94f1 class="phone s04"><cite>Greg_Bernstein:</cite> Okay. 448.</p>
+<p id=9132 class="phone s01"><cite>Wesley_Smith:</cite> Uh next is EDDDSA. I think the only plan there is to add support to the whatever the newest current version is of the EDDDSA crypto suites to support whatever the stronger curve is 448 or something.</p>
+<p id=ef22 class="phone s04"><cite>Greg_Bernstein:</cite> Yeah. and…</p>
+<p id=fc5a class="phone s01"><cite>Wesley_Smith:</cite> Um, okay.</p>
+<p id=0fd3 class="phone s04"><cite>Greg_Bernstein:</cite> we pro that would be a 2026 crypto suite. So I'll propose the name and…</p>
+<p id=0614 class="phone s05"><cite>Manu_Sporny:</cite> Yeah. Okay.</p>
+<p id=8c7e class="phone s04"><cite>Greg_Bernstein:</cite> once again we'll have that as part of the issue. Manu Sporny:</p>
+<p id=826e class="phone s05"><cite>Manu_Sporny:</cite> So, hold on. Um so for E DDSA um prohibit usage of uh you see what is it ED 25519.</p>
+<p id=c85d class="phone s01"><cite>Wesley_Smith:</cite> I didn't Are we prohibiting the usage of anything in for EDSA?</p>
+<p id=9140 class="phone s04"><cite>Greg_Bernstein:</cite> We can make recommendations at least.</p>
+<p id=c6a5 class="phone s05"><cite>Manu_Sporny:</cite> Yeah. We don't know yet,…</p>
+<p id=4f78 class="phone s01"><cite>Wesley_Smith:</cite> My understanding Yeah.</p>
+<p id=7fde class="phone s05"><cite>Manu_Sporny:</cite> right? Yeah.</p>
+<p id=b039 class="phone s01"><cite>Wesley_Smith:</cite> So, and we don't know of any other organization that's going to prohibit that in the near future as far as I'm aware.</p>
+<p id=68d0 class="phone s01"><cite>Wesley_Smith:</cite> So, I say we leave it. All we do is add support for the stronger curve.</p>
+<p id=406e class="phone s05"><cite>Manu_Sporny:</cite> Uh well, 8448. Yeah. Do we So, so for 2026, we want to allow 25519.</p>
+<p id=d631 class="phone s01"><cite>Wesley_Smith:</cite> I defer to the group.</p>
+<p id=93ae class="phone s01"><cite>Wesley_Smith:</cite> I think we should have a signal.</p>
+<p id=e727 class="phone s05"><cite>Manu_Sporny:</cite> How about the Sorry.</p>
+<p id=2eb9 class="phone s01"><cite>Wesley_Smith:</cite> Sorry. I I think we should have a signal of some form other than general unease to explicitly preclude something like that.</p>
+<p id=2a44 class="phone s05"><cite>Manu_Sporny:</cite> Go ahead. Okay.</p>
+<p id=4ac0 class="phone s01"><cite>Wesley_Smith:</cite> So we don't have one either in the form of cryptographic guidance or in the form of you know industry leadership making a decision.</p>
+<p id=9a17 class="phone s04"><cite>Greg_Bernstein:</cite> Yeah. Once signal stops using it'll stop using it…</p>
+<p id=76b5 class="phone s01"><cite>Wesley_Smith:</cite> Yeah. Okay.</p>
+<p id=e1e1 class="phone s06"><cite>Dave_Longley:</cite> If the…</p>
+<p id=d653 class="phone s04"><cite>Greg_Bernstein:</cite> because everyone Yeah.</p>
+<p id=d298 class="phone s06"><cite>Dave_Longley:</cite> if the question is whether 2026 supports ED25519, I don't see any reason to do that since we're publishing a 2026 that supports ED 448. The 2023 or what is it already supports we there's no reason to do that.</p>
+<p id=5afa class="phone s04"><cite>Greg_Bernstein:</cite> Yeah. The words.</p>
+<p id=fa26 class="phone s04"><cite>Greg_Bernstein:</cite> Yeah. Yeah.</p>
+<p id=ad96 class="phone s06"><cite>Dave_Longley:</cite> So we do not support ED25519 in the new suite because the old suite already supports that and that's the only thing the old suite supports.</p>
+<p id=a856 class="phone s04"><cite>Greg_Bernstein:</cite> We already have them. Sweet. Yeah.</p>
+<p id=caca class="phone s05"><cite>Manu_Sporny:</cite> Okay. Wait,…</p>
+<p id=59ab class="phone s01"><cite>Wesley_Smith:</cite> All right, sounds good. Um, anything else for EDSA? Okay, next up is quantum resistant. Uh, so quantum resistant,…</p>
+<p id=7d71 class="phone s01"><cite>Wesley_Smith:</cite> the action items are to drop Falcon and ski sign uh from the 10 version of the document.</p>
+<p id=10007 class="phone s01"><cite>Wesley_Smith:</cite> Noting that we intend to uh I thought the question was about horizontal review.</p>
+<p id=59a3 class="phone s05"><cite>Manu_Sporny:</cite> wait, wait. Um, we are we are not in CR yet,…</p>
+<p id=ceec class="phone s04"><cite>Greg_Bernstein:</cite> Weird. Yeah.</p>
+<p id=c636 class="phone s05"><cite>Manu_Sporny:</cite> so we should keep them in there until we in CR.</p>
+<p id=c8b1 class="phone s04"><cite>Greg_Bernstein:</cite> Yeah. It's a table entry.</p>
+<p id=0ef2 class="phone s01"><cite>Wesley_Smith:</cite> I thought we were removing that.</p>
+<p id=f510 class="phone s05"><cite>Manu_Sporny:</cite> Oh. Oh.</p>
+<p id=c2fd class="phone s01"><cite>Wesley_Smith:</cite> So they're not the horizontal review is faster…</p>
+<p id=d43c class="phone s05"><cite>Manu_Sporny:</cite> Uh, yeah,…</p>
+<p id=d804 class="phone s01"><cite>Wesley_Smith:</cite> because they're not going to be reviewing material that we do not intend to publish in the one of the document. Manu Sporny:</p>
+<p id=45cd class="phone s05"><cite>Manu_Sporny:</cite> that's a good point. Yeah.</p>
+<p id=f58b class="phone s04"><cite>Greg_Bernstein:</cite> But yes, but then then they'll get Yeah, they'll get all wound around it.</p>
+<p id=3c91 class="phone s01"><cite>Wesley_Smith:</cite> It's a table entry that comes with an unverified underlying cryptographic scheme.</p>
+<p id=5f52 class="phone s01"><cite>Wesley_Smith:</cite> And yes,…</p>
+<p id=2caf class="phone s04"><cite>Greg_Bernstein:</cite> Yeah. We have Yeah.</p>
+<p id=b96a class="phone s01"><cite>Wesley_Smith:</cite> as they should.</p>
+<p id=f219 class="phone s01"><cite>Wesley_Smith:</cite> I mean that would be to my mind effective review would be sorry we said leave…</p>
+<p id=9fbb class="phone s06"><cite>Dave_Longley:</cite> So, just to ask my question again,…</p>
+<p id=2660 class="phone s06"><cite>Dave_Longley:</cite> if we add an issue marker that says we're not going to release these unless N approves them, there's we still believe they'll get wound around it or would that just allow them to skip past?</p>
+<p id=a235 class="phone s01"><cite>Wesley_Smith:</cite> what Yet to…</p>
+<p id=01ad class="phone s06"><cite>Dave_Longley:</cite> If we add an issue marker to the table that says th that th those will not be published…</p>
+<p id=8fb7 class="phone s05"><cite>Manu_Sporny:</cite> One second.</p>
+<p id=0936 class="phone s04"><cite>Greg_Bernstein:</cite> Yeah. Yeah,…</p>
+<p id=e247 class="phone s06"><cite>Dave_Longley:</cite> unless there's nest approval, isn't that the only thing that would cause them to get wound around or are we just trying to save them from even having to go look at it at all?</p>
+<p id=b348 class="phone s01"><cite>Wesley_Smith:</cite> what end? Stay lonely.</p>
+<p id=b5ec class="phone s06"><cite>Dave_Longley:</cite> uh someone there are implementers who are interested in these and if they just disappear that's a different signal from uh these just still exist guys uh they won't go out in this version.</p>
+<p id=b833 class="phone s04"><cite>Greg_Bernstein:</cite> we have editorial notes in and…</p>
+<p id=e165 class="phone s01"><cite>Wesley_Smith:</cite> Can can we remove them and…</p>
+<p id=ab6b class="phone s04"><cite>Greg_Bernstein:</cite> we can make</p>
+<p id=0945 class="phone s01"><cite>Wesley_Smith:</cite> add a note to the specification saying that Dave Longley:</p>
+<p id=b02b class="phone s06"><cite>Dave_Longley:</cite> Yeah, any one of those things would be fine, I think would solve that concern.</p>
+<p id=322e class="phone s01"><cite>Wesley_Smith:</cite> Yes, I I would I would advocate for a note in the specification saying whatever we're going to do these in the future such that implementers can see it…</p>
+<p id=8220 class="phone s06"><cite>Dave_Longley:</cite> Like something that's like, you know, this stuff's still happening, just not in this version of the spec.</p>
+<p id=28cc class="phone s01"><cite>Wesley_Smith:</cite> but there's no cost to the horizontal review process.</p>
+<p id=d9ef class="phone s05"><cite>Manu_Sporny:</cite> Um what we can say is these features are at risk.</p>
+<p id=933e class="phone s05"><cite>Manu_Sporny:</cite> They will not be in the 10 version. Uh but we're putting in these in here anyway because we want impleers to implement them. Um and then when we do the horizontal review request,…</p>
+<p id=10008 class="phone s05"><cite>Manu_Sporny:</cite> we will tell them explicitly do not review uh Falcon and Ski sign because they will not be in the recommendation.</p>
+<p id=4210 class="phone s01"><cite>Wesley_Smith:</cite> To me that it sounds like there's a contradiction there.</p>
+<p id=4f9f class="phone s01"><cite>Wesley_Smith:</cite> And if I were an external reviewer and someone said, &quot;My document contains specification of features that we want people to implement, but we do not want you to review because we will not be standardizing.&quot; I don't understand what that means. Manu Sporny:</p>
+<p id=10009 class="phone s05"><cite>Manu_Sporny:</cite> We'll eventually be standardizing. I I we can I I intend to get Simone on a call and have this discussion with him where we explain at deta in detail what our plan is and…</p>
+<p id=2130 class="phone s04"><cite>Greg_Bernstein:</cite> Let me go across.</p>
+<p id=d4e1 class="phone s05"><cite>Manu_Sporny:</cite> then we should probably write write it up maybe in the issue tracker sorry in the in the issue in the spec so that and and you know bring up tag and whoever wants to discuss to just let them know like it's in here because we want to you know uh broadly uh uh communicate that we intend to work on these next. Um, and you know, getting them into candidate wreck gets implementers to start implementing them. And we do have test vectors and and that kind of stuff. Um, but because they we can't ref a uh, you know, another, you know, a NIST spec on them.</p>
+<p id=ea9c class="phone s05"><cite>Manu_Sporny:</cite> um we will cut them from the 10 release and we want to go up to 10 because of all of these you know rumors and things that are out there right now.</p>
+<p id=14a7 class="phone s05"><cite>Manu_Sporny:</cite> I think if we explain it there's there is a minor chance that they get wrapped around the axle but I agree with Dave. I think we should at least signal like we want you to implement this stuff implementers. Uh so go ahead and do it right.</p>
+<p id=60fd class="phone s01"><cite>Wesley_Smith:</cite> Okay. So,…</p>
+<p id=1638 class="phone s01"><cite>Wesley_Smith:</cite> so what is the what is the guidance for the issue? Mark those features at risk.</p>
+<p id=5a1f class="phone s05"><cite>Manu_Sporny:</cite> Uh yeah, let me uh yeah, with a very thorough explanation of we have no intention of shipping 10 uh with these uh…</p>
+<p id=920b class="phone s04"><cite>Greg_Bernstein:</cite> How much protein powder do I have?</p>
+<p id=131b class="phone s05"><cite>Manu_Sporny:</cite> but we do uh plan to put them in in one one and we want people to start implementing them now. Um No,…</p>
+<p id=7c97 class="phone s01"><cite>Wesley_Smith:</cite> understood. They lonely. Yeah.</p>
+<p id=c4ee class="phone s06"><cite>Dave_Longley:</cite> Yeah, we can frame this as there are external dependencies and…</p>
+<p id=553d class="phone s06"><cite>Dave_Longley:</cite> we have no expectation that Nest will approve these in time for 1 hour. So we do not plan to ship them. That leaves open the door that suddenly next week Nest will have raced ahead and…</p>
+<p id=9592 class="phone s01"><cite>Wesley_Smith:</cite> and the messaging there is much cleaner…</p>
+<p id=9bcf class="phone s06"><cite>Dave_Longley:</cite> approved these.</p>
+<p id=d6a3 class="phone s01"><cite>Wesley_Smith:</cite> then we're not going to standardize this do it or whatever. Okay, cool. Uh are there any other needed in any other documents. I think that was Are you raising one issue per specification or…</p>
+<p id=1666 class="phone s05"><cite>Manu_Sporny:</cite> hold on. I have not written any of this down and I'm trying to figure out what to even call the issue. This is this is um uh prepare final parameters for CR. Um yeah,…</p>
+<p id=6d3c class="phone s01"><cite>Wesley_Smith:</cite> is this warning?</p>
+<p id=c1da class="phone s05"><cite>Manu_Sporny:</cite> no one one issue per spec.</p>
+<p id=4717 class="phone s01"><cite>Wesley_Smith:</cite> Okay. Yeah.</p>
+<p id=f16f class="phone s05"><cite>Manu_Sporny:</cite> Uh that says update parameters. um date parameters for so this is um uh uh oh I'm blanking on…</p>
+<p id=29e5 class="phone s01"><cite>Wesley_Smith:</cite> Two minute check for people with heart stops. What can I help you with?</p>
+<p id=9113 class="phone s05"><cite>Manu_Sporny:</cite> what the what the west accelerated horizontal review Oh,…</p>
+<p id=504d class="phone s01"><cite>Wesley_Smith:</cite> Okay. So we're marking the we're marking Falcon and…</p>
+<p id=6706 class="phone s04"><cite>Greg_Bernstein:</cite> Get out here.</p>
+<p id=d879 class="phone s01"><cite>Wesley_Smith:</cite> Ski sign at risk. We're adding a note to explain the the nuance here that we are there are external dependencies on Falcon and Ski sign. We expect some version of the quantum resistant cryptoes to support those schemes. Uh but we don't expect it will be the 10 version necessarily because it depends on the timeline from an external standards body.</p>
+<p id=78b1 class="phone s05"><cite>Manu_Sporny:</cite> hold on, hold on. Uh uh uh. Okay. Not external. Uh well you want Okay. Okay. So mark them as at risk. Note that their external dependencies probably not make it for 10, but we want people to implement them.</p>
+<p id=a7f9 class="phone s05"><cite>Manu_Sporny:</cite> Uh, request accelerated horizontal review. Um, add ML DSA 65.</p>
+<p id=a6d4 class="phone s01"><cite>Wesley_Smith:</cite> Thank you.</p>
+<p id=cd10 class="phone s01"><cite>Wesley_Smith:</cite> Yes, it is also 1 1 p.m.</p>
+<p id=e454 class="phone s05"><cite>Manu_Sporny:</cite> Uh do we uh I do not I don't think um and…</p>
+<p id=5bbf class="phone s01"><cite>Wesley_Smith:</cite> if you have a hard stop for anybody else. Excellent. in hardware or…</p>
+<p id=9114 class="phone s05"><cite>Manu_Sporny:</cite> then uh do we want to continue to support 44? 44 is not supported in all handset mobile phones. Samsung, Android, Apple have all said they're not going to be supporting MLDDSA 44 in hardware. that we can in hardware in hardware they they they are supported in HSM on AWS and…</p>
+<p id=654b class="phone s01"><cite>Wesley_Smith:</cite> anywhere. Yeah.</p>
+<p id=4ac6 class="phone s05"><cite>Manu_Sporny:</cite> Azure uh MLDDSA44 is N and 65 and 87 uh manufacturers Yeah. Okay.</p>
+<p id=687f class="phone s01"><cite>Wesley_Smith:</cite> So, so notably their hardware is something that needs to be substantially more futurep proof,…</p>
+<p id=8d22 class="phone s06"><cite>Dave_Longley:</cite> I don't think we know the answer.</p>
+<p id=1803 class="phone s01"><cite>Wesley_Smith:</cite> right? So that that doesn't doesn't necessarily make me think that MLDDSA 44 won't be used in practice. Right. Right.</p>
+<p id=02d2 class="phone s01"><cite>Wesley_Smith:</cite> I Another way to say that is Yeah. Uh, I don't know of any reason why we should remove it.</p>
+<p id=ed22 class="phone s04"><cite>Greg_Bernstein:</cite> It's just a matter of…</p>
+<p id=d6eb class="phone s04"><cite>Greg_Bernstein:</cite> what we include right now. We were we were trying to be minimalistic before all this hit. Well, our very first attempt was maximalist. I had all the flavors at all the strengths,…</p>
+<p id=a23f class="phone s04"><cite>Greg_Bernstein:</cite> right? I had three strengths for each SL and so Good.</p>
+<p id=e6ca class="phone s01"><cite>Wesley_Smith:</cite> All right.</p>
+<p id=f998 class="phone s01"><cite>Wesley_Smith:</cite> Um, I think that's it for the issues and next steps. Did anybody think of anything that we have not discussed in the last few minutes? All right. If not, uh, thank you all for the discussion today. That was a fast-paced meeting, but obviously a very important one. Uh, Mu, thank you for taking notes at the end. Much appreciated. Uh, I speak with you folks soon.</p>
+<p id=3b01 class="phone s04"><cite>Greg_Bernstein:</cite> Okay. Bye. Meeting ended after 01:02:07 👋 This editable transcript was computer generated and might contain errors. People can also change the text after it was created.</p>
+</section>
+</main>
+
+
+<address>This transcription was generated by a large language model (LLM) and might contain errors. When in doubt, check the audio recording. This page was  formatted by <a
+href="https://w3c.github.io/scribe2/scribedoc.html"
+>scribe.perl</a> version 248 (Mon Oct 27 20:04:16 2025 UTC).</address>
+
+</body>
+</html>

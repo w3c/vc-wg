@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<title>VCWG Barcodes and Data Integrity &ndash; 30 November 2026</title>
+<meta name=viewport content="width=device-width">
+<link rel="stylesheet" type="text/css" title="2018" href="https://www.w3.org/StyleSheets/scribe2/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/base.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/2004/02/minutes-style.css">
+<link rel="alternate stylesheet" type="text/css" title="Fancy" href="https://www.w3.org/StyleSheets/scribe2/fancy.css">
+<link rel="alternate stylesheet" type="text/css" title="Typewriter" href="https://www.w3.org/StyleSheets/scribe2/tt-member.css">
+</head>
+
+<body>
+<header>
+<p><a href="https://www.w3.org/"><img src="https://www.w3.org/assets/logos/w3c-2025/svg/w3c-white.svg" alt=W3C border=0 height=60 width=60></a></p>
+
+<h1>VCWG Barcodes and Data Integrity</h1>
+<h2>30 November 2026</h2>
+
+<nav id=links>
+</nav>
+</header>
+
+<div id=prelims>
+<div id=attendees>
+<h2>Attendees</h2>
+<dl class=intro>
+<dt>Present</dt><dd>Antony_Mott, Dave_Longley, Elaine_Wooton, Greg_Bernstein, Ivan_Herman, Kevin_Dean, Manu_Sporny, Phillip_Long, Ted_Thibodeau_Jr, Wesley_Smith</dd>
+<dt>Regrets</dt><dd>-</dd>
+<dt>Chair</dt><dd>-</dd>
+<dt>Scribe</dt><dd>transcriber</dd>
+</dl>
+</div>
+
+<nav id=toc>
+<h2>Contents</h2>
+<ol>
+<li><a href="#94ab">Agenda And Introductions</a></li>
+<li><a href="#2117">Data Integrity Process Questions</a></li>
+<li><a href="#ffe0">Antony Mott's Pull Requests</a></li>
+<li><a href="#92c9">Batched Issuance Discussion</a></li>
+<li><a href="#9368">Threat Model For CR</a></li>
+<li><a href="#eb97">Quantum Resistant Specs And CR</a></li>
+</ol>
+</nav>
+</div>
+
+<main id=meeting class=meeting>
+<h2>Meeting minutes</h2>
+<section><p id=4657 class="phone s01"><cite>Wesley_Smith:</cite> Good morning, Greg. We're working on it seemingly.</p>
+<p id=a3c2 class="phone s02"><cite>Greg_Bernstein:</cite> Good morning,…</p>
+<p id=e69d class="phone s02"><cite>Greg_Bernstein:</cite> Wes. Is the uh cryptographic apocalypse hasn't quite happened yet. We're working on it and we have our top people on it.</p>
+<p id=892c class="phone s01"><cite>Wesley_Smith:</cite> Yeah, exactly.</p>
+<p id=8e0e class="phone s02"><cite>Greg_Bernstein:</cite> We have the cryptographic incident res review group now. Hey, Dan Bonet,…</p>
+<p id=6173 class="phone s01"><cite>Wesley_Smith:</cite> Excellent. Excellent. Top folks.</p>
+<p id=6564 class="phone s02"><cite>Greg_Bernstein:</cite> Stefano. Tough folks.</p>
+<p id=1468 class="phone s01"><cite>Wesley_Smith:</cite> Top folks.</p>
+<p id=698c class="phone s02"><cite>Greg_Bernstein:</cite> I'm waiting for Anna and Anha to join, but uh Justin Thaylor is a good ZKP guy.</p>
+<p id=cb6b class="phone s01"><cite>Wesley_Smith:</cite> Very cool.</p>
+<p id=c614 class="phone s02"><cite>Greg_Bernstein:</cite> We have Can't wait.</p>
+<p id=d5f4 class="phone s02"><cite>Greg_Bernstein:</cite> We got pull requests and…</p>
+<p id=447c class="phone s01"><cite>Wesley_Smith:</cite> Um, I'm going to give folks a couple minutes to trickle in and…</p>
+<p id=101e class="phone s01"><cite>Wesley_Smith:</cite> then we will get started.</p>
+<p id=eb6d class="phone s02"><cite>Greg_Bernstein:</cite> data integrity.</p>
+</section>
+
+<section>
+<h3 id=94ab>Agenda And Introductions</h3>
+<p id=2c5b class="phone s01"><cite>Wesley_Smith:</cite> All right, I think we can go ahead and get started. Hi everybody. Welcome to the November 30th meeting of the barcode of data integrity forgery defense and bitstrink status list task force. Um agenda for today uh much the same as other weeks. Uh does anybody have any introduction announcement process items or uh things to add to the agenda for next week? All right. Uh, hearing none, then the agenda for today uh, I expect to be largely going uh, specification by specification and doing issue processing, pull request review and discussion as needed. Um, Anthony, I saw that you have begun horizontal review requests for data integrity.</p>
+<p id=2726 class="phone s01"><cite>Wesley_Smith:</cite> I just took a peek at uh your internationalization questionnaire and it looked great. Thank you very much for getting that kick started. Uh I know that I I know firsthand that that process is involved and um quite a lot more difficult than you would think uh kind of going into it. Um so yeah, thank you for working on that.</p>
+<p id=c17f class="phone s01"><cite>Wesley_Smith:</cite> Thanks to other folks who are doing similar tasks uh across the other specifications. Um, Greg Bernstein, uh, how much do you have to discuss for data integrity today? How much call time would you like?</p>
+</section>
+
+<section>
+<h3 id=2117>Data Integrity Process Questions</h3>
+<p id=dab7 class="phone s02"><cite>Greg_Bernstein:</cite> Um, I had more some process questions about closing issues and…</p>
+<p id=b403 class="phone s02"><cite>Greg_Bernstein:</cite> then I think Anthony has some PRs that he might want to bring up because There is a question about adding test vectors. I don't know if I'm the best person to gate that or…</p>
+<p id=57b5 class="phone s02"><cite>Greg_Bernstein:</cite> not versus getting more uh uh review. So maybe we can hit uh some of the test vector issues and um data integrity first.</p>
+<p id=7eb0 class="phone s01"><cite>Wesley_Smith:</cite> Yeah, let's start with the issues and…</p>
+<p id=84ea class="phone s01"><cite>Wesley_Smith:</cite> then go to the PRs. Data integrity first.</p>
+<p id=ffff class="phone s02"><cite>Greg_Bernstein:</cite> Okay. Ah good. Mono is on the call. So for closing out issues um what's the proper process we've so if if we go to data integrity um Anthony has marked some of them pending closed and I think it's been a while um some of these I opened myself a long while back like add highle level definition of selective disclosure. We've got that add definition of unlinkable disclosure.</p>
+<p id=ce9f class="phone s02"><cite>Greg_Bernstein:</cite> I just look, we have a whole section on on linkability and the data integrity. What do we need to do to formally close these? And if I opened an issue way back when, am I allowed to close it if nobody's talked about it? Mono. Okay. Just</p>
+<p id=7771 class="phone s03"><cite>Manu_Sporny:</cite> Yeah, I guess last question first. Yes. Uh if you're the person that opened the issue, it's always up to you to close it, especially if there hasn't been any discussion on it. Um so that's item one. You know, as an editor, you just have the, you know, the ability to close those. um uh other things that have gotten PRs and like other issues that have gotten PRs uh that have made their way into the specification where you can site where you responded to an issue. You can mark those as PR exists and then you know closed via and…</p>
+<p id=3918 class="phone s02"><cite>Greg_Bernstein:</cite> Okay.</p>
+<p id=10000 class="phone s03"><cite>Manu_Sporny:</cite> then give a commit hash or pull request. So you can close those issues uh that way. Um and then anything else uh is um you know for discussion. But basically what we're trying to do is get to feature complete um uh meaning like if if if the remaining issues are like just editorial things like there's this ad definition of unlinkable disclosure issue we can do that in CR. We don't have to wait uh to go into CR for that issue. um copyright notices, high level, you know, definition like and we're with data integrity in most of the existing crypto suites, the point releases, we're probably in that position where we could pretty much enter CR at any point um because we really haven't changed anything from a functionality perspective.</p>
+<p id=eaf3 class="phone s03"><cite>Manu_Sporny:</cite> Um so basically the easiest path uh Greg is uh PR was raised for a particular issue.</p>
+<p id=e54d class="phone s03"><cite>Manu_Sporny:</cite> You got feedback on it. We merged it. At that point you can uh the second you merge you can close the issue saying the PR to address the issue is merged. Um yeah.</p>
+<p id=54c8 class="phone s02"><cite>Greg_Bernstein:</cite> Yeah, some of those we just forgot to close the issue.</p>
+<p id=99d6 class="phone s02"><cite>Greg_Bernstein:</cite> Yeah, I can go scrub those easily quickly.</p>
+<p id=eed7 class="phone s03"><cite>Manu_Sporny:</cite> So just go back. Yeah. That's right.</p>
+<p id=585a class="phone s02"><cite>Greg_Bernstein:</cite> Aren't there…</p>
+<p id=6b47 class="phone s03"><cite>Manu_Sporny:</cite> And just go back and just refer to the PR that addressed the issue and close it. You don't need a 7-day waiting period or anything for that.</p>
+<p id=a6bb class="phone s02"><cite>Greg_Bernstein:</cite> if it's something really old like July and nobody's talked about it that we can mark pending close and wait seven days and then close it or…</p>
+<p id=9c28 class="phone s03"><cite>Manu_Sporny:</cite> Yeah. Or you can just I mean uh let's see like let's see this is the additional Well,…</p>
+<p id=632e class="phone s02"><cite>Greg_Bernstein:</cite> that compound document thing. I see additional cons considerations for compound documents.</p>
+<p id=49ff class="phone s02"><cite>Greg_Bernstein:</cite> That wasn't something I had anything to do with, but it's been open and…</p>
+<p id=e6cb class="phone s03"><cite>Manu_Sporny:</cite> we need to res Well,…</p>
+<p id=0004 class="phone s02"><cite>Greg_Bernstein:</cite> nobody discussed it.</p>
+<p id=ec44 class="phone s03"><cite>Manu_Sporny:</cite> yeah, we need to respond. Somebody did respond.</p>
+<p id=160a class="phone s02"><cite>Greg_Bernstein:</cite> Oh, okay. Sorry, that's not a good example. Manu Sporny:</p>
+<p id=7911 class="phone s03"><cite>Manu_Sporny:</cite> Philip did. So there's that discussion there. We have to talk about this one. Like so anything like this that was raised,…</p>
+<p id=fc46 class="phone s02"><cite>Greg_Bernstein:</cite> Okay. Okay.</p>
+<p id=27a0 class="phone s03"><cite>Manu_Sporny:</cite> we can't just close it. Um unless it's very clear um that we should close it. But no, this one we should probably label discuss and discuss it, decide what to do with it.</p>
+<p id=0ce9 class="phone s02"><cite>Greg_Bernstein:</cite> Okay. I see some other security tracker things. I don't know why I didn't mark those.</p>
+<p id=b2e6 class="phone s02"><cite>Greg_Bernstein:</cite> Those are older cryptographic primitives supported by current smartphones. I'm better go I'll review all of these, but I'll first start with ones that are as I go through them. I'll mark ones that I think we can uh</p>
+<p id=8c4d class="phone s02"><cite>Greg_Bernstein:</cite> the ones that I know. Discussion of selective disclosure needs updating that was new from Elaine October 26. Okay, let me go through the details of these. Um, we have two poll requests. One from Avon about vocabularies. I was just about to go through and approve it. There was also one about the threat model. I approved it, but I think somebody else that actually worked on the threat model should. And is that Ivon? Ivon.</p>
+<p id=a458 class="phone s04"><cite>Ivan_Herman:</cite> The one I raise is really minor to avoid any kind of misunderstandings. There is no change on the vocabulary. There is no change on the context fine which are the two things which are important. It's just that the tool I use by these days can generate mermaid diagrams. So we remove a dependency on an external tool to make complicated diagrams uh in the HTML 5. But that's only informationational anyway. So it's nothing nothing deep just convenience. Ivan Herman:</p>
+<p id=0b58 class="phone s02"><cite>Greg_Bernstein:</cite> Okay. So,…</p>
+<p id=e528 class="phone s02"><cite>Greg_Bernstein:</cite> I can review it, approve it, and merge it.</p>
+<p id=f6d5 class="phone s04"><cite>Ivan_Herman:</cite> If someone if someone wants to look at the mermaid fire then that's good but it's not of a primary importance. Yeah.</p>
+</section>
+
+<section>
+<h3 id=ffe0>Antony Mott's Pull Requests</h3>
+<p id=5f73 class="phone s02"><cite>Greg_Bernstein:</cite> Okay. So, that's data integrity. And Anthony, you had some stuff about uh quantum resistant. Excellent.</p>
+<p id=3c94 class="phone s01"><cite>Wesley_Smith:</cite> Okay.</p>
+<p id=e203 class="phone s05"><cite>Antony_Mott:</cite> Um yeah, sure. How's my mic working? Can people hear me? Great. Um yeah, perhaps I'll start with a summary is I I have to say going through the horizontal review process was very educational. Um and uh what I found also, thank you, Greg. Greg and I have been chatting to try and get the to get the PRs and issues closed. And as Manu said to a feature frozen position for one of a better word. But uh I guess the thing for the group hopefully to decide today is the nuance of the last um example which is the employment or done as SIC. U but to deal with things that could be quicker decided by the group.</p>
+<p id=5911 class="phone s05"><cite>Antony_Mott:</cite> Greg went through my PR41 and very helpfully suggested that we break it into I break it into several PRs which I started to do. Uh some are easier than others and that is like discussion two in just a few minutes you could group can advise but I'm I'm going to suggest that Greg's suggestion to break it into pieces is really helpful. In other words, perhaps the digital product passports example which is quite lengthy but interesting. I could maybe take that out, put it as an issue rather than a PR. I'm very much open to the working group's position on that. But the smaller, easier parts we could resolve today, I think, right, Greg would be there's two smaller PRs that I opened. One I think already and Greg have looked at it. It's the table updates kind of essential that could be merged I think again with someone else deciding that.</p>
+<p id=7fa9 class="phone s05"><cite>Antony_Mott:</cite> But the one about the batched SIC, if we could spend a couple of minutes, it's come up in three or four working group discussions and we I think it's meritw worthy in that it deals with the fact that BBS is not available at all on postquantum. But I'm also guided by the working group. If people want it to be even simpler and not have batched sick issuance, no problem. I can quickly regenerate the vectors. However, I would suggest that we all just have a quick look and realize how valuable it is as a non-perfect but great improvement for unlinkability between verifiers, which is kind of what we discussed two months ago. Hopefully, it wasn't too much dense information, but it's really two decisions whether you want to merge those two simpler PRs or adjust one of them.</p>
+<p id=f378 class="phone s05"><cite>Antony_Mott:</cite> And then maybe a broader thing of directing me to take the PR41 digital products passport example and…</p>
+<p id=3435 class="phone s05"><cite>Antony_Mott:</cite> stick it in an issue. Over to the group.</p>
+<p id=0624 class="phone s01"><cite>Wesley_Smith:</cite> Yeah. So,…</p>
+<p id=10001 class="phone s01"><cite>Wesley_Smith:</cite> item by item as best as I could track. So, the and to make things simpler, uh it's often useful to just drop links to things in the chat. So my understanding of the small PR that has the approvals needed to merge is this 1246.</p>
+<p id=7d36 class="phone s02"><cite>Greg_Bernstein:</cite> Yes.</p>
+<p id=8045 class="phone s05"><cite>Antony_Mott:</cite> Yes, that's correct.</p>
+</section>
+
+<section>
+<h3 id=92c9>Batched Issuance Discussion</h3>
+<p id=10002 class="phone s01"><cite>Wesley_Smith:</cite> Um is that correct? Yeah. So what you know what I see there is is multiple approvals and the PR has been out for a little while. Um so unless anybody in the group objects I think we can merge that on the call today. Um the other question I think needs group discussion as you noted and I think that is this PR um specifically related to uh batch batch issuance in the test vectors. So I haven't read this PR.</p>
+<p id=9536 class="phone s01"><cite>Wesley_Smith:</cite> Um I think as we discussed on the group uh last week or perhaps it was the week before the biggest thing regarding uh batched issuance essentially is messaging because there are risks and there are dangers in doing this and of course it provides value to use cases where well it's where it's useful. Uh but we also don't want to present it as a complete solution because that that's a messaging problem. uh it if if somebody reading this document uh doesn't understand why BBS would be valuable uh because this exists then that's a failure of the way that we express it.</p>
+<p id=2323 class="phone s01"><cite>Wesley_Smith:</cite> So I guess my question to you since I haven't reviewed this PR is um whether the whether these are presented in such a way where it seems like it is a core one of the core use cases of the technology uh which you know exists without risk or trade-off or caveat or if it is presented as like here is a way you can use the technology if you are willing to accept the the trade-offs and…</p>
+<p id=ecf6 class="phone s01"><cite>Wesley_Smith:</cite> the risks that come with it which I think is kind of where the group landed when we discussed it last. So that's my question Nity is how how it sort of is presented please. Yeah.</p>
+<p id=83b5 class="phone s05"><cite>Antony_Mott:</cite> Yeah, I didn't want to push it.</p>
+<p id=35f0 class="phone s05"><cite>Antony_Mott:</cite> Is that Do you want me to try and give a succinct ang sort of opinion on that one? Um, yeah, I think it's I'm trying actually to be talking with Greg and and you lot. I actually really it's very close to the middle. I would say that um because I'm in the postquantum world more than the BBS world, I see the danger of not having it and the solution as so useful, but I'm also swayed by as what you just said now, which is if people quickly think it's a solution, they would be sorely misled, which is your point, right? It's not a perfect solution at all. It has risks and it's not complete.</p>
+<p id=10003 class="phone s05"><cite>Antony_Mott:</cite> um if it was up to me and the group wanted just sort of where I've landed after thinking for about a week and why I went to the effort to put the two member example in not that I mind redoing it by the way um is that when I even entered that into AI both ways for example objectively uh it it seems to me to be useful but maybe it needs more than the asterisk and the tiny sentence I put under the table if that makes sense. So I kind of tried to straddle both ways a week ago. Tried to make not much changing in index html to be specific so that it wouldn't um sort of follow Mano's direction of don't you know try and make things confined clear and not too much changes. But I realize now I probably end up suggesting as you've suggested that we put in a cautionary statement to say it's like it's already an asterisk. It will help massively, but it is not a perfect solution.</p>
+<p id=e731 class="phone s05"><cite>Antony_Mott:</cite> And we can point to either the other spec where it's written really well or we can just put a sentence in to say it definitely does not stop issuer collusion and…</p>
+<p id=304c class="phone s05"><cite>Antony_Mott:</cite> it sort of stops verifier collusion. Uh if you accept these risks it's a very very useful uh addition. Does that help anyone?</p>
+<p id=f1fc class="phone s01"><cite>Wesley_Smith:</cite> Yeah, I think…</p>
+<p id=10004 class="phone s01"><cite>Wesley_Smith:</cite> what you're saying makes sense. Uh, and and I think that again, it's just about getting the messaging right. Um, I think that, um, you noted some of the some of the risks. I think at a high level uh one of the main concerns regarding batched issuance is that it takes it takes a responsibility that is normally a responsibility of the issuer and it pushes it to the holder or at least the piece of software that's representing the holder because now uh wallets for example have to do uh stateful tracking and additional overhead uh to make sure that they are correctly using the the um unlinkable mechanism that has been made more complicated.</p>
+<p id=6cea class="phone s01"><cite>Wesley_Smith:</cite> did in because there is not a VBS style cryptographic solution for um so I think that's something that you didn't mention that's important to note um but yeah I think in general the structure of include in some form but with very explicit note that this is not a replacement for BBS style unlinkable cryptography uh and that it should only be used in cases where X Y and Z you need these uh you need these approximations of the unlinkability features But you are aware of and consent to the risks and blah blah blah. Dave Longley, go ahead.</p>
+<p id=5852 class="phone s06"><cite>Dave_Longley:</cite> Yeah, I think we should also highlight that um the credentials become less portable than other credentials might be. So a holder who is legitimately moving their own credentials from one wallet to another um there would have to be metadata that would travel with that credential to indicate that these other you know some subset of the batch has already been used.</p>
+<p id=7839 class="phone s06"><cite>Dave_Longley:</cite> And so that's an important consideration as well.</p>
+<p id=315d class="phone s01"><cite>Wesley_Smith:</cite> Right. Right.</p>
+<p id=8ee2 class="phone s01"><cite>Wesley_Smith:</cite> And that's an example of the responsibility shifting to the holder or the the software acting on behalf of the holder. That normally that should not be something that the holder would have to track. Manu, go ahead.</p>
+<p id=9450 class="phone s03"><cite>Manu_Sporny:</cite> Yeah, this feature continues to make me feel very uneasy about what exactly it it the misimplementations of it is I'm concerned on various various axes. So I think making this point in a pull request that's about test vectors is the wrong place to make it. Like we should we should not you know this this pull request should be about sick uh test vectors. I don't think we should do batch issuance in it uh at all. Maybe I'm misunderstanding this, Anthony, but it feels like we're trying to do two totally different things in a PR or we're trying to add a PR uh to show people how to do batch issuance and we're not covering any of the other things that need to be covered. So for example, all of the</p>
+<p id=515f class="phone s03"><cite>Manu_Sporny:</cite> requirements that now come with a wallet to use this thing safely. Um all the tracking uh you know the wallet tracking of which signatures have you used uh with which parties. Um, this just really feels like it should be a threat model thing and we should talk about it in the threat model because um, you know, it it applies to any uh uh signature mechanism that's not BBS basically, right? That that that we've standardized. So, um, it it it really feels like mixed messaging and it feels like people are going to walk away with the wrong example.</p>
+<p id=a941 class="phone s03"><cite>Manu_Sporny:</cite> So, so to give give an example like how many people actually implement this in production today? Zero, right? Uh European wallets have batch issuing issuing. I don't know of anyone that actually issues it. I have not seen any code that actually does proper tracking of which signatures were used with which issuers and when. Uh we already know that um there are uh verifiers that are setting themselves up as middle parties for um uh relying parties,…</p>
+<p id=ed39 class="phone s02"><cite>Greg_Bernstein:</cite> Yes.</p>
+<p id=491a class="phone s03"><cite>Manu_Sporny:</cite> which means that it doesn't matter uh that you're rotating these um that you're rotating these signatures based on the domain you're interacting with because behind the scenes you are reusing signatures like the verifier has broader visibility because of the way the European ecosystem has been deployed. Like there's just so many footguns in this approach. Um rather than providing examples, I think we should just write this up in the uh in the threat model and literally list out all of the things that have to go right for you to actually use this thing uh in a way that protects the individual.</p>
+<p id=27d1 class="phone s03"><cite>Manu_Sporny:</cite> Um I'm just highly skeptical that this batch issuance thing is actually going to play out uh in the way that uh people have said it's going to play out in the in the market. We're seeing signals that it's not actually playing out even in the very early days of of um deployment. I I get it like in theory it should work if you execute perfectly but we just these these ecosystems don't execute perfectly. They they they mess things up on a regular basis. Um and that's the thing I'm I'm concerned about. So plus one to talk about bash issuance as you know a mechanism that can be used uh for digital signature suites that do not provide unlinkability. Uh we should list list out all of the risks and attacks associated with it and what someone needs to do to counter those things.</p>
+<p id=9733 class="phone s03"><cite>Manu_Sporny:</cite> But when it gets down into like uh test vectors, I don't know. Uh right. Um I it doesn't feel like uh I don't know…</p>
+<p id=3a80 class="phone s01"><cite>Wesley_Smith:</cite> Thank you. Manu Sporny:</p>
+<p id=3e51 class="phone s03"><cite>Manu_Sporny:</cite> what value the test vectors are adding. Um, that's it.</p>
+<p id=40c1 class="phone s02"><cite>Greg_Bernstein:</cite> Um this brings up an important point. You just said yeah we don't have a sick test fester. I wouldn't conf there's nothing about batch issuance that we have to link with selective disclosure. Selective disclosure is if you're trying to do batch is more complicated. But we don't have a sick postquantum example right now, right? All our sick stuff is with ECDSA. So that's an important item. There is nothing written right now in any of the specs that prevents doing batch issuance.</p>
+<p id=37dc class="phone s02"><cite>Greg_Bernstein:</cite> However, for those that have this whole issue came up for us in BBS land with everlasting pseudonyms and I right now I've been in conversation with cryptographers in Europe because we're thinking about using the committed disclosure and a postquantum type of pseudonym, a simple one with hashes and a ZKP to get around that counting for my pseudonym everlasting problem too because that stalled out pseudonyms a bit uh with BBS.</p>
+<p id=2e63 class="phone s02"><cite>Greg_Bernstein:</cite> So um I really would like the sake example test vector uh if we can push off on batch issuance and do the um discussion under the privacy there's a area where I think Manu had some previous text in data integrity uh if we want to do it under there under that or in the threat model. Maybe that would be a good place. Um because this keeps coming and…</p>
+<p id=1baf class="phone s02"><cite>Greg_Bernstein:</cite> we've got a some good test vectors there. Okay. Next.</p>
+<p id=dc9a class="phone s01"><cite>Wesley_Smith:</cite> All right.</p>
+<p id=10005 class="phone s01"><cite>Wesley_Smith:</cite> Thank you, Greg. Uh, asking myself a few things. So one uh Manu when when you spoke the concept that it seemed like you were kind of getting at but didn't say explicitly is uh it seems that a concern with the test ve or with uh adding a batched issue test vector is that that test vector does not actually test the things that we need that we know an implementation needs to do right because so much of the threat not threat but so much of the risk and so much of the complexity is pushed off into another piece of software um an implementer might say, &quot;Oh, well, my test vector is compliant with the test vector and the spec, so I'm good.&quot; But in reality, that's not that's not true. Uh, and that that very much resonates with me.</p>
+<p id=83ec class="phone s01"><cite>Wesley_Smith:</cite> Um, that's not to say I don't think that we should support uh batched issuance as a concept, but I think the sequencing here needs to be uh uh add a sick quantum resistant test vector without batched issuance. Uh as a group formalize and add to the various documents uh our our write up around batched issuance, how it can be used, what the threats are, how to mitigate them, all that sort of thing. Uh and then once that's in, we can decide whether or not it's appropriate to include test vectors or the like. Um, I don't think any of what I just said changes uh changes any of the things that our specifications do or do not support from a technical perspective. Um, which I think is fine. Uh, but I think it's important to get the messaging right as I said before and do things in the right order.</p>
+<p id=35af class="phone s01"><cite>Wesley_Smith:</cite> So I would definitely be plus one to reworking the PR to not include the batch issuance test vector updating the appropriate documents whether that's the I I I would expect that as both the threat model the course and the core specification to have some mention of batch issuance uh and then go from there to see if it's appropriate uh to include test factors. Anthony, go ahead.</p>
+<p id=cb50 class="phone s05"><cite>Antony_Mott:</cite> Uh great that's very um helpful. Uh just quickly addressing Greg, we do have yes I will reissue them as without the batch issuance but perhaps also to focus the group's um attention which takes a while to get your head around but the actual member of two is an array of two for example the one that I put up there. Each member is actually just an example of SIC. So we're we're going to be good to go. But in essentially when uh I update it, it'll just turn into one of those two members. Does everyone follow that? Which is rather refreshing meaning that I had thought and I totally understand it might not suit but that if I was a user an implementer of the spec I would note that it could be an array of one. I'm not by the way trying to push the batched issuance but one one limits the array length to one member. One has batched issuance but just as one credential.</p>
+<p id=5ec5 class="phone s05"><cite>Antony_Mott:</cite> Um I I wasn't trying to argue that we put it in. I just pointed out that um it that then leaves scope for a person to intelligently use it and think oh yeah I have all these dangers and things. On the other hand I'm totally happy just to take away the array brackets really the square brackets and it's just one sic example. It sounds like that is the direction we're moving and…</p>
+<p id=d1b0 class="phone s01"><cite>Wesley_Smith:</cite> want to go ahead.</p>
+<p id=1344 class="phone s05"><cite>Antony_Mott:</cite> if it is that's completely I kind of am ready to go with that anyway. Is that sort of the conclusion?</p>
+<p id=5f10 class="phone s03"><cite>Manu_Sporny:</cite> Yeah, I think that tracks with what I'm understanding uh where we where the discussion landed. Uh Anthony, um I the other the the you know the array or not array thing I think I mean at least most of the implementations that pass data integrity 10 I believe uh passed that test meaning like it's just a general data integrity thing. You can have an array of signatures on uh on an object. Uh that I think</p>
+<p id=da24 class="phone s03"><cite>Manu_Sporny:</cite> is explicitly stated in the specification. Uh we test that by issuing the different crypto suites like having a dual ECDSA uh plus EDDDSA plus BBS signature. So like that we don't need to test that. Uh Anthony, I think that's that's already covered. And and all batch issuance is is like uh the same signature uh the same crypto suite times N, right? Um, and so I don't think batch issuance would really shouldn't really modify the way people think about this stuff because they should already support uh proof sets in chains which we talk about you know pretty pretty you know pretty detailed fashion in the base data integrity spec.</p>
+<p id=10006 class="phone s03"><cite>Manu_Sporny:</cite> Um yeah so I I don't I I think again you know we are we do very clearly talk about proof sets and proof chains um in the data integrity spec it should be very evident to people that you know uh that means you know batch issuance is supported and if it's not then we should talk about it in the threat model and we should talk about what the responses are uh which include you know multiple um signatures from the crypto suite. Um, I am like, you know, other things are coming up in my head now where I'm like thinking about the threat model. I'm like, okay, well, what happens if you have two postquantum signatures and eight pre-quantum ECDSA signatures and six EDDDSA signatures, you know, it's like tracking usage of that in the in the wallet is even a more complicated, you know, potentially uh thing.</p>
+<p id=00ab class="phone s03"><cite>Manu_Sporny:</cite> Um I I don't know how much we can actually legitimately write in threat model like I don't know what guidance we can give other than execute perfectly across all these axes and then you might have something that's unlinkable. Uh but still you're but but you're still susceptible to verified collusion on the back end. Um if against a against an adversary that you know uh against an adversary that really wants to to link you right um meaning that I don't know…</p>
+<p id=10007 class="phone s03"><cite>Manu_Sporny:</cite> if it actually really works in practice. I don't know if it's an actual if if the adversary wants really wants to track you they can break through it without much effort. I don't think um that's it.</p>
+<p id=6940 class="phone s01"><cite>Wesley_Smith:</cite> heard what you said.</p>
+<p id=bee8 class="phone s01"><cite>Wesley_Smith:</cite> I will note that you said, &quot;I don't know what we would put in the threat model.&quot; And then gave an overview of what seemed like a very legitimate section of a threat model.</p>
+<p id=e0ed class="phone s03"><cite>Manu_Sporny:</cite> I'm Yeah, I'm sorry. I meant for the responses.</p>
+<p id=bdae class="phone s03"><cite>Manu_Sporny:</cite> I I get it. Like I we can we can we can explain all these threats. I don't think we know what legitimate responses that actually lead to real protections are versus what BBS provides, right? Like I I Mhm.</p>
+<p id=b588 class="phone s01"><cite>Wesley_Smith:</cite> I would assert that we don't That</p>
+<p id=abb3 class="phone s01"><cite>Wesley_Smith:</cite> that there's no question there. There's no ambiguity there. We know that batch issuance does not provide the features that BBS does and it's our job to make that as explicit as possible. Uh that this is you can do batch issuance and it comes with these problems and even if you execute uh all of the implementation complexity perfectly, it still has problems and if that's not good enough, use BBS and you should use BBS anyway. I think these are valid things for us to say um and still have have support for batched issuance. I don't see that as a as presenting a problem. Uh Anthony, go ahead.</p>
+<p id=fca6 class="phone s05"><cite>Antony_Mott:</cite> Uh, great. It's very useful discussion. Don't want to also take up more of the of the um,…</p>
+<p id=acd8 class="phone s05"><cite>Antony_Mott:</cite> By the way, are you hearing me? Because my computer is saying,…</p>
+<p id=0a5e class="phone s02"><cite>Greg_Bernstein:</cite> Yeah. Heat.</p>
+<p id=442e class="phone s01"><cite>Wesley_Smith:</cite> Yes, we're hearing you.</p>
+<p id=172c class="phone s05"><cite>Antony_Mott:</cite> &quot;Yeah, great. Conscious of the time. I just want to uh move ahead. Sounds like with 47 then it's going to be simpler. I'll remove the asterisk. Uh, put it put it up. So, modify it so that the group can look at it. I'll take out the array. As you said, I didn't know that, but that's really good to know. Being new, I'm learning some of this as I go.&quot; But of course it makes sense that people would have thought of batch signatures before. So great. Um and then I'll just take away the ray brack the array brackets and I think that'll then satisfy everyone if this is the direction we've moved to also be able to merge 47 and also to save the group's time. PR41 then is left then with this digital products passport which is a really big thing. I how about I just move that to an issue. I mean ra rather than waste time really that's probably what everyone would conclude than having it as a PR.</p>
+<p id=4333 class="phone s05"><cite>Antony_Mott:</cite> it's even more hairy than the batch issuance. Uh, and if and I'm very very open-minded and quick to change with the group's advice and direction and experience. If that's the way, I I can just resolve that that way too. I will put something useful as an issue and…</p>
+<p id=c6c2 class="phone s05"><cite>Antony_Mott:</cite> then people can find that useful or not and it won't be part of the spec. Does that sound like a good idea? Um just to help move things along.</p>
+<p id=ef44 class="phone s01"><cite>Wesley_Smith:</cite> Uh, Greg Bernson,…</p>
+<p id=94e6 class="phone s01"><cite>Wesley_Smith:</cite> go ahead.</p>
+<p id=33ab class="phone s02"><cite>Greg_Bernstein:</cite> So on the digital product passport that was a more elaborate example.</p>
+<p id=1068 class="phone s02"><cite>Greg_Bernstein:</cite> Correct. So what we're we're at we're as an issue we'd be talking about we'd frame it as how would we want to frame it as an issue? We were saying that here is a more elaborate example that we might want to incorporate in the document in the future.</p>
+<p id=9254 class="phone s02"><cite>Greg_Bernstein:</cite> Let's discuss it. Is that what you're thinking, Anthony?</p>
+<p id=1963 class="phone s05"><cite>Antony_Mott:</cite> Uh yeah,…</p>
+<p id=10008 class="phone s05"><cite>Antony_Mott:</cite> I'm open-minded. What happened was there was a at even at TPAC Dublin there was great interest in it being a real example and um that was very topical because coming up in February it seemed to solve a use case. Also, quite a few people didn't realize that you could squish some of this into a QR code, which was also relevant to the digital product passport rather than being a URL. So, it did cover a bunch of issu I wouldn't say issues, but rather attractive and interesting commercially useful things. But, I'm happy if there's a better place for it. I'm totally at the working group's um advice, you know, if it because it's not really an issue, Greg. Right.</p>
+<p id=a5b5 class="phone s05"><cite>Antony_Mott:</cite> It's something that's very maybe interesting that people would like to see, but we're not.</p>
+<p id=0ee8 class="phone s02"><cite>Greg_Bernstein:</cite> Yeah, I've thrown ideas into issues and… they become things, right? So, I mean, it's I I think that's a legit use of the issue mechanism because we don't want to lose some ideas. I don't know. That's what I've done. Greg Bernstein:</p>
+<p id=cc90 class="phone s05"><cite>Antony_Mott:</cite> Yeah, sure. And if um even then, as you can see with the PR41, sounds like I'm going to close that out now, which will help everyone. Uh, same way with the issues. I put examples out there and if people find them useful, great. And if some of them are just not that useful, we can just close them. I'm pretty open to that stuff. Just trying to be helpful.</p>
+<p id=10009 class="phone s01"><cite>Wesley_Smith:</cite> Yeah. So, I think moving the content of that PR into issues for now is fine. I also personally don't have a problem with leaving it open for folks to look at. Uh, but again, I don't think that decision hugely matters. Anthony, I also want to go back to your point. I appreciate you being conscientious about the group's time, but please do not feel like you need to be worried about that. The discussions that we've been having are exactly what this group is intended to do. uh they're valuable for everybody involved and talking through issues like we've been talking about is is an excellent use of everybody's time. So please don't feel like you are taking up too much call time or…</p>
+<p id=e05f class="phone s02"><cite>Greg_Bernstein:</cite> What</p>
+<p id=9c2e class="phone s01"><cite>Wesley_Smith:</cite> anything to that effect. Um I'd also like to note that what I'd like to do after we're done discussing the existing uh PRs on the ones that we're talking about is I would like to use some more of this call time today to workshop exactly what we want the text to be uh surrounding batched issuance.</p>
+<p id=2251 class="phone s01"><cite>Wesley_Smith:</cite> Um I think that is will continue to be a good use of everybody's time. Uh people have been chatting about it in chat and the like. But um you know clearly this is a a topic where a lot of people see a lot of different concerns and it's important that we come to the same kind of conclusions and give you something that you can use to move forward because you know having you come to the group with with some content and then everyone's like is not super useful, right? So uh we'll take some of the group's time there. Um, so 41 can go to issues or stay open as PR. I think that's really up to the the editors to decide. Um, and 47, uh, we have a path forward and you're going to rework the third one. I don't remember the number. Uh, oh, sorry. 46 we have a path forward and 47 you're going to rework to remove the, uh, batched issuance pending our more formal treatment of uh, batched issuance. Anything else for uh, data integrity, quantum resistant?</p>
+<p id=3fbb class="phone s01"><cite>Wesley_Smith:</cite> uh Anthony and Greg before we do some brainstorming. Manus</p>
+<p id=39b5 class="phone s03"><cite>Manu_Sporny:</cite> Uh I was looking at the threat model uh to see where we'd add this thing and…</p>
+<p id=53df class="phone s02"><cite>Greg_Bernstein:</cite> Okay.</p>
+</section>
+
+<section>
+<h3 id=9368>Threat Model For CR</h3>
+<p id=9e31 class="phone s03"><cite>Manu_Sporny:</cite> uh was reminded that the threat model is incomplete. So we can't go to CR without that being done. Um, I think what would need to happen is the current threat model in data integrity, oh man. Uh would have to be moved over to the new threat model format. Um, uh, and it looks like we haven't even published the VC data integrity threat model. It seems like it was an oversight.</p>
+<p id=3071 class="phone s03"><cite>Manu_Sporny:</cite> Um uh…</p>
+<p id=8e27 class="phone s01"><cite>Wesley_Smith:</cite> Uh, remind me why that's a CR blocker. Is that just No.</p>
+<p id=2938 class="phone s03"><cite>Manu_Sporny:</cite> because the Singh said that in order to enter CR uh this go around we needed to have uh everything in the threat model uh and kind of aligned um was my understanding like what we have right now it does not align with the agreement that we had with Singh as far as I can Hey. Manu Sporny:</p>
+<p id=afe4 class="phone s01"><cite>Wesley_Smith:</cite> Avon, go ahead.</p>
+<p id=a6a2 class="phone s04"><cite>Ivan_Herman:</cite> Yes, but…</p>
+<p id=5f8f class="phone s04"><cite>Ivan_Herman:</cite> if my understanding is correct, technically speaking, the the DIP spec did not change. It's it was editorial changes, but we didn't do any change. So technically uh so it would be perfectly fine to argue that you know we don't even need some elaborate review for this…</p>
+<p id=f134 class="phone s04"><cite>Ivan_Herman:</cite> because we had that few years ago.</p>
+<p id=6d22 class="phone s03"><cite>Manu_Sporny:</cite> Yeah, agreed.</p>
+<p id=3164 class="phone s03"><cite>Manu_Sporny:</cite> I'm checking again. I think I mistyped the URL. So, we do have a data integrity threat model published. uh about me.</p>
+<p id=8a66 class="phone s02"><cite>Greg_Bernstein:</cite> Yes, we do…</p>
+<p id=5f62 class="phone s02"><cite>Greg_Bernstein:</cite> because somebody just put in um a PR that I approved about classical key scores and…</p>
+<p id=0cd7 class="phone s02"><cite>Greg_Bernstein:</cite> things like that, but</p>
+<p id=e9b9 class="phone s03"><cite>Manu_Sporny:</cite> Yeah, that's right. So, so that's good. Uh the only thing we need to do is move the the threat and all stuff over. I agree with you, Ivonne. I'm just trying to, you know, ensure maintain consistency between all of the specifications.</p>
+<p id=5526 class="phone s04"><cite>Ivan_Herman:</cite> Yeah, I understand that.</p>
+<p id=5e98 class="phone s04"><cite>Ivan_Herman:</cite> But if we have a time problem or time pressure, then we can argue with that.</p>
+<p id=8d4b class="phone s03"><cite>Manu_Sporny:</cite> Um yeah,…</p>
+<p id=bf34 class="phone s03"><cite>Manu_Sporny:</cite> I I think all we need to do is we internally need to do the translation from the old privacy security considerations to the new form. That's all editorial and internal. And as long as we do that, then I think we're fine to NRC. Um and…</p>
+<p id=db0f class="phone s04"><cite>Ivan_Herman:</cite> Yeah. Okay.</p>
+<p id=2727 class="phone s02"><cite>Greg_Bernstein:</cite> Oh okay.</p>
+<p id=3980 class="phone s02"><cite>Greg_Bernstein:</cite> So what we would take so instead of Oops.</p>
+<p id=db2c class="phone s03"><cite>Manu_Sporny:</cite> I can take an action. I can take an action to do that because you know it's going to be involved. Uh but I know what to do. We would translate each one of those into the new format,…</p>
+<p id=a671 class="phone s04"><cite>Ivan_Herman:</cite> Does it involve Sorry. Go on, Greg.</p>
+<p id=b736 class="phone s02"><cite>Greg_Bernstein:</cite> I I was just asking so that we would take the existing privacy and security considerations and move them Okay.</p>
+<p id=ac38 class="phone s03"><cite>Manu_Sporny:</cite> which is, you know,…</p>
+<p id=6cbe class="phone s02"><cite>Greg_Bernstein:</cite> Okay. Okay.</p>
+<p id=98b8 class="phone s03"><cite>Manu_Sporny:</cite> it would every single one of those needs to be translated into the new format and then put into the threat model and then linked to from the old specification to the new threat model. And it's fairly mechanical. I've done that on two specs so far, so I can I can take an action and do it on this one, too.</p>
+<p id=2e2a class="phone s04"><cite>Ivan_Herman:</cite> I just hear the enthusiasm in Greg's voice.</p>
+<p id=90e5 class="phone s02"><cite>Greg_Bernstein:</cite> Okay. Good.</p>
+<p id=d982 class="phone s02"><cite>Greg_Bernstein:</cite> No, it's just also then I'm going to learn the new formalized threat model and…</p>
+<p id=8c31 class="phone s02"><cite>Greg_Bernstein:</cite> also um this also Yeah,…</p>
+<p id=8f45 class="phone s04"><cite>Ivan_Herman:</cite> You don't know what You missed.</p>
+<p id=169c class="phone s02"><cite>Greg_Bernstein:</cite> this also clears up about where we do if we want to enhance the discussion because one of the questions was you know the regardless of the um the viability of batch issuance. I always like having an examples that BBS has protections against verifier issuer verifier collusion and issuer collusion right batched only with verifier collusion.</p>
+<p id=a3dc class="phone s02"><cite>Greg_Bernstein:</cite> So, I always like to be able to illustrate the differences with these things and I wanted to put that down somewhere, but I didn't necessarily want to go and update the wrong text. So, we got to learn those of us working on these specs need to learn…</p>
+<p id=8563 class="phone s02"><cite>Greg_Bernstein:</cite> how to work with the new data integrity threat or the new threat modeling thing. So, let's learn Sorry, didn't mean to jump in.</p>
+<p id=c47a class="phone s04"><cite>Ivan_Herman:</cite> Yeah. U my question was a little bit more uh procedural.</p>
+<p id=70bf class="phone s04"><cite>Ivan_Herman:</cite> Are we talking about CR for the Dispec or…</p>
+<p id=1000a class="phone s04"><cite>Ivan_Herman:</cite> are we talking about the DispEc and all the crypto suites? formally the form.</p>
+<p id=2288 class="phone s03"><cite>Manu_Sporny:</cite> What was the first we talking about the DI spec?</p>
+<p id=4e2f class="phone s03"><cite>Manu_Sporny:</cite> Wait. Oh, sorry. Can you restate the question? Sorry. The crypto suites rely on the core DI threat model and…</p>
+<p id=b35a class="phone s04"><cite>Ivan_Herman:</cite> Yeah. I mean, what about the crypto suites going to CR?</p>
+<p id=6615 class="phone s03"><cite>Manu_Sporny:</cite> then they layer any cryptoe specific stuff on top for yes for DI ECDSA and…</p>
+<p id=a043 class="phone s04"><cite>Ivan_Herman:</cite> I understand that, man. My question was whether we plan to submit</p>
+<p id=c819 class="phone s04"><cite>Ivan_Herman:</cite> transition request for CR for the crypto suites as well. When we do that for DI and…</p>
+<p id=2d0a class="phone s03"><cite>Manu_Sporny:</cite> EDDDSA. Uh I believe the answer is yes. All those three those three go together. For the quantum resistant one that one might go separately. Um, correct.</p>
+</section>
+
+<section>
+<h3 id=eb97>Quantum Resistant Specs And CR</h3>
+<p id=9e18 class="phone s04"><cite>Ivan_Herman:</cite> we do not intend to resubmit a new format for BBS. It's in CR and it stays in CR, right? So the question is really about quantum</p>
+<p id=93aa class="phone s01"><cite>Wesley_Smith:</cite> Anthony, go ahead.</p>
+<p id=e8c4 class="phone s05"><cite>Antony_Mott:</cite> Right. I was thinking actually um while this discussion was going on and keep circling back to it when I close down the PR41, which is fine by the way, it's okay that I I'll put I'll also put up as an issue the batch sick uh to let people then have a playground. How's that sound? So, it'll it it seems to address some of the things you're bringing up. As Ivan says, it is particularly postquantum in a way uh because it's but on a scale. It's like a grade between black and white. It's not it's just more important with quantum resistant, but as Manu points out, it's actually applies to any crypto suite. And I think it might maybe help everybody if if you think, oh yeah, Antony's going to put it up as an issue batch sick.</p>
+<p id=7954 class="phone s05"><cite>Antony_Mott:</cite> I'll do the spec as single. So that I think that addresses mono directly. You asked in the messages are we going to do sic? Yes, we'll do that. No matched issuance version. So if that helps the discussion even now um there'll be a new issue in quantum Ivon quantum resistant in that spec. But just to as the example can then be used and people can comment and ask these really important questions which I think actually get helpfully addressed by the example I did. You might find issues and problems with it but a lot of it including padding is in there.</p>
+<p id=b185 class="phone s04"><cite>Ivan_Herman:</cite> Actually my question was a bit different.</p>
+<p id=b1ed class="phone s05"><cite>Antony_Mott:</cite> So you could actually make comments improve it just some of these answers are already I think think made in there. Does that help?</p>
+<p id=1000b class="phone s04"><cite>Ivan_Herman:</cite> The problem I see with quantum is that uh we explicitly say that the choice of the algorithm that which are in the document is not final and we cannot move to CR when stabilizing that and I don't know when that will happen and when we can hope it will happen…</p>
+<p id=ee41 class="phone s05"><cite>Antony_Mott:</cite> Okay, I understood.</p>
+<p id=ad64 class="phone s04"><cite>Ivan_Herman:</cite> but I think that's the main problem with the quantum to go to CR in my view.</p>
+<p id=fbff class="phone s02"><cite>Greg_Bernstein:</cite> I I just wanted to quickly point out that the existing crypto suites like EDDDSA and…</p>
+<p id=e7a5 class="phone s02"><cite>Greg_Bernstein:</cite> ECDSA, they got refactored along with the new data integrity. So that's why we're doing those together. Um that's all.</p>
+<p id=167a class="phone s04"><cite>Ivan_Herman:</cite> Yeah, that's that's absolutely clear,…</p>
+<p id=79ec class="phone s04"><cite>Ivan_Herman:</cite> Greg. And they should do that together.</p>
+<p id=a0c1 class="phone s02"><cite>Greg_Bernstein:</cite> Okay. Okay.</p>
+<p id=45b0 class="phone s04"><cite>Ivan_Herman:</cite> But my question my question on quantum still stands</p>
+<p id=0107 class="phone s02"><cite>Greg_Bernstein:</cite> Yes, it does. And when would we make that decision? Mono might have something to say because we can make the cut off at any point. I I we put things into tables.</p>
+<p id=eb09 class="phone s04"><cite>Ivan_Herman:</cite> So all all the all the current algorithms that we use will be that risk. Okay.</p>
+<p id=c3ee class="phone s03"><cite>Manu_Sporny:</cite> Yeah. So,…</p>
+<p id=0228 class="phone s03"><cite>Manu_Sporny:</cite> just a reminder to the group, we made this decision about six months ago. The decision at that point was we're going to mark things at risk and move everything into Canada direct, right? Well, the whole Yeah. whole Yeah. So, MLDDSA is not going to be at risk because it is a FIPS standard. NIST it's a it's an official NIST FIP standard. SLH is in the same category. Those are two are not at risk. So no matter what happens, we can go forward with a RECT track thing whenever we decide to remove the things that are at risk.</p>
+<p id=e4ef class="phone s03"><cite>Manu_Sporny:</cite> What is at risk is going to be Falcon because we don't know when NIST is going to approve it and ski sign which again we don't know when it's going to when it's going to happen…</p>
+<p id=815b class="phone s01"><cite>Wesley_Smith:</cite> We don't even know…</p>
+<p id=2c25 class="phone s03"><cite>Manu_Sporny:</cite> but basically sorry correct yes and…</p>
+<p id=4de7 class="phone s01"><cite>Wesley_Smith:</cite> if it's going to happen for Ski Sign. Sorry, just clarifying. We don't know if it's going to happen for Ski Stein and we don't know how we don't know when it's going to happen for Falcon.</p>
+<p id=b889 class="phone s03"><cite>Manu_Sporny:</cite> so and so there's a point here where we will make a decision that we have waited long enough we're going to cut you know either Falcon and ski sign or just ski sign and then we're going to publish a wreck and then we're going to say in our 111 spec. We're going to put ski sign back in and any other postquantum suite, you know, a quantum resistance suite and again hold it for as long as we can until we need to make the next wreck. So, so I don't think any of this is a blocker for us going into CR Avon.</p>
+<p id=0e71 class="phone s01"><cite>Wesley_Smith:</cite> They love</p>
+<p id=6d81 class="phone s03"><cite>Manu_Sporny:</cite> We just mark them at as at risk, which I I I'm pretty sure we was a decision we made months ago. That's it.</p>
+<p id=ad8b class="phone s06"><cite>Dave_Longley:</cite> I also wanted to mention on our uh last call or I don't remember when it was uh we talked about how we could as long as we have IETF specs that have uh sufficient review we can release on that basis without having to wait for NIST as well.</p>
+<p id=0220 class="phone s04"><cite>Ivan_Herman:</cite> Uh yeah so first of all yes IF can replace N list N from W3C's point of view it's it's both both are okay uh money I did not realize that the first three are on the status that that we can go there without risk so that changes</p>
+<p id=841e class="phone s06"><cite>Dave_Longley:</cite> Um and so that is also an option for these</p>
+<p id=1000c class="phone s04"><cite>Ivan_Herman:</cite> this a lot. What I was worried about is to go to CR by not having a single crypto suite which we can stand for as a the future standard but that's not the case. So that's fine. The other thing I was wondering about sorry first two I'm sorry. Um what I was wondering about is whether we can find a way with the management to put it to put it into the document at risk. But the at risk status requires that we completely remove the scriptto I mean the feature from the document when it goes to rack and instead of that to have some sort of a status which says uh we keep it into the spec but as an informal entry. So not standardized but as anformational thing.</p>
+<p id=dd9e class="phone s04"><cite>Ivan_Herman:</cite> I I would hate to to completely lose it from this from the standard. If there is any hope that in the future, not distant future after we publish the rack, this become uh really wreckable so to say. I would hate to just lose the documents. So I I wonder whether when we make the transition we ask the management for some sort of a dispensation or what not in this respect is it worthwhile doing</p>
+<p id=0b98 class="phone s01"><cite>Wesley_Smith:</cite> Go ahead.</p>
+<p id=2347 class="phone s03"><cite>Manu_Sporny:</cite> I I appreciate what you're trying to do there, Avon, but in ski in the case of ski sign, it might be dangerous to do that because it's not uh it's not as stable, proven, whatever, as the first two and even the first three. Um I think it's okay. I mean, we'll just comment it out, Ivon. Like,…</p>
+<p id=8984 class="phone s03"><cite>Manu_Sporny:</cite> clearly we won't delete it, right? So, if we need to publish a wreck,…</p>
+<p id=f2f7 class="phone s04"><cite>Ivan_Herman:</cite> That's that's different.</p>
+<p id=83a6 class="phone s03"><cite>Manu_Sporny:</cite> um it's uh it it won't be lost,…</p>
+<p id=0296 class="phone s04"><cite>Ivan_Herman:</cite> I I would I'm sorry to interrupt you, man, but what I meant is to lose it for the community, not for ourselves.</p>
+<p id=15ff class="phone s03"><cite>Manu_Sporny:</cite> right? Because we will have multiple CRs that include all of that text. Um, it would just be, I think, dangerous for W3C to suggest putting some put to put something in a wreck where the cryptographers themselves are saying, &quot;We don't know if we're done yet or not.&quot; So, I think we can just all of that will exist in the CR. We'll put it out in CR and we'll say, &quot;Hey, if you want to in, you know, implement ski sign, here's the way that you know that that you can do it.&quot;</p>
+<p id=b1fe class="phone s03"><cite>Manu_Sporny:</cite> Um uh but when it comes to the wreck um we shouldn't publish it as a part of the wreck even in an informal section I think would be dangerous um because people will implement it no matter what we say and they'll push it out into production and then all we need is some horrible terrible you know design flaw that that then gives a bad name to W3C because we pushed something out before the cryptographer said it was ready. um that to me is is too much of a risk. Remember that you know we're we're kind of rushing against a ticking clock. There is uh you know in in theory a quantum uh you know relevant uh cryptographically relevant quantum supercomputer could appear in the next decade at any point.</p>
+<p id=b34d class="phone s03"><cite>Manu_Sporny:</cite> Um, and we need to have a crypto suite out there that at least protects against that threat sooner than later. So, we can't hold in CR for too long.</p>
+<p id=7fb7 class="phone s04"><cite>Ivan_Herman:</cite> I I I understand that money.</p>
+<p id=612f class="phone s03"><cite>Manu_Sporny:</cite> We've got to publish, right? Yeah.</p>
+<p id=5fc8 class="phone s04"><cite>Ivan_Herman:</cite> You don't have to convince me about that.</p>
+<p id=e8ae class="phone s03"><cite>Manu_Sporny:</cite> Okay. So, so I guess what I'm saying is like it would be way better to have a wreck that only has MLDDSA in it and SLHDSA in it and that's it. And then the V11 will start working towards the other two.</p>
+<p id=223d class="phone s01"><cite>Wesley_Smith:</cite> Yeah, strongly agree.</p>
+<p id=7741 class="phone s01"><cite>Wesley_Smith:</cite> The the time sensitivity here is utmost.</p>
+<p id=06bb class="phone s04"><cite>Ivan_Herman:</cite> Okay. Now I I I am okay with that. Okay. But But then that means if that's the situation then is there any reason why we would not submit the CR together with the old ones.</p>
+<p id=e32f class="phone s03"><cite>Manu_Sporny:</cite> I mean we could three of them are going to be a quick review and the other one needs a deeper view which is the quantum resistant one.</p>
+<p id=eaf7 class="phone s04"><cite>Ivan_Herman:</cite> Yes, sure.</p>
+<p id=34b7 class="phone s03"><cite>Manu_Sporny:</cite> So I don't know if we want to tie them all together onto the same timeline. And my my suggestion is like we make the easy reviews which is DI, ECDSA and EDDDSA as easy as possible on the reviewers where they can just do a quick glance and be like okay that's done. And then the quantum resistant one might take a little that you know they might take a month or…</p>
+<p id=7141 class="phone s04"><cite>Ivan_Herman:</cite> Um, I I wonder</p>
+<p id=9859 class="phone s03"><cite>Manu_Sporny:</cite> two longer on that one. I think we were trying not to tie them together so that we get EI and…</p>
+<p id=a8bb class="phone s01"><cite>Wesley_Smith:</cite> Good bridge.</p>
+<p id=5431 class="phone s03"><cite>Manu_Sporny:</cite> ECDS and EDSA into CR sooner than later.</p>
+<p id=11f0 class="phone s02"><cite>Greg_Bernstein:</cite> with a refactoring most of the complication is in DI right that's…</p>
+<p id=9a52 class="phone s02"><cite>Greg_Bernstein:</cite> where we put the postquantum SD algorithms are really in the DI spec because they're reusable in every place. So that's going to be the I mean we moved all the SD stuff there. So</p>
+<p id=36fd class="phone s04"><cite>Ivan_Herman:</cite> Well, Greg Greg want said a little bit what I wanted to say, but to make it clearer, we do not expect the review within W3C, the security review within W3C to review the quantum algorithm.</p>
+<p id=ed0d class="phone s04"><cite>Ivan_Herman:</cite> That's that those from the specifications point of view and I think from the security reviews point of view those are black boxes that we accept uh we you know they are they are there they are standardized or they are accepted they are implemented fine but not to be very simplistic but I have the impression that most of the quantum spec from our point of view is not terribly more complicated than the other three and as Greg said the complication is put into the DIP spec anyway. So I don't see any major reasons why as you say the review of the quantum spec would take several months.</p>
+<p id=457d class="phone s04"><cite>Ivan_Herman:</cite> It doesn't necessarily need more than the other two because again the validity of the algorithm it should be taken as as as as done or or secure by NIST. It is not our job to review the the mathematics.</p>
+<p id=ad2c class="phone s01"><cite>Wesley_Smith:</cite> Okay. Um I think do we then all feel that we can submit them uh for CR at the same time?</p>
+<p id=9489 class="phone s02"><cite>Greg_Bernstein:</cite> Everybody's on mute.</p>
+<p id=0f8e class="phone s04"><cite>Ivan_Herman:</cite> I seem to have stunned everyone.</p>
+<p id=a2cf class="phone s01"><cite>Wesley_Smith:</cite> Okay. Yeah. Whoa. Uh here.</p>
+<p id=0d91 class="phone s03"><cite>Manu_Sporny:</cite> I I I think it opens an unnecessary risk of like it it…</p>
+<p id=0c06 class="phone s03"><cite>Manu_Sporny:</cite> because that it takes uh uh multiple months to get even data integrity into CR.</p>
+<p id=0f85 class="phone s04"><cite>Ivan_Herman:</cite> But what is the risk?</p>
+<p id=5c6e class="phone s04"><cite>Ivan_Herman:</cite> Because of quantum</p>
+<p id=5c11 class="phone s03"><cite>Manu_Sporny:</cite> Yep. That's right.</p>
+<p id=7a20 class="phone s03"><cite>Manu_Sporny:</cite> Because because the reviewer is looking at them and they're like, &quot;Yeah, we've reviewed three of them. Oh, but this fourth one I haven't reviewed. I've got to do a thorough job on it.&quot; So, I'm not going to and and the review is not going to close until Quantum's done as well. And so, that gets dragged out for longer than necessary.</p>
+<p id=d36e class="phone s01"><cite>Wesley_Smith:</cite> I will note that it does open the nonquantum resistance specs to the rapid churn that we are currently seeing in the quantum space. For example, if during the review process one of these algorithms were to be broken, which there isn't a non-trivial pro possibility of, that would presumably delay things. But I don't know the scope or impact of what that would mean. All right, I think this is something that maybe we should discuss further on another call. Uh noting we only have two minutes left. Um other than that, I will briefly link this issue which I attempted to write up uh the discussion regarding batched issuance from earlier in.</p>
+<p id=93c6 class="phone s04"><cite>Ivan_Herman:</cite> Bye-bye.</p>
+<p id=1efb class="phone s01"><cite>Wesley_Smith:</cite> Please spend the last two minutes taking a look at that and let me know if anything needs to change.</p>
+<p id=fff7 class="phone s01"><cite>Wesley_Smith:</cite> Other than that uh if you are not interested in that discussion thank you for the time uh and…</p>
+<p id=2932 class="phone s01"><cite>Wesley_Smith:</cite> I will see many of you later this week or on a future call. Thanks.</p>
+<p id=4a04 class="phone s02"><cite>Greg_Bernstein:</cite> Thanks, Wesley.</p>
+<p id=5ac5 class="phone s02"><cite>Greg_Bernstein:</cite> right. Meeting ended after 01:00:53 👋 This editable transcript was computer generated and might contain errors. People can also change the text after it was created.</p>
+</section>
+</main>
+
+
+<address>This transcription was generated by a large language model (LLM) and might contain errors. When in doubt, check the audio recording. This page was  formatted by <a
+href="https://w3c.github.io/scribe2/scribedoc.html"
+>scribe.perl</a> version 248 (Mon Oct 27 20:04:16 2025 UTC).</address>
+
+</body>
+</html>

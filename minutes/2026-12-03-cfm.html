@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<title>VCWG Confidence Method &ndash; 3 December 2026</title>
+<meta name=viewport content="width=device-width">
+<link rel="stylesheet" type="text/css" title="2018" href="https://www.w3.org/StyleSheets/scribe2/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/base.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/StyleSheets/public.css">
+<link rel="alternate stylesheet" type="text/css" title="2004" href="https://www.w3.org/2004/02/minutes-style.css">
+<link rel="alternate stylesheet" type="text/css" title="Fancy" href="https://www.w3.org/StyleSheets/scribe2/fancy.css">
+<link rel="alternate stylesheet" type="text/css" title="Typewriter" href="https://www.w3.org/StyleSheets/scribe2/tt-member.css">
+</head>
+
+<body>
+<header>
+<p><a href="https://www.w3.org/"><img src="https://www.w3.org/assets/logos/w3c-2025/svg/w3c-white.svg" alt=W3C border=0 height=60 width=60></a></p>
+
+<h1>VCWG Confidence Method</h1>
+<h2>3 December 2026</h2>
+
+<nav id=links>
+</nav>
+</header>
+
+<div id=prelims>
+<div id=attendees>
+<h2>Attendees</h2>
+<dl class=intro>
+<dt>Present</dt><dd>Denken_Chen, Denken_Chen's_Presentation, Manu_Sporny, Manu_Sporny's_Presentation, Phillip_Long, Ted_Thibodeau_Jr</dd>
+<dt>Regrets</dt><dd>-</dd>
+<dt>Chair</dt><dd>-</dd>
+<dt>Scribe</dt><dd>transcriber</dd>
+</dl>
+</div>
+
+<nav id=toc>
+<h2>Contents</h2>
+<ol>
+<li><a href="#1e96">Google Meet Technical Issues</a></li>
+<li><a href="#fe85">Reviewing Pull Requests</a></li>
+<li><a href="#8d6a">PR 58: Confidence Method Example Punctuation</a></li>
+<li><a href="#8d90">Correct confidenceMethod example punctuation and caption by JinDX · Pull Request #58 · w3c/vc-confidence-method · GitHub</a></li>
+<li><a href="#35d4">PR 57: Confidence Methods vs Authorization</a></li>
+<li><a href="#0005">Clarify confidence methods vs authorization; add multi-subject examples by PatStLouis · Pull Request #57 · w3c/vc-confidence-method · GitHub</a></li>
+<li><a href="#64ca">PR 60: ID and Type Usage Clarification</a></li>
+<li><a href="#0b91">VC Data Model Type URL Discussion</a></li>
+<li><a href="#0758">Removing Type URL Suggestion</a></li>
+<li><a href="#d55a">Preparing For Horizontal Review</a></li>
+<li><a href="#72c9">Accessibility Questionnaire Review</a></li>
+<li><a href="#5ce4">Accessibility Considerations Section</a></li>
+<li><a href="#a6ba">Accessibility Self-Review Questionnaire for Verifiable Credential Confidence Methods v1.0 · Issue #61 · w3c/vc-confidence-method · GitHub</a></li>
+<li><a href="#f627">Text Alternatives For Biometrics</a></li>
+</ol>
+</nav>
+</div>
+
+<main id=meeting class=meeting>
+<h2>Meeting minutes</h2>
+<section></section>
+
+<section>
+<h3 id=1e96>Google Meet Technical Issues</h3>
+<p id=aa38 class="phone s01"><cite>Denken_Chen:</cite> Thanks Manuel. Uh I think I need to be set as co-host of this Google meet as well.</p>
+<p id=5a7e class="phone s02"><cite>Manu_Sporny:</cite> Yeah, I don't I thought you were um Let me No,…</p>
+<p id=3fa1 class="phone s01"><cite>Denken_Chen:</cite> Hi. So um would you be able to say that or I need to contact with uh</p>
+<p id=3fd6 class="phone s02"><cite>Manu_Sporny:</cite> no, I can set it up right now. I can uh Let me Let me see why why you weren't for whatever reason. This is confidence method. Um, oh, this is the wrong URL. That's why I don't know what. Yeah, the confidence method call is another URL and the link hasn't been updated in is that correct?</p>
+<p id=dfab class="phone s02"><cite>Manu_Sporny:</cite> Um, yeah.</p>
+<p id=b9bb class="phone s01"><cite>Denken_Chen:</cite> Yeah, I think before the tax force there were only uh when there was a time only confidence and…</p>
+<p id=b44b class="phone s01"><cite>Denken_Chen:</cite> rendering method Good.</p>
+<p id=69b9 class="phone s02"><cite>Manu_Sporny:</cite> Let me Oh, I can't</p>
+<p id=e871 class="phone s02"><cite>Manu_Sporny:</cite> Okay, I see…</p>
+<p id=bba9 class="phone s02"><cite>Manu_Sporny:</cite> what happened. This is the It's the wrong link. It's the one to the VCWG spec refinement call. And so that's why you're not on here. The link is the wrong one in the um in the agendas for the confidence method call.</p>
+<p id=9efb class="phone s01"><cite>Denken_Chen:</cite> blankets. Uh,…</p>
+<p id=afc0 class="phone s02"><cite>Manu_Sporny:</cite> Um I'm wondering if people are on the other call now.</p>
+<p id=ecf8 class="phone s01"><cite>Denken_Chen:</cite> I I believe the spec refer were used earlier in the early months… Manu Sporny:</p>
+<p id=9611 class="phone s02"><cite>Manu_Sporny:</cite> Hold on one second. I'll check.</p>
+<p id=0213 class="phone s01"><cite>Denken_Chen:</cite> but then we</p>
+<p id=2230 class="phone s02"><cite>Manu_Sporny:</cite> Yeah, that link that link there is the wrong link.</p>
+<p id=c71f class="phone s01"><cite>Denken_Chen:</cite> patrons.</p>
+<p id=255a class="phone s02"><cite>Manu_Sporny:</cite> Uh the new link hasn't been set with the meeting. Uh that's the that's the issue. I did check over in the other location. Nobody's at the other location. Um but let me Uh, let's see. I have to go way back in time to find. So, I think that the thing to do, uh, Denin, is to update to the new link. Um, let me see see uh, let me see what the archiver is doing. Yeah, the archiver is failing for some reason as well. I need to check that out.</p>
+<p id=019e class="phone s02"><cite>Manu_Sporny:</cite> Um our config uh or confidence method. Yeah, the links the link's wrong in the agenda. So, um Denin, I think you need to update um yeah, see that RPO link TBSDSY RPO. That's the one we should be meeting at and that's the one that should be um in the agenda…</p>
+<p id=75e6 class="phone s02"><cite>Manu_Sporny:</cite> because if we don't meet there then this transcription is you know it's going to go it's going to be picked up by the wrong thing I think. Um it's going to be picked up as um actually hold on. No no sorry I'm wrong.</p>
+<p id=49ba class="phone s01"><cite>Denken_Chen:</cite> No, I think yeah,…</p>
+<p id=2ac5 class="phone s02"><cite>Manu_Sporny:</cite> Yeah. Where are the That's what's going on here.</p>
+<p id=ffcf class="phone s01"><cite>Denken_Chen:</cite> it was the drone. We drone right. It's the right one.</p>
+<p id=472e class="phone s02"><cite>Manu_Sporny:</cite> Okay. Yeah, it's just Sorry, it's the I'm looking at the the uh teleconference calendar and it's mislabeled there. Um, okay. I mean, that's fine. Then we can keep it keep it there. And let let me So, that means I need to add you to this very very old calendar entry. Hold on one second. I got to go way back in time to the beginning of the year.</p>
+<p id=da2b class="phone s01"><cite>Denken_Chen:</cite> Oops.</p>
+<p id=ba5f class="phone s02"><cite>Manu_Sporny:</cite> spec refinement edit and then let's see RPM and then host Trolls.</p>
+<p id=b108 class="phone s01"><cite>Denken_Chen:</cite> Stay open.</p>
+<p id=3e9b class="phone s02"><cite>Manu_Sporny:</cite> Add co-host Den. Then save. Save. I guess. All right, you're added now, Denin. So that should work.</p>
+<p id=88dd class="phone s01"><cite>Denken_Chen:</cite> Let me see.</p>
+<p id=4966 class="phone s01"><cite>Denken_Chen:</cite> I need to refresh the Mhm.</p>
+<p id=70c4 class="phone s02"><cite>Manu_Sporny:</cite> Oh, no.</p>
+<p id=47cc class="phone s02"><cite>Manu_Sporny:</cite> So, this Well, go up here. I think there are two different things. There's the meeting infrastructure. That's what we're we're on right now. And I just added you so that you can start the meeting infrastructure. Uh but…</p>
+<p id=28d7 class="phone s01"><cite>Denken_Chen:</cite> Mhm. Okay.</p>
+<p id=9520 class="phone s02"><cite>Manu_Sporny:</cite> if you scroll up on the screen you're looking at uh you're already listed here. So you can already modify these calls there. So I think everything's everything should be working now.</p>
+<p id=14d0 class="phone s01"><cite>Denken_Chen:</cite> Yeah, that's thing. Yeah.</p>
+<p id=5490 class="phone s02"><cite>Manu_Sporny:</cite> Uh you should be able to start the call without me.</p>
+<p id=7e24 class="phone s01"><cite>Denken_Chen:</cite> But remember when I was uh set for the CCG's call,…</p>
+<p id=9739 class="phone s01"><cite>Denken_Chen:</cite> the attendance list will immediately showing that I'm being the host of the meeting. But it's not happening right now. Yeah, let me try this.</p>
+<p id=5719 class="phone s02"><cite>Manu_Sporny:</cite> you would have to rejoin I think maybe and…</p>
+<p id=2b50 class="phone s02"><cite>Manu_Sporny:</cite> I but and I just changed it so I don't know if it applies to the current meeting that's happening right…</p>
+<p id=d7a0 class="phone s02"><cite>Manu_Sporny:</cite> because I don't know how the you can try but I don't know if that'll I don't know if it'll read the new calendar entry itself</p>
+<p id=95d5 class="phone s01"><cite>Denken_Chen:</cite> Yeah, I understand.</p>
+<p id=9d8c class="phone s01"><cite>Denken_Chen:</cite> Yeah, no problem. Uh I will try next meeting. Okay. Hi folks and today thanks for your help and manu and today we'll be discussing two things. First about we have three pull request.</p>
+</section>
+
+<section>
+<h3 id=fe85>Reviewing Pull Requests</h3>
+<p id=1af0 class="phone s01"><cite>Denken_Chen:</cite> I think it's easier to address them and then we we are starting to prepare for horizontal review and we'll start with the accessibility questionnaires first. So let's first look at the PRs here. So the first P is quite straightforward easier. Um it's from Jin and I believe he is not a member of our working group. Um however it's it's nons substant substantive contribution also marked by Herman. So I think it'll be fine.</p>
+<p id=ecf5 class="phone s01"><cite>Denken_Chen:</cite> um mostly is just some correction of of our metadata and common things. I think it's it's quite easy to just accept this contribution. Yeah. So I think we we don't have other things to address on this PR.</p>
+<p id=c018 class="phone s01"><cite>Denken_Chen:</cite> So you if there is no objection I will. Yeah. Sh.</p>
+<p id=56e4 class="phone s02"><cite>Manu_Sporny:</cite> Um, can you hold on one sec?</p>
+<p id=55bb class="phone s02"><cite>Manu_Sporny:</cite> Uh, one second because um Oh, wait. This is Sorry, I'm looking at the wrong one.</p>
+<p id=2039 class="phone s01"><cite>Denken_Chen:</cite> Yeah. The only concern Yeah. Manu Sporny:</p>
+<p id=0cc0 class="phone s02"><cite>Manu_Sporny:</cite> Okay. Sorry. Yeah, that one's fine. Yeah, that's fine. I was looking at Patrick's uh uh PR. Uh Yep.</p>
+</section>
+
+<section>
+<h3 id=8d6a>PR 58: Confidence Method Example Punctuation</h3>
+</section>
+
+<section>
+<h3 id=8d90><a href="https://github.com/w3c/vc-confidence-method/pull/58">Correct confidenceMethod example punctuation and caption by JinDX · Pull Request #58 · w3c/vc-confidence-method · GitHub</a></h3>
+<p id=708a class="phone s01"><cite>Denken_Chen:</cite> Yeah. There there will be two PRs from Patrick. Yeah.</p>
+<p id=8a10 class="phone s01"><cite>Denken_Chen:</cite> The only concern I have is he's not a direct member or invited expert in our working group. But I believe that since the contribution is quite uh nons substantive and…</p>
+</section>
+
+<section>
+<h3 id=35d4>PR 57: Confidence Methods vs Authorization</h3>
+</section>
+
+<section>
+<h3 id=0005><a href="https://github.com/w3c/vc-confidence-method/pull/57">Clarify confidence methods vs authorization; add multi-subject examples by PatStLouis · Pull Request #57 · w3c/vc-confidence-method · GitHub</a></h3>
+<p id=ffff class="phone s01"><cite>Denken_Chen:</cite> just some fix. So yeah it yeah it should not be a big problem for us. Hey thanks. So that's this one I will me later and yeah we do have two PRs from Patrick and so the first thing then yeah address our uh confidence method with two examples. Uh it's quite good.</p>
+<p id=9e70 class="phone s02"><cite>Manu_Sporny:</cite> Yeah, agreed.</p>
+<p id=d1d1 class="phone s01"><cite>Denken_Chen:</cite> Let me see from this one. So here is about multiple subject examples. So we already have one we in the VC mainsp about the marriage spouse um uh VCs. So he basically just take the example from the VCT 2.0 zero uh to our spec to make it more clear that for this kind of marriage BCS we have two spouses and both of them will have a confidence method. So that's one example and another example we also talk about it uh several times is about the pet uh VC.</p>
+<p id=9451 class="phone s01"><cite>Denken_Chen:</cite> So for example we see their first credential subject is for this pet. Uh however it's only the owner of this pet will support the competence method um to um represent the pet to present this VCs. So I think these two example is awesome to express what we are doing here. Yeah. So I stop for a while uh for people to have some feeling about this. And by the way we are also uh in our country we also have some um ad platform starting to adopting this kind of pet credentials in productions recently.</p>
+<p id=3070 class="phone s01"><cite>Denken_Chen:</cite> So I think this kind of things is already uh it will be growing in my country uh to have more usage about the pet credentials.</p>
+<p id=e7a7 class="phone s01"><cite>Denken_Chen:</cite> Yeah. Many please</p>
+<p id=8f74 class="phone s02"><cite>Manu_Sporny:</cite> Just reading uh the example now um I think it's it's good at a high level.</p>
+<p id=8056 class="phone s02"><cite>Manu_Sporny:</cite> I think the only problem here is that it makes it seem like you have to have like confidence method is only something that can exist at under credential subject at the high level and that's not true right like you can have um uh you can you can put them in the same credential subject So I think this is slightly wrong. Um it you can do it this way and that's fine but you can also see that owns property there.</p>
+<p id=9f8b class="phone s02"><cite>Manu_Sporny:</cite> You can also just embed phto in in the owns uh property.</p>
+<p id=7f13 class="phone s01"><cite>Denken_Chen:</cite> So you're suggesting that for this example there should be two credential subjects.</p>
+<p id=dad5 class="phone s02"><cite>Manu_Sporny:</cite> No one credential subject where the top well I'm saying it it can be done this way but it can also be done another way…</p>
+<p id=4dbd class="phone s01"><cite>Denken_Chen:</cite> Mhm. Uh would you uh have example about…</p>
+<p id=98d3 class="phone s02"><cite>Manu_Sporny:</cite> where owns is just expanded into pho right yeah I mean I can oh well I I don't have one ready right now…</p>
+<p id=1b50 class="phone s01"><cite>Denken_Chen:</cite> how this could be expressed? H</p>
+<p id=20c6 class="phone s02"><cite>Manu_Sporny:</cite> but It's it's an embedding thing. You can always embed subjects, right? Like that's that's all it is. The the language here makes it sound like the only way that you can have confidence method is if you list it under credential subject as the top level. Like if you read the text in this PR, that's what it's saying and it's wrong. Like that's too restrictive. Um so it it says a verifiable credential may identify here. Let me uh share the problematic text here uh through my screen. Um so this text here verifiable credential may identify more than one subject by expressing a credential subject as an array. That's incorrect. That is one way to do it. I mean the may this makes it seem like that's the only way to do it.</p>
+<p id=e95d class="phone s02"><cite>Manu_Sporny:</cite> But it's really any node in the graph can have a confidence method associated with it. And so I think the language needs to be updated to make it clear that um confidence method can appear on any node in the graph on any subject. Um, go ahead, Phil.</p>
+<p id=d7a7 class="phone s03"><cite>Phillip_Long:</cite> Yeah, I to me reading that may means this is this is one possible way. It doesn't mean this is the only way. I'm I'm concerned why you're saying it's the only way unless your actual concern is that by in the example in the actual spec.</p>
+<p id=e568 class="phone s03"><cite>Phillip_Long:</cite> Um, having only that example leaves that impression,…</p>
+<p id=e269 class="phone s02"><cite>Manu_Sporny:</cite> Yeah, I think it's the the problem is having this language and…</p>
+<p id=8b99 class="phone s02"><cite>Manu_Sporny:</cite> having the example gives the impression that that is the way that you should do it. And I don't I think for a marriage license it makes sense. For other things, it doesn't make any sense, right?</p>
+<p id=24ee class="phone s03"><cite>Phillip_Long:</cite> right? So the so the answer is just to add um an an additional piece of text here that says another way to do it is to embed the sub uh embed the individual as a um as an entity in this array or…</p>
+<p id=e604 class="phone s03"><cite>Phillip_Long:</cite> something like that.</p>
+<p id=8fe0 class="phone s02"><cite>Manu_Sporny:</cite> Um, yeah.</p>
+<p id=ec05 class="phone s02"><cite>Manu_Sporny:</cite> Uh, yeah. I mean, I I think we just need to clarify the language here. So, it it doesn't it's not as it doesn't seem as restrictive as it as it's coming across.</p>
+<p id=50e1 class="phone s03"><cite>Phillip_Long:</cite> Right? It's it's ironic…</p>
+<p id=a49b class="phone s02"><cite>Manu_Sporny:</cite> Um, there you go.</p>
+<p id=ff7f class="phone s03"><cite>Phillip_Long:</cite> because I'm I'm dealing with the case of um veterinarians who are interested in verifiable credentials to assert characteristics of the horse and this is perfect for that.</p>
+<p id=42ce class="phone s02"><cite>Manu_Sporny:</cite> Yeah. Um, yeah. I mean, it's not that the PR currently is wrong. It's that if we merge it,…</p>
+<p id=8921 class="phone s03"><cite>Phillip_Long:</cite> Right. Right.</p>
+<p id=192c class="phone s02"><cite>Manu_Sporny:</cite> we're going to have to fix it immediately because it's, you know, uh, language here is misleading. You don't have to do it this way.</p>
+<p id=e3dc class="phone s02"><cite>Manu_Sporny:</cite> Uh unfense method can appear on any um node in the graph. Yeah. So,…</p>
+<p id=ebb6 class="phone s03"><cite>Phillip_Long:</cite> Just add another one that has the opposite the other an alternative.</p>
+<p id=cf0a class="phone s02"><cite>Manu_Sporny:</cite> I'd say that's the only um everything else is and and you know this this could be</p>
+<p id=c4a6 class="phone s02"><cite>Manu_Sporny:</cite> Like this is fine, right? But the pet owner thing maybe we we Yeah,…</p>
+<p id=3539 class="phone s03"><cite>Phillip_Long:</cite> Yes.</p>
+<p id=f330 class="phone s02"><cite>Manu_Sporny:</cite> this is so basically it's uh we would take this and we would put it here. Why is this? Something's off here.</p>
+<p id=11a0 class="phone s02"><cite>Manu_Sporny:</cite> Yeah, I guess that um Oh. Oh. Uh okay. No, never mind. I understand what's going on. Um</p>
+<p id=30fe class="phone s03"><cite>Phillip_Long:</cite> You just fixed it.</p>
+<p id=1c45 class="phone s02"><cite>Manu_Sporny:</cite> Yeah. Um. Um. Yeah. And this is wrong, you know, and this is this is uh yeah, I was thinking that you'd have a picture of PHO uh or like a chip ID as a confidence method. We'd have to have something like that. So, license number and then confidence method.</p>
+<p id=ce8f class="phone s02"><cite>Manu_Sporny:</cite> Uh, and…</p>
+<p id=d99d class="phone s01"><cite>Denken_Chen:</cite> image.</p>
+<p id=d037 class="phone s02"><cite>Manu_Sporny:</cite> this would be the what's the what's the image one and I forget what we uh data and we can use data URL uh image PNG Um yeah. So something like that is what I would what I would expect.</p>
+<p id=5619 class="phone s02"><cite>Manu_Sporny:</cite> So that the uh phto the animal um has a confidence method that's a picture. So you can see a picture of the dog. Um and then the the owner of the pet has a cryptographic confidence method and…</p>
+<p id=c53a class="phone s01"><cite>Denken_Chen:</cite> Yes.</p>
+<p id=d334 class="phone s02"><cite>Manu_Sporny:</cite> then this would of course have to be changed. Um, yep,…</p>
+<p id=7d1b class="phone s03"><cite>Phillip_Long:</cite> right? You could use any biometric uh unique characteristic,…</p>
+<p id=d0e3 class="phone s03"><cite>Phillip_Long:</cite> right? I mean, not just picture…</p>
+<p id=2e82 class="phone s02"><cite>Manu_Sporny:</cite> that's right. The other subject has a confidence that yeah also has Yeah. Yeah.</p>
+<p id=08b9 class="phone s03"><cite>Phillip_Long:</cite> because some dogs look alike to me.</p>
+<p id=b02f class="phone s02"><cite>Manu_Sporny:</cite> This needs to be reworked a bit, but I hopefully that that gives um uh changes needed to show me down. Um there we go.</p>
+<p id=8fc0 class="phone s01"><cite>Denken_Chen:</cite> and nice. This is also a lot clearer to me as well for this uh example. Thanks. Yes, I think this makes more sense that even for this pet there could be a competence method for this pet uh to have a biometric image for this pet. Yeah, excellent. Thanks. Um any other input on this issue? If not, let's move to the next one.</p>
+</section>
+
+<section>
+<h3 id=64ca>PR 60: ID and Type Usage Clarification</h3>
+<p id=c46d class="phone s01"><cite>Denken_Chen:</cite> um it in issued by uh raised by manu and so there will be a description around this ID uh basically just referring to our VC data model about how this ID and the type could be used uh in a more clear way to directly refer to these things in the VCDN 2.0. So it's also not much to discuss uh any other things that we should hope to improve the these three paragraphs.</p>
+<p id=bdcb class="phone s02"><cite>Manu_Sporny:</cite> Yeah, I think um the uh controlled identifier document is expected to be retrieved at presentation time is not correct. Um uh it's it it can be cached,…</p>
+<p id=3553 class="phone s01"><cite>Denken_Chen:</cite> Mhm.</p>
+<p id=5c43 class="phone s02"><cite>Manu_Sporny:</cite> right? Uh we need to mention that uh Did documents can be cached um based on verifiers business rules.</p>
+<p id=d2eb class="phone s01"><cite>Denken_Chen:</cite> Okay. So for me um the only concerns I have is that we have a data model and we have the subtitle for this discussion. And since We are going to add a multiple subject sample. Um so I think the title I will be taking from that the previous PA are about multiple subject because it clearly describe…</p>
+<p id=a59d class="phone s01"><cite>Denken_Chen:</cite> how competence methods could be used. So it's kind of an editorial things I will do it myself.</p>
+<p id=923c class="phone s02"><cite>Manu_Sporny:</cite> There's another part here um that is an anti- pattern.</p>
+<p id=ffce class="phone s02"><cite>Manu_Sporny:</cite> So it says that the the type of a confidence method may also be expressed as a URL. Um, I don't think we want to do that because the second we do that, then you have like the ability to just put anything you want,…</p>
+<p id=951c class="phone s01"><cite>Denken_Chen:</cite> Hat.</p>
+<p id=815e class="phone s02"><cite>Manu_Sporny:</cite> any URL that you want in there for the type. Um, which means it's kind of living outside of the JSONLD data model. Like you can you can then specify anything that's not in a context and then at that point you you don't have interrupt, right? because the thing you're trying to get interop on are these base contexts and if you just put any URL in for the type field while that's allowed and you can do that in JSONLDD all of a sudden you don't have interop at all because now you have to publish a totally separate document that talks about what that full URL is I mean maybe this PR maybe maybe what he meant was there's a type there um</p>
+<p id=c659 class="phone s02"><cite>Manu_Sporny:</cite> Yeah. So, so the Yeah, this is Well, no. Why does it say this? The the dreferenceable ID makes sense, but the type doesn't and I don't understand why he's put the Yeah, I mean, it's ultimately a URL. I think it's it's worded in a way that could be mis uh interpreted uh to mean that you can just put any URL in the type field uh which you can do but I don't think we need to I don't think we should be telling people to do that because you immediate interop failures right if you do that so it's really about fetching a dreferenceable ID</p>
+<p id=ce09 class="phone s02"><cite>Manu_Sporny:</cite> Uh we don't want people fetching types URLs at runtime that right. Yeah.</p>
+<p id=f316 class="phone s01"><cite>Denken_Chen:</cite> So, usually our best practice is to define the type in your JSON uh and just use it, right? Yeah,… Manu Sporny:</p>
+<p id=966b class="phone s01"><cite>Denken_Chen:</cite> I got your point.</p>
+<p id=9829 class="phone s01"><cite>Denken_Chen:</cite> So in this way,</p>
+<p id=8cd7 class="phone s02"><cite>Manu_Sporny:</cite> Yeah, I think…</p>
+<p id=10000 class="phone s02"><cite>Manu_Sporny:</cite> what we were trying to say is like you can use a URL in the ID to a DID document. Um, I think what we're trying to say is like you can reference a key in a DID document by using an ID and a fragment identifier and you can hint at what you're expecting that ID to be by using type. That's what we that's effectively what we're trying to say. This this kind of makes it uh opens suggests something a little too broad.</p>
+<p id=0bdf class="phone s02"><cite>Manu_Sporny:</cite> Um I think this entire this entire paragraphs wrong.</p>
+<p id=9211 class="phone s01"><cite>Denken_Chen:</cite> Yeah, I think uh so it's this paragraph particularly from the first sentence.</p>
+<p id=6961 class="phone s01"><cite>Denken_Chen:</cite> Um it'll be a lot easier to just quote what tabs in the VCDN have been saying. See how to rephrase this.</p>
+<p id=8827 class="phone s02"><cite>Manu_Sporny:</cite> It should be deleted. Like it's not it's not technically wrong, but like people absolutely should not be doing that. Like it's just bad, right? I think we we want the first paragraph, but the second paragraph about types unnecessary. Um yeah,…</p>
+<p id=1388 class="phone s01"><cite>Denken_Chen:</cite> Yeah, it started with the your issue about explain…</p>
+<p id=0a8d class="phone s01"><cite>Denken_Chen:</cite> how ID and types can be</p>
+<p id=24a4 class="phone s01"><cite>Denken_Chen:</cite> used. And I think once we have the ID and…</p>
+<p id=30e0 class="phone s02"><cite>Manu_Sporny:</cite> that I think I think uh an AI LLM was pointed at this issue and it hallucinated the wrong text. I think that's what's going on here.</p>
+<p id=6965 class="phone s01"><cite>Denken_Chen:</cite> Yeah. Would you leave a message on the this PR?</p>
+<p id=cbd3 class="phone s02"><cite>Manu_Sporny:</cite> Yeah, I've I've added I've added some review comments on this and…</p>
+<p id=6705 class="phone s01"><cite>Denken_Chen:</cite> Yeah. Okay.</p>
+<p id=ccc4 class="phone s02"><cite>Manu_Sporny:</cite> I'll I'll um uh let's see. Let me go ahead and um the the suggestions about ID are seem to be okay, but the language around type is uh is not not something we want to put in the spec. back. Would lead to uh large amounts of</p>
+<p id=effa class="phone s02"><cite>Manu_Sporny:</cite> immediately need to follow the advice. All right, there we go. made that comment.</p>
+<p id=1cdb class="phone s01"><cite>Denken_Chen:</cite> Hey, um I'm also curious whether we have similar um explained in our recct 2.0 zero around how this type could be defined and used rather than just putting a URL on this.</p>
+<p id=dc4d class="phone s01"><cite>Denken_Chen:</cite> Um, let's see.</p>
+</section>
+
+<section>
+<h3 id=0b91>VC Data Model Type URL Discussion</h3>
+<p id=ab32 class="phone s02"><cite>Manu_Sporny:</cite> Yeah, I mean it is general advice.</p>
+<p id=ac88 class="phone s02"><cite>Manu_Sporny:</cite> Um, I'm looking in the VC data model spec now.</p>
+<p id=78fc class="phone s01"><cite>Denken_Chen:</cite> Yeah, it's it's always that easy when we have best practice well defined um in the main spec the so there will be no risk misdating this this one.</p>
+<p id=3731 class="phone s01"><cite>Denken_Chen:</cite> So yeah,…</p>
+<p id=1541 class="phone s02"><cite>Manu_Sporny:</cite> Uh interesting.</p>
+<p id=1228 class="phone s02"><cite>Manu_Sporny:</cite> We we Yeah,…</p>
+<p id=ad06 class="phone s01"><cite>Denken_Chen:</cite> I think it's this one.</p>
+<p id=d6a3 class="phone s02"><cite>Manu_Sporny:</cite> that is uh I think I remember why we put that in there. I think David Chadwick had a very strong opinion on it being an absolute URL, which we really shouldn't do. No, I don't think anyone in the ecosystem is doing that.</p>
+<p id=e13f class="phone s02"><cite>Manu_Sporny:</cite> I think David's company was doing that for a while. Um,</p>
+<p id=49ab class="phone s01"><cite>Denken_Chen:</cite> Yes, since we are basically just define type around just the I believe most of our sub back are following the same path.</p>
+<p id=9ce3 class="phone s01"><cite>Denken_Chen:</cite> So I think in at the next iteration this one could be removed right because I know that the following paragraph doesn't go with that path as well.</p>
+<p id=a1dd class="phone s02"><cite>Manu_Sporny:</cite> Yeah. Yeah.</p>
+<p id=1333 class="phone s01"><cite>Denken_Chen:</cite> um associ. It's also well defined.</p>
+<p id=10001 class="phone s02"><cite>Manu_Sporny:</cite> So I I agree and we should probably point I think the reason we wanted to say something here was that we were using a pattern and it was confusing to people And so we wanted to elaborate in the confidence method thing that you could point to a public key uh using a URL and and that's a totally fine way to do it. I think people were confused about why that was okay and whether or not you could do it. And that has to do with kind of pointing to public keys and confidence methods. It's not necessarily general advice. Um like I mean in theory if you read the JSONLDD specification in its entirety and you know about RDF this is just a normal thing that you do. It's just a lot of people that are using this ecosystem don't don't uh for variety of good reasons and…</p>
+<p id=8284 class="phone s02"><cite>Manu_Sporny:</cite> um so we're just trying to highlight you know something that was a concern to people. Um, I'm wondering,…</p>
+<p id=796c class="phone s01"><cite>Denken_Chen:</cite> Okay. Yeah.</p>
+</section>
+
+<section>
+<h3 id=0758>Removing Type URL Suggestion</h3>
+<p id=37e0 class="phone s02"><cite>Manu_Sporny:</cite> yeah, I'm wondering if um, yeah, we really should remove this language in the BCDM because one, I don't think anybody's doing it at scale. Uh, and two, it's it's a interop failure because you're, you know, defining things that are totally outside the um the context.</p>
+<p id=172d class="phone s01"><cite>Denken_Chen:</cite> Yeah. Agreed.</p>
+<p id=7ac9 class="phone s02"><cite>Manu_Sporny:</cite> Okay. So, let me raise an issue um on new issue on the VCDM. Um, remove ability remove suggestion that type envirolute URL.</p>
+<p id=f9b6 class="phone s02"><cite>Manu_Sporny:</cite> The specification currently states that you can use an absolute URL for the type value. Um, this was put in because there was at least one member. Uh, one</p>
+<p id=d738 class="phone s01"><cite>Denken_Chen:</cite> Or are you showing when you're showing your screen so we can help you on the wording? Yeah.</p>
+<p id=d224 class="phone s02"><cite>Manu_Sporny:</cite> Uh let's see type value and yeah here we go. Um let's okay say you can use L value</p>
+<p id=c75e class="phone s02"><cite>Manu_Sporny:</cite> So this would be class um this would be a cl uh what is this class four or class three this would be changing wouldn't be adding a feature. It would be changing functionality three which does not exist.</p>
+<p id=bd84 class="phone s01"><cite>Denken_Chen:</cite> And do you think we should uh quote the confidence PR 562 as a example that people may misinterpretate our type in VDN…</p>
+<p id=10002 class="phone s01"><cite>Denken_Chen:</cite> because that yeah that's a starting point and it's not wrong it's just not the best practice we would love to see right</p>
+<p id=dfe3 class="phone s02"><cite>Manu_Sporny:</cite> Yep. Yep.</p>
+<p id=c052 class="phone s02"><cite>Manu_Sporny:</cite> Yep. Um request. Um let's see. Um, and then Okay.</p>
+<p id=b9b6 class="phone s01"><cite>Denken_Chen:</cite> Okay, thanks.</p>
+<p id=2c89 class="phone s02"><cite>Manu_Sporny:</cite> Yep. No problem.</p>
+</section>
+
+<section>
+<h3 id=d55a>Preparing For Horizontal Review</h3>
+<p id=65f5 class="phone s01"><cite>Denken_Chen:</cite> Okay. Uh so back to our discussion today. We have seen the three PRs and we're add um so we have petri uh PR will need to be refined and I will merge the first one later. Okay, then we're starting to prepare for horizontal review and I started with accessibility one.</p>
+</section>
+
+<section>
+<h3 id=72c9>Accessibility Questionnaire Review</h3>
+<p id=b4f8 class="phone s01"><cite>Denken_Chen:</cite> Um so I will hopefully I will prepare other three engineers uh by next by our next meeting. Um Joe and I will also working on the third model to finish then and so that's for this accessibility questionnaires. Um basically I learned a lot from other text force particularly from the bar core because I find it the bar situation is very similar to how VC confidence method has been uh we use take advantage</p>
+<p id=6556 class="phone s01"><cite>Denken_Chen:</cite> of other spec out there. For example, biometric we we are really based on base 64 and PNG to pick those external spec and so very similar in some ways. So we can go through about this um I will highlight some of the of these things. So first we do not define any rendering behavior about this image and so usually how this biometric image will be rendered is up to the our rendering methods.</p>
+<p id=eda7 class="phone s01"><cite>Denken_Chen:</cite> Uh so that's why we code the rendering methods on this and so usually the image will for example in the rendering method we have HTML template so it could be used to render the image including the alternative text those kind of HTML existing technology so that's how we describe in the first point and several other uh things I will address also For example, we do we do not allow time limits in this spec. However, in practice, um even like uh scanning the CR code will have some time limits. So, it's basically just business logic. Um in our spec, we don't deal with this.</p>
+<p id=9862 class="phone s01"><cite>Denken_Chen:</cite> It's probably also not a security or uh privacy consideration that will be addressed on because it's mostly just a verified business logic. So that's how we deal with this. So if you have any objection or uh suggest how to improve this routine. Yeah, please man of course.</p>
+<p id=10003 class="phone s02"><cite>Manu_Sporny:</cite> Um I so I I think I don't think that there's anything wrong with the the responses that uh you've uh created Denin meaning like I think that they're they're accurate. However, I do think that just like with the render method, um I think the accessibility community is going to want us to add an accessibility consideration section because of the way this data will be used. Like for example, if somebody has a biometric portrait image, um uh it will have an accessibility um uh it will have an accessibility outcome and they're going to want us to talk about it probably in the accessibility consideration section.</p>
+<p id=da3d class="phone s02"><cite>Manu_Sporny:</cite> Um, so I think um I think before we send this off to horizontal review, we should add an accessibility consideration section and talk about how the like how the biometric image will be used, right? So, so things that are problematic with biometric images, uh, in people with accessibility needs, if the person is blind, they don't know where to position their face so that it can be scanned. For example, like if they're at an automated gate and they, you know, are able to navigate through their phone and do a tap to transfer um an identity document, they don't have a good guide on where to put their face so that uh it's scanned against their uh identification document. And so we can't not say anything about that, right?</p>
+<p id=3ad7 class="phone s02"><cite>Manu_Sporny:</cite> because that is that is definitely the intended use of a biometric portrait image or one of the intended uses of biometric image and so we need to talk about that. Um, we can talk about it being, you know, out of scope, but like implementers that utilize this mechanism need to pay attention to and then we need to ask the accessibility community like what is the guidance around this stuff, right? Um, uh, there are a non-trivial number of people in the world that don't have fingerprints. Like they just literally cannot be fingerprinted, right? And so if you have a biometric, you know, fingerprint, you have to talk about what happens when people don't have, you know, fingerprints. Um, uh, and and then so on so forth. So, so, so on for like iris prints and things like that, people, you know, sometimes don't have irises.</p>
+<p id=15a5 class="phone s02"><cite>Manu_Sporny:</cite> Um uh and so I think they're going to want us to have an accessibility consideration section where we say that while this spec doesn't determine what goes in that biometric image or fingerprint or whatever um it will be consumed by systems in the systems that consume them really should pay attention to NIST so and so. There are other specifications that that specified this. I don't know what they are. Uh but I think the accessibility community is going to want us to reference those.</p>
+<p id=5445 class="phone s02"><cite>Manu_Sporny:</cite> So, I'd suggest probably updating this to have some variation um you know of of of that uh some variation of that so that the accessibility community because their immediate response is going to be you don't have an accessibility consideration section,…</p>
+<p id=9b74 class="phone s02"><cite>Manu_Sporny:</cite> you've got biometric images. Why did you decide not to put a accessibility consideration section in the document? Does that make sense, Stankan?</p>
+</section>
+
+<section>
+<h3 id=5ce4>Accessibility Considerations Section</h3>
+</section>
+
+<section>
+<h3 id=a6ba><a href="https://github.com/w3c/vc-confidence-method/issues/61">Accessibility Self-Review Questionnaire for Verifiable Credential Confidence Methods v1.0 · Issue #61 · w3c/vc-confidence-method · GitHub</a></h3>
+<p id=494a class="phone s01"><cite>Denken_Chen:</cite> Yes, thanks.</p>
+<p id=07e2 class="phone s01"><cite>Denken_Chen:</cite> Uh so first thanks for adding the topic. I always forgot to do this while not using RC things. And second, yeah, all of your points makes sense to me. I agree with that. Um the only concerns to me is uh is there any other spec already is writing accessibility considerations or is there other our subgroup text has been required to add in accessibility considerations.</p>
+<p id=bbb7 class="phone s01"><cite>Denken_Chen:</cite> Um so we we just need to understand what kind of scale or uh topics that we should address on on that sections and for us I think during the discussion about the threat modeling uh me and Joe uh we obviously we do include all the on boarding process onto the threat model. So for example you mentioned that when the people is blind he'll be not he how to make it safe that the it the whole process is accessible and safe. Yeah. So that's part already part of the threat modeling and we can also based on that threat modeling and process to write the accessibility consideration. There's no problem about this. Yeah. So I just just want to have a example. Yeah.</p>
+<p id=390b class=irc><cite>&lt;Manu_Sporny&gt;</cite> <a href="https://w3c.github.io/vc-data-model/#accessibility-considerations">Verifiable Credentials Data Model v2.1</a> </p>
+<p id=b9f5 class="phone s01"><cite>Denken_Chen:</cite> How this could be done.</p>
+<p id=9c29 class="phone s02"><cite>Manu_Sporny:</cite> Yes. Um uh that is good that uh it's in the threat model…</p>
+<p id=a75d class="phone s02"><cite>Manu_Sporny:</cite> because that's going to make this much easier. So um the VC data model has an accessibility consideration section. It is really tiny, right? because we were basically like there's not much for the accessibility folks to look at here because this is a data model and it's not meant to be used you know it's not meant to be directly you know exposed to to individuals um but we do have a section and we should point the you know the thing on data first approaches but I think Denin…</p>
+<p id=30ef class="phone s02"><cite>Manu_Sporny:</cite> since it's in the threat model I think that's great because then we can have references uh to the threat threat model in the accessibility consideration section.</p>
+<p id=ffbe class="phone s01"><cite>Denken_Chen:</cite> Yeah, got it.</p>
+<p id=be99 class="phone s01"><cite>Denken_Chen:</cite> Um because I'm also working with some other folks on accessibility uh field recently. So um adding this kind of accessibility consideration definitely help in this path. Um I just trying to understand that except for our group is there other groups has been asking to adding accessibility considerations or um the accessibility working group.</p>
+<p id=c896 class="phone s01"><cite>Denken_Chen:</cite> probably they should working on like a guidelines for these kind of accessibility considerations similar to…</p>
+<p id=81ba class="phone s01"><cite>Denken_Chen:</cite> what Joe and Simony has been working on the security interest group about the threat modeling guidelines about how to write this stuff. Yeah.</p>
+<p id=561a class="phone s02"><cite>Manu_Sporny:</cite> Um, there are multiple specs at W3C that have accessibility consideration sections. um like I think uh like the HTML spec and the and so in and if you go and you read WAG there's a whole bunch of stuff that they talk I there's a lot of advice that the accessibility community has written down and…</p>
+<p id=10004 class="phone s02"><cite>Manu_Sporny:</cite> and provided largely in WAG. Um but uh I guess I'm confused Denin about your question. Are you asking what other working group has had to do this before? Are you asking is there guidance?</p>
+<p id=c7dd class="phone s01"><cite>Denken_Chen:</cite> All right.</p>
+<p id=1362 class="phone s01"><cite>Denken_Chen:</cite> All right. Both. I think pose.</p>
+<p id=7695 class="phone s02"><cite>Manu_Sporny:</cite> So VCWG has been asked to put accessibility considerations in the VC data model and I think their most recent review I I forget if it's render method or another one asked why didn't you put an accessibility consideration section in here. Um, so I think that's the answer to your first question is like our group, but the HTML group, any any any group that is working on stuff that a human being will have to use.</p>
+<p id=4bb8 class="phone s02"><cite>Manu_Sporny:</cite> So HTML the spec has a very very extensive accessibility um kind of consideration section that basically ended up turning into WAG the the um you know the web content accessibility guidelines um let me see uh and I think that's where it moved completely out of and then if you look at Wagg has like lots of examples of what you should be thinking of doing.</p>
+<p id=10005 class="phone s02"><cite>Manu_Sporny:</cite> And if you go and um the the other things that uh like like the the accessibility self-re anytime you go we do this like we provide author control over color or we provide features to accept user input or we provide user interaction features um uh or we define document semantics. We do actually there's a there's a thing there where you say we don't define document semantics we definitely do that right um on the although they might mean in the HTML way timebased visual media audio you know anytime you go yes we do this that needs to go into the accessibility consideration section like that's the purpose of the self-review questionnaire is anytime you go yes we do this it's a hint that hey maybe you should be writing about</p>
+<p id=eb1a class="phone s02"><cite>Manu_Sporny:</cite> this in your accessibility consideration section. Did that help, Denan?</p>
+<p id=5aba class="phone s01"><cite>Denken_Chen:</cite> Yeah, sure.</p>
+<p id=d06a class="phone s01"><cite>Denken_Chen:</cite> Uh, absolutely. I can do the homework myself. I just trying to have a feeling about how the 3C's community has been what kind of the momentum at this stage around these accessibility considerations. Uh because I know that back in the time when when we are enforced to to you to have threat modeling on every single spec there's a lot of push back on this at that time right so I hope that accessibility consideration those kind of thing could be be pushed in a more clear way yeah please</p>
+<p id=7281 class="phone s02"><cite>Manu_Sporny:</cite> This is it. This has been going on for 25 years. The web was founded on having accessibility considerations as a core part of it. It is not like the new threat model work.</p>
+<p id=5f25 class="phone s01"><cite>Denken_Chen:</cite> Okay.</p>
+<p id=6339 class="phone s02"><cite>Manu_Sporny:</cite> This is an expectation that W3C has on every single spec that goes through it. So this is not like this is not like the new threat modeling stuff. This has had to happen for every W3C specification for the last 25 years. If does that help like like the and the guidelines are basically uh create an accessibility consideration section and then write down things that that you want in there. I think we can refer to the threat model um as one of the things but like I I think this is a nonoptional thing Denin I guess is what I'm trying to say.</p>
+<p id=9a7f class="phone s02"><cite>Manu_Sporny:</cite> There are some specs where you basically don't have an accessibility consideration section because it's like we are literally talking about uh how does the CATAP protocol work right the the the down in the the weeds bits and bites of that or VC data model is like we are just talking about a data model here we don't have a lot to say when from accessibility consideration section but when you're talking about things like uh screen reader API eyes that that spec is has a ton of stuff about accessibility considerations. So if you're if you're asking like how do I write this section, it's you what what they tend to want is you make accessibility comments throughout the specification if it makes sense to do so.</p>
+<p id=e177 class="phone s02"><cite>Manu_Sporny:</cite> Um, and if it doesn't really make sense to do so in the specification, you have an accessibility consideration section that details it. In in that accessibility consideration section should pretty much look like a privacy considerations or security consideration section. Uh, the more traditional ones. Um, let me try and find an example for you cuz I'm I'm concerned that my explanation is is not good here. But but it is I just want you to know and can like it it has nothing to do with the new threat modeling work. The WAG accessibility stuff is um it is not a new thing at W3C.</p>
+<p id=3e2e class="phone s02"><cite>Manu_Sporny:</cite> It is a part of W3C um from the from the very beginning.</p>
+<p id=8d05 class="phone s01"><cite>Denken_Chen:</cite> Okay, that's very helpful.</p>
+<p id=d95e class="phone s01"><cite>Denken_Chen:</cite> Thanks, Manuel. And we're out of time. Uh but before we end this meeting, I would like to highlight this uh this part. Uh bring that onto the table so we can discuss next time. Uh this is one of the things I and Joe have agreement on. Uh so this is about the interior. uh text representation particularly I think uh when laboring these kind of things uh we need to have a short text alternative to label that objects. So my um suggestion is to have let me see because we you already have define the modality about the biometric.</p>
+</section>
+
+<section>
+<h3 id=f627>Text Alternatives For Biometrics</h3>
+<p id=9969 class="phone s01"><cite>Denken_Chen:</cite> So for example in biometric image we have phase right and for biometric vectors we we define there are um let's see we have phase uh voice fingerprints those kind of defining modality could be used as a text alternative in my opinions um but George uh when we have a discussion uh he feels that we we don't need to add this part for this kind of usage. I think it's a question that we could discuss next code and yeah so we can finish uh this reviewing this questionnaire next time and hopefully I'll prepare other threes as well. Yeah, that's it for today's code. Thanks. See you soon. Thanks for Meeting ended after 01:14:11 👋 This editable transcript was computer generated and might contain errors. People can also change the text after it was created.</p>
+<p id=54d2 class=irc><cite>&lt;Manu_Sporny&gt;</cite> have to drop for another call, thanks all! :) </p>
+</section>
+</main>
+
+
+<address>This transcription was generated by a large language model (LLM) and might contain errors. When in doubt, check the audio recording. This page was  formatted by <a
+href="https://w3c.github.io/scribe2/scribedoc.html"
+>scribe.perl</a> version 248 (Mon Oct 27 20:04:16 2025 UTC).</address>
+
+</body>
+</html>
