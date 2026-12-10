@@ -36,12 +36,15 @@ Yes. Most of the normative dependencies referring to specifications of the Verif
 - See https://github.com/w3c/vc-recognized-entities/issues/95 for a further reference to the horizontal reviews
 - All issues: https://github.com/w3c/vc-recognized-entities/issues?q=is%3Aissue
 
-
 # Issues addressed
 
 - Open issues: https://github.com/w3c/vc-recognized-entities/issues
 
-T.B.D.: what does 'during cr' label means and what about the few open issues marked as 'before cr'?
+Note: The "during cr" label means that the WG has triaged the issue and
+has determined that the issue can be processed during the CR process because
+it is editorial, an implementation detail that is not covered by a
+normative statement, or is an implementation detail that we are seeking feedback
+from implementers during the CR phase.
 
 # Formal Objections
 
@@ -49,10 +52,10 @@ None.
 
 # Implementation
 
-- Exit criteria is to have two, independent implementation for every normative feature
+- Exit criteria is to have two, independent implementations for every normative feature
 - Minimum CR duration is one month
-
-T.B.D.: existing implementations`/
+- An initial test suite exists here: https://github.com/w3c/vc-recognized-entities-test-suite/
+- The WG is expecting implementations from at least: GS1, United Nations Transparency Protocol, ACApy, Digital Bazaar, Skybridge Skills, and Spherity
 
 # Patent disclosures
 
