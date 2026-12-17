@@ -2,7 +2,7 @@
 # The really specific details are in the steps that generates the index files
 # (and the deployment of deno as an underling tool).
 # See https://github.com/iherman/display_minutes for more details
-name: Publish to Github Pages
+name: Generate index and publish to Github pages
 on:
   push:
     branches: [main]
@@ -49,6 +49,8 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+      - name: Wait for the artifact to become really available
+        run: sleep 10
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
