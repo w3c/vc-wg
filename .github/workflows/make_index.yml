@@ -27,6 +27,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    concurrency:
+      group: new_minutes
+      cancel-in-progress: true
     steps:
       - name: Checkout the repository
         uses: actions/checkout@v5
@@ -41,7 +44,7 @@ jobs:
           mv script/index.html minutes/index.html
           echo "Moving resolution file"
           mv script/resolutions.html minutes/resolutions.html
-          
+
       - name: Setup Github Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
