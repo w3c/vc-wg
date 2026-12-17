@@ -7,12 +7,14 @@ on:
     paths:
       - '**.html'
 
+# Allow one concurrent deployment
+concurrency:
+  group: "new_minutes"
+  cancel-in-progress: false
+
 jobs:
   minutes_to_gh:
     runs-on: ubuntu-latest
-    concurrency:
-      group: new_minutes
-      cancel-in-progress: true
     steps:
     - uses: pchampin/action_m2g@v1
       with:
